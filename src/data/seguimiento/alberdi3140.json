@@ -314,44 +314,44 @@
   ],
   "informe": {
     "_nota": "Datos del informe semanal. Los completa n8n (o a mano) cada viernes. Fuente: Sheet maestro + Notion.",
-    "generado": "2026-11-20",
-    "actualizado": "20 de noviembre",
+    "generado": "2026-11-27",
+    "actualizado": "27 de noviembre",
     "estado": "Publicada",
     "fecha_publicacion": "2026-10-25",
     "dias_autorizacion": 120,
     "fin_autorizacion": "23 feb 2027",
-    "proximo_informe": "Viernes 27 nov",
+    "proximo_informe": "Viernes 4 dic",
     "destacado": {
-      "titulo": "5 consultas nuevas esta semana",
-      "detalle": "4 de Zonaprop y 1 de Mercado Libre"
+      "titulo": "17 consultas nuevas esta semana",
+      "detalle": "2 de Zonaprop y 15 de Mercado Libre"
     },
     "proximo": {
       "titulo": "Coordinar nuevas visitas",
-      "detalle": "11 interesados para coordinar visita. 4 ya visitaron y siguen evaluando"
+      "detalle": "29 interesados para coordinar visita. 3 ya visitaron y siguen evaluando"
     },
     "semana": {
-      "rango": "13 nov al 19 nov",
+      "rango": "20 nov al 26 nov",
       "primera": false,
       "actual": {
-        "exposicion": 541,
-        "clics": 85,
-        "consultas": 5,
+        "exposicion": 0,
+        "clics": 0,
+        "consultas": 17,
         "visitas": 0,
-        "descartaron": 1
+        "descartaron": 2
       },
       "anterior": {
-        "exposicion": 951,
-        "clics": 162,
+        "exposicion": 541,
+        "clics": 85,
         "consultas": 0,
         "visitas": 0,
         "descartaron": 0
       }
     },
-    "lectura": "Promedio de 23 clics por día, en zona de especulación. El mejor día fue el 26 oct, con 64 clics y 755 de exposición. El último día (16 nov) tuvo 10 clics y 82 de exposición. Hay 16 consultas y 4 visitas.",
+    "lectura": "Promedio de 23 clics por día, en zona de especulación. El mejor día fue el 26 oct, con 64 clics y 755 de exposición. El último día (16 nov) tuvo 10 clics y 82 de exposición. Hay 34 consultas y 4 visitas.",
     "totales": {
       "exposicion": 5011,
       "clics": 538,
-      "consultas": 16,
+      "consultas": 34,
       "visitas": 4
     },
     "umbrales": {
@@ -480,12 +480,12 @@
       {
         "nombre": "Zonaprop",
         "color": "#f57c1f",
-        "consultas": 8
+        "consultas": 11
       },
       {
         "nombre": "MercadoLibre",
         "color": "#ffd100",
-        "consultas": 8
+        "consultas": 23
       },
       {
         "nombre": "Argenprop",
@@ -499,12 +499,165 @@
       }
     ],
     "mercado": {
-      "mes": 1,
-      "exposicion": 5426,
-      "consultas": 16,
-      "visitas": 6
+      "mes": 2,
+      "exposicion": 14219,
+      "consultas": 26,
+      "visitas": 12
     },
     "consultas": [
+      {
+        "nombre": "Melisa",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-25",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Rosangelica G.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-25",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Johana O.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Mónica",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "David L.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Evelyn B.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Gonzalo I.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Paula S.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Noelia C.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Gabriel N.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Elisabeth P.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Maria C.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Noelia C.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-22",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Elisabeth P.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-22",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Gabriel N.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-22",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Paula S.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-21",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Sebastian S.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-20",
+        "feedback": "",
+        "contacto": ""
+      },
       {
         "nombre": "Facundo S.",
         "fuente": "Zonaprop",
@@ -540,6 +693,15 @@
         "fecha": "2026-11-17",
         "feedback": "",
         "contacto": "2026-11-17"
+      },
+      {
+        "nombre": "Roger C.",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-14",
+        "feedback": "",
+        "contacto": ""
       },
       {
         "nombre": "Evelyn B.",
@@ -580,19 +742,19 @@
       {
         "nombre": "Nicolas B.",
         "fuente": "MercadoLibre",
-        "etapa": "Seguimiento",
+        "etapa": "Descarto",
         "visito": true,
         "fecha": "2026-11-06",
-        "feedback": "compra con crédito privado, le exigen que no esté alquilado para el otrogamiento, muy interesado",
+        "feedback": "Oferta retirada requisito del crédito de no estar alquilado",
         "contacto": "2026-11-11"
       },
       {
-        "nombre": "Ifranta G.",
+        "nombre": "Liseth",
         "fuente": "Zonaprop",
         "etapa": "Seguimiento",
         "visito": true,
         "fecha": "2026-11-06",
-        "feedback": "Compra con crédito, Le gusto mucho, está interesada, necesitaria ingresar en Abril",
+        "feedback": "Compra con crédito, Le gusto mucho, está interesada, necesitaria ingresar en Abril. reservo otro. presup de 80k.",
         "contacto": "2026-11-11"
       },
       {
