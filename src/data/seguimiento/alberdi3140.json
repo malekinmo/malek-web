@@ -12,7 +12,7 @@
     {
       "id": "escritura",
       "titulo": "Escritura",
-      "intro": "Ahora la escribanía revisa que todo esté en orden y prepara la escritura. El día de la firma cobrás y entregás las llaves."
+      "intro": "Ahora la escribanía revisa que todo esté en orden y prepara la escritura. El día de la firma cobrás. Entregás el departamento el 1 de mayo, cuando termina el alquiler."
     }
   ],
   "respaldo": {
@@ -190,10 +190,41 @@
         ]
       },
       {
+        "id": "e25",
+        "fase": "escritura",
+        "titulo": "Cesión del contrato de alquiler",
+        "detalle": "El departamento está alquilado hasta el 1 de mayo de 2027. El contrato de alquiler pasa al comprador, así sigue cobrando el alquiler desde la escritura.",
+        "fecha": "2027-01-08",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "t25a",
+            "titulo": "Reunir el contrato de alquiler y los datos del inquilino",
+            "ayuda": "Copia del contrato vigente y datos de contacto del inquilino.",
+            "fecha": "2027-01-05",
+            "listo": false
+          },
+          {
+            "id": "t25b",
+            "titulo": "Redactar la cesión del contrato de alquiler",
+            "ayuda": "La escribanía o el abogado la prepara para firmarla junto con la escritura.",
+            "fecha": "2027-01-08",
+            "listo": false
+          },
+          {
+            "id": "t25c",
+            "titulo": "Notificar la cesión al inquilino",
+            "ayuda": "El inquilino recibe aviso formal de quién es su nuevo locador.",
+            "fecha": "2027-01-12",
+            "listo": false
+          }
+        ]
+      },
+      {
         "id": "e29",
         "fase": "escritura",
-        "titulo": "Escritura y entrega",
-        "detalle": "Firmamos, cobrás y entregás las llaves. Plazo máximo: 15 de enero.",
+        "titulo": "Firma de la escritura",
+        "detalle": "Firmás la escritura, cobrás y el comprador toma posesión del contrato de alquiler.",
         "fecha": "2027-01-15",
         "listo": false,
         "tareas": [
@@ -212,13 +243,6 @@
             "listo": false
           },
           {
-            "id": "t25",
-            "titulo": "Dejar el departamento desocupado y limpio",
-            "ayuda": "",
-            "fecha": "2027-01-12",
-            "listo": false
-          },
-          {
             "id": "t26",
             "titulo": "Pedir la proforma de gastos final",
             "ayuda": "El monto exacto de los gastos, el día previo.",
@@ -226,17 +250,41 @@
             "listo": false
           },
           {
-            "id": "t27",
-            "titulo": "Hacer la recorrida final con el comprador",
-            "ayuda": "El comprador ve el departamento antes de firmar.",
-            "fecha": "2027-01-13",
+            "id": "t28",
+            "titulo": "Firmar la escritura y cobrar",
+            "ayuda": "Cobrás y entregás el departamento.",
+            "fecha": "2027-01-15",
+            "listo": false
+          }
+        ]
+      },
+      {
+        "id": "e31",
+        "fase": "escritura",
+        "titulo": "Entrega del departamento",
+        "detalle": "Termina el contrato de alquiler y entregás el departamento al comprador.",
+        "fecha": "2027-05-01",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "t31a",
+            "titulo": "Coordinar con el inquilino la salida y la entrega",
+            "ayuda": "Acordamos fecha y hora para recibir el departamento.",
+            "fecha": "2027-04-15",
             "listo": false
           },
           {
-            "id": "t28",
-            "titulo": "Firmar la escritura y entregar las llaves",
-            "ayuda": "Cobrás y entregás el departamento.",
-            "fecha": "2027-01-15",
+            "id": "t31b",
+            "titulo": "Hacer la recorrida final con el comprador",
+            "ayuda": "Revisamos el estado y el inventario: aires, estufas y cocinas a gas.",
+            "fecha": "2027-05-01",
+            "listo": false
+          },
+          {
+            "id": "t31c",
+            "titulo": "Entregar las llaves al comprador",
+            "ayuda": "Cierre de la operación.",
+            "fecha": "2027-05-01",
             "listo": false
           }
         ]
@@ -248,7 +296,7 @@
     "formaPago": "Contado, en dólares",
     "reserva": "USD 5.000, firmada el 25 de noviembre de 2026",
     "plazoFirma": "Hasta el 15 de enero de 2027",
-    "entrega": "A la firma de la escritura",
+    "entrega": "El 1 de mayo de 2027, cuando termina el contrato de alquiler",
     "inventario": [
       "Aires acondicionados",
       "Estufas",
@@ -769,7 +817,6 @@
     "vos": [
       "DNI original de todos los titulares (y del cónyuge, si corresponde)",
       "Título original, si todavía no quedó en la escribanía",
-      "Todas las llaves de la propiedad",
       "Últimas facturas pagas de luz, gas, AySA, ABL y expensas",
       "Copia de la reserva firmada",
       "Un bolso o mochila para el efectivo"
