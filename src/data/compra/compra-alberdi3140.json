@@ -1,0 +1,297 @@
+{
+  "slug": "alberdi3140",
+  "propiedad": "Alberdi 3140",
+  "barrio": "Flores",
+  "foto": "/images/material/foto-hdr.webp",
+  "condiciones": {
+    "valor": "USD 86.000",
+    "formaPago": "Contado, en dólares",
+    "reserva": "USD 5.000, firmada el 25 de noviembre de 2026",
+    "plazoFirma": "Hasta el 15 de enero de 2027",
+    "entrega": "El 1 de mayo de 2027, cuando termina el contrato de alquiler",
+    "inventario": [
+      "Aires acondicionados",
+      "Estufas",
+      "Cocinas a gas"
+    ],
+    "gastos": "Entre las partes, según uso y costumbre",
+    "lugarFirma": "Banco Columbia",
+    "escribania": "A definir"
+  },
+  "credito": "Pagás el total al contado, en dólares, el día de la firma. Ya pusiste USD 5.000 de reserva. El saldo es de USD 81.000 más los gastos de la escritura.",
+  "montos": {
+    "reserva": 5000,
+    "refuerzo": 0
+  },
+  "diaFirma": {
+    "vos": [
+      "DNI original de todos los compradores (y del cónyuge, si corresponde)",
+      "Copia de la reserva firmada",
+      "El saldo de USD 81.000 y los gastos, según la proforma final",
+      "Ficha UIF completa, si todavía no la entregaste",
+      "Un bolso o mochila para el efectivo"
+    ]
+  },
+  "fases": [
+    {
+      "id": "reserva",
+      "titulo": "Reserva",
+      "intro": "Reservaste el departamento con USD 5.000 y el propietario aceptó tu oferta. La reserva quedó confirmada."
+    },
+    {
+      "id": "escritura",
+      "titulo": "Escritura",
+      "intro": "Ahora elegís la escribanía, que revisa los títulos y prepara la escritura. El día de la firma pagás y firmás. Recibís el departamento el 1 de mayo, cuando termina el alquiler."
+    }
+  ],
+  "actualizado": "1 de diciembre",
+  "respaldo": {
+    "etapas": [
+      {
+        "id": "c1",
+        "fase": "reserva",
+        "titulo": "Reserva firmada",
+        "detalle": "Reservaste el departamento con una oferta formal.",
+        "fecha": "2026-11-25",
+        "listo": true,
+        "tareas": [
+          {
+            "id": "c1a",
+            "titulo": "Presentar tu oferta al propietario",
+            "ayuda": "Le acerqué tu propuesta.",
+            "fecha": "2026-11-25",
+            "listo": true
+          },
+          {
+            "id": "c1b",
+            "titulo": "Firmar la reserva",
+            "ayuda": "Firmaste la reserva con USD 5.000.",
+            "fecha": "2026-11-25",
+            "listo": true
+          }
+        ]
+      },
+      {
+        "id": "c2",
+        "fase": "reserva",
+        "titulo": "Aceptación de la oferta",
+        "detalle": "El propietario aceptó y la reserva quedó confirmada.",
+        "fecha": "2026-12-01",
+        "listo": true,
+        "tareas": [
+          {
+            "id": "c2a",
+            "titulo": "Confirmarte la aceptación",
+            "ayuda": "Te avisé que el propietario aceptó tu oferta.",
+            "fecha": "2026-12-01",
+            "listo": true
+          }
+        ]
+      },
+      {
+        "id": "c3",
+        "fase": "escritura",
+        "titulo": "Escribanía y documentación",
+        "detalle": "Elegís la escribanía y le paso todos los papeles del departamento.",
+        "fecha": "2026-12-04",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "c3a",
+            "titulo": "Elegir la escribanía",
+            "ayuda": "Podés proponer una. Si no, te recomiendo una.",
+            "fecha": "2026-12-04",
+            "listo": false
+          },
+          {
+            "id": "c3b",
+            "titulo": "Enviar la documentación a la escribanía",
+            "ayuda": "Le paso todos los papeles del departamento.",
+            "fecha": "2026-12-04",
+            "listo": false
+          },
+          {
+            "id": "c3c",
+            "titulo": "Pedir la proforma de gastos estimada",
+            "ayuda": "Un primer cálculo de los gastos de la escritura.",
+            "fecha": "2026-12-04",
+            "listo": false
+          }
+        ]
+      },
+      {
+        "id": "c4",
+        "fase": "escritura",
+        "titulo": "Fichas de datos personales y UIF",
+        "detalle": "Completamos las fichas que pide la escribanía para la escritura.",
+        "fecha": "2026-12-09",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "c4a",
+            "titulo": "Completar la ficha de datos personales",
+            "ayuda": "Tus datos, tal como van en la escritura.",
+            "fecha": "2026-12-09",
+            "listo": false
+          },
+          {
+            "id": "c4b",
+            "titulo": "Completar la ficha UIF de la escribanía",
+            "ayuda": "Declaración jurada que exige la normativa antilavado.",
+            "fecha": "2026-12-09",
+            "listo": false
+          },
+          {
+            "id": "c4c",
+            "titulo": "Completar la ficha UIF de la inmobiliaria",
+            "ayuda": "La misma declaración, para mi registro como corredor.",
+            "fecha": "2026-12-09",
+            "listo": false
+          }
+        ]
+      },
+      {
+        "id": "c5",
+        "fase": "escritura",
+        "titulo": "Papeles para poder escriturar",
+        "detalle": "La escribanía revisa la historia legal del departamento para confirmar que se puede comprar sin problemas.",
+        "fecha": "2026-12-23",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "c5a",
+            "titulo": "Pedir los certificados de dominio e inhibición",
+            "ayuda": "Confirman que el departamento está a nombre del vendedor y sin embargos.",
+            "fecha": "2026-12-23",
+            "listo": false
+          },
+          {
+            "id": "c5b",
+            "titulo": "Pedir el libre deuda de expensas",
+            "ayuda": "Confirma que no hay deudas con el consorcio.",
+            "fecha": "2026-12-23",
+            "listo": false
+          },
+          {
+            "id": "c5c",
+            "titulo": "Confirmar el estudio de títulos",
+            "ayuda": "La escribanía revisa las escrituras de los últimos 20 años.",
+            "fecha": "2026-12-23",
+            "listo": false
+          }
+        ]
+      },
+      {
+        "id": "c6",
+        "fase": "escritura",
+        "titulo": "Fecha y lugar de firma",
+        "detalle": "Fijamos día, horario y lugar de la firma.",
+        "fecha": "2026-12-30",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "c6a",
+            "titulo": "Confirmar día, horario y asistentes",
+            "ayuda": "Firmamos en Banco Columbia, a más tardar el 15 de enero.",
+            "fecha": "2026-12-30",
+            "listo": false
+          }
+        ]
+      },
+      {
+        "id": "c7",
+        "fase": "escritura",
+        "titulo": "Cesión del contrato de alquiler",
+        "detalle": "El departamento está alquilado hasta el 1 de mayo de 2027. El contrato de alquiler pasa a tu nombre y cobrás el alquiler desde la escritura.",
+        "fecha": "2027-01-08",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "c7a",
+            "titulo": "Revisar el contrato de alquiler",
+            "ayuda": "Te paso la copia del contrato vigente y los datos del inquilino.",
+            "fecha": "2027-01-05",
+            "listo": false
+          },
+          {
+            "id": "c7b",
+            "titulo": "Firmar la cesión del contrato de alquiler",
+            "ayuda": "Se firma junto con la escritura.",
+            "fecha": "2027-01-08",
+            "listo": false
+          },
+          {
+            "id": "c7c",
+            "titulo": "Notificar la cesión al inquilino",
+            "ayuda": "El inquilino recibe aviso formal de quién es su nuevo locador.",
+            "fecha": "2027-01-12",
+            "listo": false
+          }
+        ]
+      },
+      {
+        "id": "c8",
+        "fase": "escritura",
+        "titulo": "Firma de la escritura",
+        "detalle": "Pagás el saldo, firmás la escritura y el departamento es tuyo.",
+        "fecha": "2027-01-15",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "c8a",
+            "titulo": "Pedir la proforma de gastos final",
+            "ayuda": "El monto exacto de los gastos, el día previo.",
+            "fecha": "2027-01-14",
+            "listo": false
+          },
+          {
+            "id": "c8b",
+            "titulo": "Armar los proporcionales de servicios y expensas",
+            "ayuda": "Calculo lo que le toca pagar a cada parte hasta el día de la firma.",
+            "fecha": "2027-01-14",
+            "listo": false
+          },
+          {
+            "id": "c8c",
+            "titulo": "Firmar la escritura y pagar el saldo",
+            "ayuda": "Saldo de USD 81.000 más los gastos.",
+            "fecha": "2027-01-15",
+            "listo": false
+          }
+        ]
+      },
+      {
+        "id": "c9",
+        "fase": "escritura",
+        "titulo": "Entrega del departamento",
+        "detalle": "Termina el contrato de alquiler y recibís el departamento.",
+        "fecha": "2027-05-01",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "c9a",
+            "titulo": "Coordinar con el inquilino la salida y la entrega",
+            "ayuda": "Acordamos fecha y hora para recibir el departamento.",
+            "fecha": "2027-04-15",
+            "listo": false
+          },
+          {
+            "id": "c9b",
+            "titulo": "Hacer la recorrida final",
+            "ayuda": "Revisamos el estado y el inventario: aires, estufas y cocinas a gas.",
+            "fecha": "2027-05-01",
+            "listo": false
+          },
+          {
+            "id": "c9c",
+            "titulo": "Recibir las llaves",
+            "ayuda": "Cierre de la operación.",
+            "fecha": "2027-05-01",
+            "listo": false
+          }
+        ]
+      }
+    ],
+    "documentos": []
+  }
+}

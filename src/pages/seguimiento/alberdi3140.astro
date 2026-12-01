@@ -1,5 +1,5 @@
 ---
-// Panel de seguimiento para el propietario — Av. La Plata 100
+// Panel de seguimiento para el propietario — Alberdi 3140
 //
 // Etapa 3 (reserva → escritura), operación al contado, sin crédito.
 // Todo sale de src/data/seguimiento/alberdi3140.json: condiciones, montos y recorrido ("respaldo").
@@ -214,7 +214,7 @@ const CIRC = +(2 * Math.PI * R).toFixed(2);
 
         $('sgFases').innerHTML = usadas.map((f, i) => {
           const dentro = etapas.filter((e) => e.fase === f.id);
-          const ultimaId = etapas[etapas.length - 1].id;
+          const ultimaId = (etapas.find((x) => /^firma de la escritura/i.test(x.titulo)) || etapas[etapas.length - 1]).id;
           const actual = etapas.find((e) => !e.listo);
           return '<section class="sg-fase"><header class="sg-fase-head" data-rv="up">' +
             '<span class="sg-fase-num" aria-hidden="true">0' + (i + 1) + '</span>' +
@@ -250,7 +250,7 @@ const CIRC = +(2 * Math.PI * R).toFixed(2);
         const hechos = items.filter((x) => x.listo).length;
         const pct = Math.round((hechos / items.length) * 100);
         const actual = etapas.find((e) => !e.listo);
-        const ultimaEtapa = etapas[etapas.length - 1];
+        const ultimaEtapa = etapas.find((e) => /^firma de la escritura/i.test(e.titulo)) || etapas[etapas.length - 1];
         const orden = new Map(items.map((x, i) => [x.id, i]));
         const porFecha = (a, b) => (a.fecha || '9999').localeCompare(b.fecha || '9999') || orden.get(a.id) - orden.get(b.id);
         const hoy = new Date().toISOString().slice(0, 10);
