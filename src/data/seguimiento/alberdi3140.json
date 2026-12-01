@@ -1,357 +1,303 @@
 {
   "slug": "alberdi3140",
   "propiedad": "Alberdi 3140",
-  "barrio": "",
+  "barrio": "Flores",
   "foto": "/images/material/foto-hdr.webp",
-  "incluye": [
-    "Fotografía profesional HDR",
-    "Amoblamiento virtual",
-    "Tour 360° de la propiedad",
-    "Video del recorrido",
-    "Plano profesional de la planta",
-    "Portales con la opción de mayor destaque"
-  ],
-  "despues": "Cada viernes actualizo esta página con los datos hasta el jueves. Si a los 60 días no conseguimos el resultado buscado, revisamos juntos la estrategia.",
-  "guia": {
-    "titulo": "Consejos para la sesión de fotos",
-    "grupos": [
-      {
-        "titulo": "En todo el inmueble",
-        "items": [
-          "Abrir persianas y cortinas",
-          "Si hay lámparas quemadas, reemplazarlas",
-          "Mantener la limpieza de los espacios",
-          "Sin publicidad visible, ni elementos religiosos o políticos",
-          "Liberar el mayor espacio posible para que el ambiente se vea más amplio"
-        ]
-      },
-      {
-        "titulo": "Living y comedor",
-        "items": [
-          "Despejar mesas y otras superficies",
-          "Guardar controles remotos y adornos pequeños",
-          "Apagar TV y otras pantallas"
-        ]
-      },
-      {
-        "titulo": "En los dormitorios",
-        "items": [
-          "Tender las camas",
-          "Despejar mesas de luz y otras superficies",
-          "Guardar ropa y calzado",
-          "En habitaciones de niños, guardar juguetes"
-        ]
-      },
-      {
-        "titulo": "En los baños",
-        "items": [
-          "Guardar botellas y elementos de aseo",
-          "Liberar la bañadera",
-          "Limpiar vidrios y espejos",
-          "Quitar tachos de basura, toallas, toallones, batas y alfombras",
-          "Guardar juguetes y objetos de niños"
-        ]
-      },
-      {
-        "titulo": "En la cocina",
-        "items": [
-          "Despejar bachas, mesadas y otras superficies",
-          "Guardar repasadores y trapos",
-          "Descolgar utensilios de las paredes (ollas, sartenes, etc.)",
-          "Guardar tachos de basura",
-          "Guardar camitas y juguetes"
-        ]
-      }
-    ]
-  },
   "fases": [
     {
-      "id": "tasacion",
-      "titulo": "Tasación",
-      "intro": "El punto de partida: conocer cuánto vale hoy tu departamento y con qué estrategia salimos a venderlo."
+      "id": "reserva",
+      "titulo": "Reserva",
+      "intro": "El comprador reservó con USD 5.000. Vos aceptaste la oferta y la reserva quedó confirmada."
     },
     {
-      "id": "documentacion",
-      "titulo": "Documentación",
-      "intro": "Antes de publicar dejo todos los papeles en orden y firmamos la autorización de venta. Así, cuando aparezca un comprador, no hay sorpresas ni demoras."
-    },
-    {
-      "id": "preparacion",
-      "titulo": "Preparación",
-      "intro": "La primera impresión se gana en las fotos. Preparamos el departamento y hacemos todo el material visual con equipo profesional."
-    },
-    {
-      "id": "publicacion",
-      "titulo": "Publicación",
-      "intro": "Salimos al mercado con el aviso completo y el máximo destaque en los portales, para estar entre las propiedades mejor publicadas de la Ciudad."
+      "id": "escritura",
+      "titulo": "Escritura",
+      "intro": "Ahora la escribanía revisa que todo esté en orden y prepara la escritura. El día de la firma cobrás y entregás las llaves."
     }
   ],
   "respaldo": {
     "etapas": [
       {
-        "id": "3fababd6e0268141bb32d4c185c3d888",
-        "fase": "tasacion",
-        "titulo": "Tasación",
-        "detalle": "Recorrí el departamento, tomé medidas, video y fotos de la documentación, y lo comparé con lo que se vende hoy en la zona para definir el precio.",
-        "fecha": "2026-10-08T19:30:00.000+00:00",
+        "id": "e3",
+        "fase": "reserva",
+        "titulo": "Reserva firmada",
+        "detalle": "El comprador reservó la propiedad con una oferta formal.",
+        "fecha": "2026-11-25",
         "listo": true,
         "tareas": [
           {
-            "id": "3f3babd6e02680ccb342ed5940793428",
-            "titulo": "Visitar y tasar el departamento",
-            "ayuda": "Medidas, estado general, video y fotos de la documentación.",
-            "fecha": "2026-10-08T19:30:00.000+00:00",
+            "id": "t1",
+            "titulo": "Presentar la oferta al propietario",
+            "ayuda": "Te acerqué la propuesta del comprador.",
+            "fecha": "2026-11-25",
             "listo": true
           },
           {
-            "id": "3fababd6e0268194be34e8f80327a6ad",
-            "titulo": "Presentar el informe de tasación y la estrategia de venta",
-            "ayuda": "Repasamos el mercado de la zona, el precio de salida y el plan de marketing.",
-            "fecha": "2026-10-13T13:00:00.000+00:00",
+            "id": "t2",
+            "titulo": "Firmar la reserva",
+            "ayuda": "Se firmó la reserva por USD 5.000.",
+            "fecha": "2026-11-25",
             "listo": true
           }
         ]
       },
       {
-        "id": "3fababd6e0268109ab20eddecb8a0e6b",
-        "fase": "documentacion",
-        "titulo": "Documentación y autorización",
-        "detalle": "Reúno todos los papeles del departamento antes de publicar, para que cuando aparezca un comprador no haya demoras.",
-        "fecha": "2026-10-13T14:00:00.000+00:00",
-        "listo": false,
+        "id": "e5",
+        "fase": "reserva",
+        "titulo": "Aceptación de la oferta",
+        "detalle": "Aceptaste la oferta y la reserva quedó confirmada.",
+        "fecha": "2026-12-01",
+        "listo": true,
         "tareas": [
           {
-            "id": "3f8babd6e02680aa8a95ff7fa2bc9b5d",
-            "titulo": "Reunir la documentación del departamento",
-            "ayuda": "Escritura, reglamento, planos, DNI, expensas, ABL y servicios. El detalle está en Documentación.",
-            "fecha": "2026-10-13T14:00:00.000+00:00",
+            "id": "t4",
+            "titulo": "Comunicar la aceptación al comprador",
+            "ayuda": "Le confirmé al comprador que aceptaste.",
+            "fecha": "2026-12-01",
             "listo": true
-          },
-          {
-            "id": "3f8babd6e026809d8729c791b354f7a6",
-            "titulo": "Pedir los informes de dominio e inhibición",
-            "ayuda": "Confirman en el Registro de la Propiedad que el departamento está a tu nombre y libre de embargos o inhibiciones.",
-            "fecha": "2026-10-13T15:00:00.000+00:00",
-            "listo": false
-          },
-          {
-            "id": "3f8babd6e02680dbbe23c41c22f1466c",
-            "titulo": "Firmar el Compromiso de Calidad",
-            "ayuda": "Es la autorización de venta exclusiva por 120 días: me compromete con un plan de trabajo concreto y te da un único interlocutor.",
-            "fecha": "2026-10-14T15:00:00.000+00:00",
-            "listo": false
           }
         ]
       },
       {
-        "id": "3fababd6e026816e905cf8b1c900f77c",
-        "fase": "preparacion",
-        "titulo": "Preparación del departamento",
-        "detalle": "Antes de las fotos dejamos el departamento listo para mostrarse: más luz, pequeños arreglos, orden y menos objetos personales.",
-        "fecha": "2026-10-16T13:00:00.000+00:00",
+        "id": "e10",
+        "fase": "escritura",
+        "titulo": "Escribanía y documentación",
+        "detalle": "Presento la operación a la escribanía y le paso los papeles del departamento.",
+        "fecha": "2026-12-04",
         "listo": false,
         "tareas": [
           {
-            "id": "3fababd6e026810f8c83f6d2f909d3a6",
-            "titulo": "Enviar la guía para preparar el departamento",
-            "ayuda": "Te paso por escrito qué conviene hacer antes de las fotos, ambiente por ambiente.",
-            "fecha": "2026-10-16T13:00:00.000+00:00",
+            "id": "t6",
+            "titulo": "Hacer el primer contacto con la escribanía",
+            "ayuda": "Me presento y coordinamos los próximos pasos.",
+            "fecha": "2026-12-02",
             "listo": false
           },
           {
-            "id": "3fababd6e026819f9448f4b5d0b36880",
-            "titulo": "Preparar el departamento para las fotos",
-            "ayuda": "Lo hacés vos con la guía: abrir cortinas, cambiar lámparas quemadas, ordenar y guardar objetos personales.",
-            "fecha": "2026-10-17T21:00:00.000+00:00",
+            "id": "t7",
+            "titulo": "Enviar la documentación a la escribanía",
+            "ayuda": "Les paso todos los papeles del departamento.",
+            "fecha": "2026-12-03",
+            "listo": false
+          },
+          {
+            "id": "t8",
+            "titulo": "Pedir la proforma de gastos estimada",
+            "ayuda": "Un primer cálculo de los gastos de la escritura.",
+            "fecha": "2026-12-04",
+            "listo": false
+          },
+          {
+            "id": "t9",
+            "titulo": "Entregar el título original a la escribanía",
+            "ayuda": "Hay que llevar el título en original.",
+            "fecha": "2026-12-04",
             "listo": false
           }
         ]
       },
       {
-        "id": "3fababd6e0268122a552e110305ea85e",
-        "fase": "preparacion",
-        "titulo": "Relevamiento profesional",
-        "detalle": "Un fotógrafo profesional hace fotos HDR, el video del recorrido y el tour 360°, y se dibuja el plano de la planta.",
-        "fecha": "2026-10-18T14:00:00.000+00:00",
+        "id": "e14",
+        "fase": "escritura",
+        "titulo": "Fichas de datos personales y UIF",
+        "detalle": "Completamos y enviamos a la escribanía las fichas que pide para la escritura.",
+        "fecha": "2026-12-09",
         "listo": false,
         "tareas": [
           {
-            "id": "3f8babd6e0268034be5ff9e19ef50ca1",
-            "titulo": "Coordinar el relevamiento de fotos, video y tour 360°",
-            "ayuda": "Agendo al fotógrafo y te confirmo día y horario.",
-            "fecha": "2026-10-15T13:00:00.000+00:00",
+            "id": "t11",
+            "titulo": "Completar la ficha de datos personales",
+            "ayuda": "Los datos de los vendedores que van en la escritura.",
+            "fecha": "2026-12-07",
             "listo": false
           },
           {
-            "id": "3f8babd6e02680448e29e7411426000f",
-            "titulo": "Encargar el plano de la planta",
-            "ayuda": "Un plano claro, con medidas, para que el comprador entienda la distribución antes de venir.",
-            "fecha": "2026-10-15T14:00:00.000+00:00",
+            "id": "t12",
+            "titulo": "Completar la ficha UIF de la escribanía",
+            "ayuda": "Declaración jurada que exige la normativa antilavado.",
+            "fecha": "2026-12-08",
             "listo": false
           },
           {
-            "id": "3fababd6e02681fd93a2c8b41d3e5dad",
-            "titulo": "Hacer las fotos HDR, el video y el tour 360°",
-            "ayuda": "El fotógrafo va al departamento. Dura alrededor de una hora y conviene que esté con todas las luces prendidas.",
-            "fecha": "2026-10-18T14:00:00.000+00:00",
-            "listo": false
-          },
-          {
-            "id": "3f8babd6e026804b9e10cb6d0052ba14",
-            "titulo": "Amoblar virtualmente los ambientes",
-            "ayuda": "Sobre las fotos se agregan muebles digitales para mostrar el potencial de cada ambiente.",
-            "fecha": "2026-10-21T13:00:00.000+00:00",
-            "listo": false
-          },
-          {
-            "id": "3fababd6e0268163a685d69dfa329b31",
-            "titulo": "Revisar y aprobar el material terminado",
-            "ayuda": "Te comparto las fotos, el video, el tour y el plano antes de publicar.",
-            "fecha": "2026-10-22T13:00:00.000+00:00",
+            "id": "t13",
+            "titulo": "Completar la ficha UIF de la inmobiliaria",
+            "ayuda": "La misma declaración, para mi registro como corredor.",
+            "fecha": "2026-12-08",
             "listo": false
           }
         ]
       },
       {
-        "id": "3fababd6e02681e698c8e7e81b7bfc08",
-        "fase": "publicacion",
-        "titulo": "Publicación",
-        "detalle": "Publico en los principales portales con el máximo destaque, para que el aviso aparezca entre los primeros de la zona.",
-        "fecha": "2026-10-23T13:00:00.000+00:00",
+        "id": "e20",
+        "fase": "escritura",
+        "titulo": "Papeles para poder escriturar",
+        "detalle": "La escribanía revisa la historia legal del departamento para confirmar que se puede vender sin problemas.",
+        "fecha": "2026-12-23",
         "listo": false,
         "tareas": [
           {
-            "id": "3fababd6e02681549646d3c6127e4d3c",
-            "titulo": "Redactar el aviso y la ficha de la propiedad",
-            "ayuda": "El texto del aviso, las medidas, los servicios y todo lo que un comprador quiere saber antes de visitar.",
-            "fecha": "2026-10-22T18:00:00.000+00:00",
+            "id": "t15",
+            "titulo": "Pedir los certificados de dominio e inhibición",
+            "ayuda": "Confirman que el departamento está a tu nombre y sin embargos.",
+            "fecha": "2026-12-10",
             "listo": false
           },
           {
-            "id": "3f8babd6e02680d5bcfdf6f691cd9d48",
-            "titulo": "Publicar en los portales con máximo destaque",
-            "ayuda": "El aviso sale en los principales portales con la mejor ubicación disponible.",
-            "fecha": "2026-10-23T13:00:00.000+00:00",
+            "id": "t16",
+            "titulo": "Pedir el libre deuda de expensas a la administración",
+            "ayuda": "Constancia de que las expensas están al día.",
+            "fecha": "2026-12-11",
             "listo": false
           },
           {
-            "id": "3fababd6e02681b9a1f2cd675f227dac",
-            "titulo": "Compartir los links del aviso publicado",
-            "ayuda": "Te mando los links para que veas cómo quedó y puedas compartirlo.",
-            "fecha": "2026-10-23T15:00:00.000+00:00",
+            "id": "t17",
+            "titulo": "Recibir los certificados de dominio e inhibición",
+            "ayuda": "",
+            "fecha": "2026-12-17",
             "listo": false
           },
           {
-            "id": "3fababd6e0268149b0fccf34b35ec3a4",
-            "titulo": "Armar la carpeta de documentación para las visitas",
-            "ayuda": "Ficha impresa, expensas, planos y servicios a mano, para responder cualquier pregunta en la visita.",
-            "fecha": "2026-10-24T13:00:00.000+00:00",
+            "id": "t18",
+            "titulo": "Recibir el libre deuda de expensas",
+            "ayuda": "",
+            "fecha": "2026-12-18",
+            "listo": false
+          },
+          {
+            "id": "t19",
+            "titulo": "Confirmar el estudio de títulos",
+            "ayuda": "Revisan las escrituras anteriores del departamento.",
+            "fecha": "2026-12-23",
             "listo": false
           }
         ]
-      }
-    ],
-    "documentos": [
-      {
-        "titulo": "Boleta de ABL",
-        "ok": true
       },
       {
-        "titulo": "Copia de la escritura",
-        "ok": true
+        "id": "e22",
+        "fase": "escritura",
+        "titulo": "Fecha y lugar de firma",
+        "detalle": "Coordinamos con la escribanía el día y la hora. La firma es en Banco Columbia.",
+        "fecha": "2026-12-30",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "t21",
+            "titulo": "Confirmar día, horario y asistentes",
+            "ayuda": "Quiénes firman y a qué hora.",
+            "fecha": "2026-12-30",
+            "listo": false
+          }
+        ]
       },
       {
-        "titulo": "DNI de los propietarios",
-        "ok": true
-      },
-      {
-        "titulo": "Expensas",
-        "ok": true
-      },
-      {
-        "titulo": "Factura de AySA",
-        "ok": true
-      },
-      {
-        "titulo": "Factura de gas",
-        "ok": true
-      },
-      {
-        "titulo": "Factura de luz",
-        "ok": true
-      },
-      {
-        "titulo": "Planos",
-        "ok": true
-      },
-      {
-        "titulo": "Reglamento de copropiedad",
-        "ok": true
-      },
-      {
-        "titulo": "Informes de dominio e inhibición",
-        "ok": false
+        "id": "e29",
+        "fase": "escritura",
+        "titulo": "Escritura y entrega",
+        "detalle": "Firmamos, cobrás y entregás las llaves. Plazo máximo: 15 de enero.",
+        "fecha": "2027-01-15",
+        "listo": false,
+        "tareas": [
+          {
+            "id": "t23",
+            "titulo": "Juntar los últimos comprobantes de servicios",
+            "ayuda": "Últimas facturas pagas de luz, gas, AySA y ABL.",
+            "fecha": "2027-01-04",
+            "listo": false
+          },
+          {
+            "id": "t24",
+            "titulo": "Armar los proporcionales de servicios y expensas",
+            "ayuda": "Calculo lo que le toca pagar a cada parte hasta el día de la firma.",
+            "fecha": "2027-01-07",
+            "listo": false
+          },
+          {
+            "id": "t25",
+            "titulo": "Dejar el departamento desocupado y limpio",
+            "ayuda": "",
+            "fecha": "2027-01-12",
+            "listo": false
+          },
+          {
+            "id": "t26",
+            "titulo": "Pedir la proforma de gastos final",
+            "ayuda": "El monto exacto de los gastos, el día previo.",
+            "fecha": "2027-01-13",
+            "listo": false
+          },
+          {
+            "id": "t27",
+            "titulo": "Hacer la recorrida final con el comprador",
+            "ayuda": "El comprador ve el departamento antes de firmar.",
+            "fecha": "2027-01-13",
+            "listo": false
+          },
+          {
+            "id": "t28",
+            "titulo": "Firmar la escritura y entregar las llaves",
+            "ayuda": "Cobrás y entregás el departamento.",
+            "fecha": "2027-01-15",
+            "listo": false
+          }
+        ]
       }
     ]
   },
-  "precio": {
+  "condiciones": {
     "valor": "USD 86.000",
-    "label": "Valor de publicación"
+    "formaPago": "Contado, en dólares",
+    "reserva": "USD 5.000, firmada el 25 de noviembre de 2026",
+    "plazoFirma": "Hasta el 15 de enero de 2027",
+    "entrega": "A la firma de la escritura",
+    "inventario": [
+      "Aires acondicionados",
+      "Estufas",
+      "Cocinas a gas"
+    ],
+    "gastos": "Entre las partes, según uso y costumbre",
+    "lugarFirma": "Banco Columbia",
+    "escribania": "A definir"
   },
-  "condiciones": [
-    {
-      "lab": "Exclusividad",
-      "val": "120 días · Compromiso de Calidad"
-    },
-    {
-      "lab": "Honorarios",
-      "val": "3% si se vende a USD 83.000 o más"
-    },
-    {
-      "lab": "Honorarios por debajo de USD 83.000",
-      "val": "2%"
-    }
-  ],
   "informe": {
     "_nota": "Datos del informe semanal. Los completa n8n (o a mano) cada viernes. Fuente: Sheet maestro + Notion.",
-    "generado": "2026-11-17",
-    "actualizado": "17 de noviembre",
+    "generado": "2026-11-27",
+    "actualizado": "27 de noviembre",
     "estado": "Publicada",
     "fecha_publicacion": "2026-10-25",
     "dias_autorizacion": 120,
     "fin_autorizacion": "23 feb 2027",
-    "proximo_informe": "Viernes 24 nov",
+    "proximo_informe": "Viernes 4 dic",
     "destacado": {
-      "titulo": "2 visitas realizadas y 2 consultas nuevas esta semana",
-      "detalle": "Visitaron Ifranta G. y Nicolas B. Consultas nuevas: todas de Mercado Libre"
+      "titulo": "17 consultas nuevas esta semana",
+      "detalle": "2 de Zonaprop y 15 de Mercado Libre"
     },
     "proximo": {
       "titulo": "Coordinar nuevas visitas",
-      "detalle": "7 interesados para coordinar visita. 4 ya visitaron y siguen evaluando"
+      "detalle": "29 interesados para coordinar visita. 3 ya visitaron y siguen evaluando"
     },
     "semana": {
-      "rango": "6 nov al 12 nov",
+      "rango": "20 nov al 26 nov",
       "primera": false,
       "actual": {
-        "exposicion": 951,
-        "clics": 162,
-        "consultas": 6,
-        "visitas": 2,
-        "descartaron": 1
+        "exposicion": 0,
+        "clics": 0,
+        "consultas": 17,
+        "visitas": 0,
+        "descartaron": 2
       },
       "anterior": {
-        "exposicion": 1156,
-        "clics": 124,
+        "exposicion": 541,
+        "clics": 85,
         "consultas": 0,
         "visitas": 0,
         "descartaron": 0
       }
     },
-    "lectura": "Promedio de 23 clics por día, en zona de especulación. El mejor día fue el 26 oct, con 64 clics y 755 de exposición. El último día (16 nov) tuvo 10 clics y 82 de exposición. Hay 12 consultas y 4 visitas.",
+    "lectura": "Promedio de 23 clics por día, en zona de especulación. El mejor día fue el 26 oct, con 64 clics y 755 de exposición. El último día (16 nov) tuvo 10 clics y 82 de exposición. Hay 34 consultas y 4 visitas.",
     "totales": {
       "exposicion": 5011,
       "clics": 538,
-      "consultas": 12,
+      "consultas": 34,
       "visitas": 4
     },
     "umbrales": {
@@ -480,12 +426,12 @@
       {
         "nombre": "Zonaprop",
         "color": "#f57c1f",
-        "consultas": 4
+        "consultas": 11
       },
       {
         "nombre": "MercadoLibre",
         "color": "#ffd100",
-        "consultas": 8
+        "consultas": 23
       },
       {
         "nombre": "Argenprop",
@@ -499,12 +445,210 @@
       }
     ],
     "mercado": {
-      "mes": 1,
-      "exposicion": 5426,
-      "consultas": 16,
-      "visitas": 6
+      "mes": 2,
+      "exposicion": 14219,
+      "consultas": 26,
+      "visitas": 12
     },
     "consultas": [
+      {
+        "nombre": "Melisa",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-25",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Rosangelica G.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-25",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Johana O.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Mónica",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "David L.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Evelyn B.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Gonzalo I.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Paula S.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Noelia C.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Gabriel N.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Elisabeth P.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Maria C.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-24",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Noelia C.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-22",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Elisabeth P.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-22",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Gabriel N.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-22",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Paula S.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-21",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Sebastian S.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-20",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Facundo S.",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-19",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Melisa F.",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-19",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Valeria",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-17",
+        "feedback": "",
+        "contacto": "2026-11-17"
+      },
+      {
+        "nombre": "Agustín",
+        "fuente": "Zonaprop",
+        "etapa": "Coordinar",
+        "visito": false,
+        "fecha": "2026-11-17",
+        "feedback": "",
+        "contacto": "2026-11-17"
+      },
+      {
+        "nombre": "Roger C.",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-14",
+        "feedback": "",
+        "contacto": ""
+      },
       {
         "nombre": "Evelyn B.",
         "fuente": "MercadoLibre",
@@ -544,19 +688,19 @@
       {
         "nombre": "Nicolas B.",
         "fuente": "MercadoLibre",
-        "etapa": "Seguimiento",
+        "etapa": "Descarto",
         "visito": true,
         "fecha": "2026-11-06",
-        "feedback": "compra con crédito privado, le exigen que no esté alquilado para el otrogamiento, muy interesado",
+        "feedback": "Oferta retirada requisito del crédito de no estar alquilado",
         "contacto": "2026-11-11"
       },
       {
-        "nombre": "Ifranta G.",
+        "nombre": "Liseth",
         "fuente": "Zonaprop",
         "etapa": "Seguimiento",
         "visito": true,
         "fecha": "2026-11-06",
-        "feedback": "Compra con crédito, Le gusto mucho, está interesada, necesitaria ingresar en Abril",
+        "feedback": "Compra con crédito, Le gusto mucho, está interesada, necesitaria ingresar en Abril. reservo otro. presup de 80k.",
         "contacto": "2026-11-11"
       },
       {
@@ -613,6 +757,22 @@
         "feedback": "Le interesa, reservo otro que no prospera aún, puede que oferte si no avanza. \nMenciono que no incluye SUM. \nCompra con crédito",
         "contacto": "2026-11-03"
       }
+    ]
+  },
+  "actualizado": "1 de diciembre",
+  "credito": "El comprador paga el total al contado, en dólares, el día de la firma. Reservó con USD 5.000 y no hubo refuerzo.",
+  "montos": {
+    "reserva": 5000,
+    "refuerzo": 0
+  },
+  "diaFirma": {
+    "vos": [
+      "DNI original de todos los titulares (y del cónyuge, si corresponde)",
+      "Título original, si todavía no quedó en la escribanía",
+      "Todas las llaves de la propiedad",
+      "Últimas facturas pagas de luz, gas, AySA, ABL y expensas",
+      "Copia de la reserva firmada",
+      "Un bolso o mochila para el efectivo"
     ]
   }
 }

@@ -1,0 +1,416 @@
+25/11/26|TIP|departamento-divisible|¿Qué significa que un departamento sea divisible y cuándo conviene comprarlo?|C|A|
+24/11/26|RE|inteligencia-artificial-negocio-inmobiliario|La inteligencia artificial en el negocio inmobiliario: claves del debate en Forbes Real Estate Summit|X||
+19/11/26|RE|10x-inmobiliario-plataforma-formacion-tecnologia-comunidad|10X Inmobiliario: la plataforma que combina formación, tecnología y comunidad|X||
+19/11/26|TAS|vender-propiedad-sin-planos|Cómo vender una propiedad sin planos o con planos desactualizados|V|A|Qué pasa si tu casa no tiene planos o no coinciden con lo construido
+18/11/26|TAS|incidencia-de-un-terreno-que-es-y-como-se-calcula|Incidencia de un terreno: qué es y cómo se calcula|V|B|
+17/11/26|TAS|estado-conservacion-tasacion-propiedad|¿Cómo influye el estado de conservación en el valor de una propiedad?|V|A|Cuánto pesa el estado de tu casa en el precio final
+16/11/26|CAP|prelisting-inmobiliario|Prelisting inmobiliario: qué es y cómo preparar una propiedad antes de incorporarla a la cartera|V|A|Lo que hago con tu casa antes de publicarla
+12/11/26|RE|como-hice-crecer-deinmobiliarios|Mi secreto para que deinmobiliarios creciera|X||
+11/11/26|TAS|reservar-propiedad-credito-hipotecario|Guía paso a paso para elegir un inmueble apto para crédito hipotecario|C|A|
+6/11/26|TAS|que-es-una-permuta-inmobiliaria-y-como-se-realiza|¿Qué es una permuta inmobiliaria y cómo se realiza?|V|A|Vender y comprar a la vez: cuándo conviene una permuta
+5/11/26|MKT|conseguir-consultas-portales-inmobiliarios|Cómo mejorar tus avisos y recibir más consultas en portales inmobiliarios|V|B|Por qué tu aviso no recibe consultas
+3/11/26|MKT|mostrar-propiedad-redes-sociales|Mostrar una propiedad en redes sociales: fotos, videos y el recorrido que no falla|V|B|
+2/11/26|MER|invertir-era-inteligencia-artificial|Invertir en la era de la inteligencia artificial: oportunidades y riesgos|I|C|
+30/10/26|TIP|libros-corredores-inmobiliarios|5 libros recomendados para corredores inmobiliarios en 2026|X||
+27/10/26|NET|mas-de-200-personas-participaron-del-primer-webinar-de-la-comunidad-de-santi-magnin|Más de 200 personas participaron del primer webinar de la comunidad de Santi Magnin|X||
+26/10/26|MER|desarrollos-inmobiliarios-caba-septiembre-2026|Desarrollos inmobiliarios en CABA: los barrios con más obras|I|B|
+19/10/26|TAS|ubicacion-de-una-propiedad-como-influye-en-su-valor|Ubicación de una propiedad: cómo influye en su valor|V|A|
+16/10/26|TAS|balcones-patios-terrazas-valor-vivienda|Balcones, patios y terrazas: cómo impactan en el valor de una vivienda|V|A|
+15/10/26|MER|demanda-inmobiliaria-caba|Demanda inmobiliaria en CABA: qué barrios concentran el interés de los compradores|V|A|
+14/10/26|MER|revalorizacion-inmobiliaria|Revalorización inmobiliaria: ¿qué factores aumentan el valor de una propiedad?|V|A|
+7/10/26|NEG|evaluar-oferta-compra-propiedad|¿Cómo analizar si una oferta de compra vale la pena?|V|A|Te llegó una oferta: cómo saber si conviene aceptarla
+6/10/26|MER|villa-urquiza-r-y-parque-chas-las-zonas-residenciales-de-villa-urquiza|Villa Urquiza R y Parque Chas: las zonas residenciales de Villa Urquiza|B|B|
+5/10/26|MER|bajo-nunez-corredor-cabildo|Bajo Núñez y Corredor Cabildo: características y perfiles inmobiliarios|B|B|
+2/10/26|NET|comunidad-gratuita-santi-magnin-inmobiliarios|Herramientas para crecer como inmobiliario: conocé la comunidad gratuita de Santi Magnin|X||
+1/10/26|MER|barrio-doho-urquiza-joven-villa-urquiza|Barrio Doho y Urquiza Joven: ¿cómo son estas zonas de Villa Urquiza?|B|B|
+29/9/26|MER|creditos-hipotecarios-uva-riesgos|Créditos hipotecarios UVA: ¿son realmente un peligro?|C|A|
+28/9/26|MER|microcentro-porteno-reconversion-arquitectura-y-mercado-inmobiliario|Microcentro porteño: reconversión, arquitectura y mercado inmobiliario|I|B|
+25/9/26|MER|villa-urquiza-zonas-mercado-inmobiliario|Barrio de Villa Urquiza: características, zonas y mercado inmobiliario|B|B|
+24/9/26|MER|credito-hipotecario-uva-que-analizar-antes-de-sacarlo|Crédito hipotecario UVA: qué hay que analizar antes de sacar uno|C|C|Ya cubierto en la guía UVA de Malek
+16/9/26|TIP|lomas-de-nunez-y-barrio-river-caracteristicas-de-estas-zonas-residenciales|Lomas de Núñez y Barrio River: características de estas zonas residenciales|B|B|
+15/9/26|RE|herramientas-de-inteligencia-artificial-para-inmobiliarias-como-usarlas|Herramientas de inteligencia artificial para inmobiliarias: ¿cómo usarlas?|X||
+14/9/26|CAP|analizar-demanda-zona-captar-propiedad|¿Cómo analizar la demanda de una zona antes de captar una propiedad?|V|B|Cuánta demanda hay para casas como la tuya
+11/9/26|PRO|como-definir-el-publico-objetivo-de-una-propiedad|¿Cómo definir el público objetivo de una propiedad?|V|B|Quién va a comprar tu casa (y por qué importa saberlo)
+10/9/26|MER|barrio-de-nunez-caracteristicas-zonas-principales-y-valor-del-m2|Barrio de Núñez: características, zonas principales y valor del m²|B|B|
+3/9/26|TAS|como-elegir-propiedades-comparables-para-una-tasacion-inmobiliaria|Cómo elegir propiedades comparables para una tasación inmobiliaria|V|A|Cómo taso tu casa: los comparables que uso
+1/9/26|MUE|como-preparar-una-propiedad-para-venderla-guia-practica|Cómo preparar una propiedad para venderla: guía práctica|V|A|
+31/8/26|MER|parque-centenario-y-cid-campeador-zonas-de-caballito|Parque Centenario y Cid Campeador: zonas de Caballito|B|B|
+28/8/26|TAS|5-cuestiones-legales-que-todo-corredor-inmobiliario-debe-conocer|5 cuestiones legales que todo corredor inmobiliario debe conocer|V|B|5 cuestiones legales que todo dueño debería conocer antes de vender
+25/8/26|TIP|operaciones-inmobiliarias-5-conceptos-clave-para-corredores|Operaciones inmobiliarias: 5 conceptos clave para corredores|C|C|
+24/8/26|NEG|ficha-de-negociacion-inmobiliaria-que-incluir-y-como-usarla|Ficha de negociación inmobiliaria: qué incluir y cómo usarla|X||
+21/8/26|TAS|tasacion-valor-de-publicacion-y-precio-de-cierre-de-una-propiedad|Tasación, valor de publicación y precio de cierre de una propiedad|V|A|
+20/8/26|MER|barrio-ingles-y-primera-junta|Zonas de Caballito: Barrio Inglés y Primera Junta|B|B|
+18/8/26|MER|precio-m2-corredor-norte-datos-reales-cierre|Valores del m² en Corredor Norte según barrio y ambientes|V|B|
+17/8/26|TAS|escritura-inmobiliaria-terminos|Escritura inmobiliaria: 5 términos que tenés que conocer|C|A|
+14/8/26|TAS|sena-inmobiliaria-que-es-y-que-pasa-si-alguien-se-arrepiente|Seña inmobiliaria: qué es y qué pasa si alguien se arrepiente|C|A|
+12/8/26|CAP|como-conseguir-propiedades-en-exclusiva-estrategias-para-corredores-inmobiliarios|Cómo conseguir propiedades en exclusiva: estrategias para corredores inmobiliarios|V|A|Por qué trabajo con exclusividad (y qué ganás vos)
+11/8/26|MER|barrio-caballito-zonas-mercado-inmobiliario|Barrio de Caballito: principales zonas, características y mercado inmobiliario|B|B|
+10/8/26|MER|precios-de-cierre-en-caba-datos-reales-de-corredores-inmobiliarios|Precios de cierre en CABA: datos reales de corredores inmobiliarios|V|A|
+5/8/26|CAP|generar-confianza-propietario|3 claves para generar confianza en un propietario|X||
+4/8/26|MUE|ficha-visita-inmobiliaria-vender-mas|Ficha de visita inmobiliaria: una herramienta para vender más|X||
+3/8/26|MER|las-canitas-la-imprenta-diferencias-palermo|Las Cañitas y La Imprenta: qué diferencia a estas dos zonas de Palermo|B|B|
+31/7/26|CAP|convertir-pre-tasacion-captacion-propiedades|Cómo convertir una pre-tasación de propiedades en una captación|X||
+29/7/26|MER|como-se-divide-palermo-principales-zonas-y-su-impacto-en-el-mercado-inmobiliario|Cómo se divide Palermo: principales zonas y su impacto en el mercado inmobiliario|B|B|
+28/7/26|TAS|errores-legales-operacion-inmobiliaria|Errores legales que ponen en riesgo una operación inmobiliaria|V|A|
+27/7/26|LID|gestionar-clientes-inmobiliaria|Cómo gestionar clientes en una inmobiliaria|X||
+22/7/26|RE|corredor-independiente-o-red-inmobiliaria|¿Es mejor ser corredor independiente o trabajar en una red inmobiliaria?|X||
+21/7/26|TIP|herramientas-tecnologicas-corredores-inmobiliarios|5 herramientas tecnológicas para corredores inmobiliarios|X||
+20/7/26|NEG|que-pasa-despues-de-firmar-una-reserva-inmobiliaria|¿Qué pasa después de firmar una reserva inmobiliaria?|C|A|
+17/7/26|MER|creditos-hipotecarios-en-caba-los-datos-del-primer-semestre-de-2026|Créditos hipotecarios en CABA: los datos del primer semestre de 2026|C|C|
+16/7/26|RE|listo-para-abrir-tu-propia-inmobiliaria|¿Cómo saber si estás listo para abrir tu propia inmobiliaria?|X||
+10/7/26|NEG|que-es-un-boleto-de-compraventa-y-para-que-sirve|¿Qué es un boleto de compraventa y para qué sirve?|C|A|
+9/7/26|MUE|convertir-visitas-en-reservas-inmobiliarias|Cómo convertir visitas en reservas inmobiliarias|X||
+8/7/26||precios-de-las-propiedades-en-caba-valores-de-cierre-del-primer-semestre-de-2026|Propiedades en CABA: precios de cierre del primer semestre de 2026|V|C|
+7/7/26|MKT|como-conseguir-clientes-inmobiliarios-sin-publicidad|Cómo conseguir clientes inmobiliarios en 2026 sin pagar publicidad|X||
+6/7/26|TIP|que-gastos-tengo-al-comprar-una-propiedad|¿Qué gastos tengo al comprar una propiedad?|C|A|
+3/7/26|RE|5-claves-para-diferenciarte-como-corredor-inmobiliario-en-2026|5 claves para diferenciarte como corredor inmobiliario en 2026|X||
+|CAP|que-informacion-pedir-antes-de-tomar-una-propiedad|¿Qué información pedir antes de tomar una propiedad?|V|C|
+1/7/26|CAP|5-estrategias-para-captar-propiedades-y-vender-mas-en-2026|5 estrategias para captar propiedades y vender más en 2026|X||
+30/6/26|TIP|es-buen-momento-para-comprar-una-propiedad|¿Es buen momento para comprar una propiedad? 3 señales clave|C|A|
+29/6/26|RE|como-abrir-una-inmobiliaria|¿Qué se necesita para abrir una inmobiliaria?|X||
+26/6/26|MKT|que-informacion-no-puede-faltar-en-una-publicacion-inmobiliaria|Qué información no puede faltar en una publicación inmobiliaria|V|B|
+25/6/26|RE|franquicia-inmobiliaria-vs-red-inmobiliaria|Diferencia entre franquicia inmobiliaria y red inmobiliaria|X||
+24/6/26|TIP|que-valoran-hoy-los-compradores-al-elegir-una-propiedad-en-argentina|Qué valoran hoy los compradores al elegir una propiedad en Argentina|V|A|
+23/6/26|MUE|primera-impresion-venta-propiedad|Cómo influye la primera impresión en la venta de una propiedad|V|A|
+22/6/26|TIP|zonas-caba-estudiantes|¿Qué zonas de CABA buscan los estudiantes?|I|C|
+19/6/26|MKT|fotos-inmobiliarias-vender-propiedad|Qué tipo de fotos venden mejor una propiedad|V|B|
+17/6/26|CAP|como-empezar-corredor-inmobiliario-argentina-2026|¿Cómo empezar una carrera como corredor inmobiliario en Argentina en 2026?|X||
+18/6/26|MER|propiedades-rentables-invertir-caba-2026|Qué propiedad es más rentable para invertir en CABA en 2026|I|A|
+16/6/26|MKT|errores-que-demoran-venta-propiedad|Qué errores hacen que una propiedad tarde más en venderse|V|A|
+12/6/26|CAP|captar-propiedades-sin-pagar-publicidad|5 formas de captar propiedades sin pagar publicidad|X||
+29/5/26|RE|como-elegir-una-inmobiliaria-en-caba-para-crecer-como-corredor|Cómo elegir una inmobiliaria en CABA para crecer como corredor|X||
+28/5/26|TIP|donde-estudiar-para-ser-corredor-inmobiliario-en-argentina-en-2026|Dónde estudiar para ser corredor inmobiliario en Argentina en 2026|X||
+27/4/26|RE|mejores-inmobiliarias-de-argentina-en-2026-las-redes-que-marcan-tendencia|Mejores inmobiliarias de Argentina en 2026: las redes que marcan tendencia|X||
+21/5/26|MKT|big-data-real-estate-corredores|Big data en real estate: cómo usar los datos para mejorar tu carrera|X||
+20/5/26|MKT|problemas-publicacion-inmobiliaria|Cómo identificar problemas en una publicación inmobiliaria|V|C|
+19/5/26|TAS|senales-propiedad-mal-tasada|5 señales de que una propiedad está mal tasada|V|A|
+16/5/26|MER|monoambientes-caba-inversion-rentabilidad|Monoambientes en CABA: ¿siguen siendo negocio?|I|B|
+15/5/26|TIP|vender-propiedad-ansiedad-vendedor-mercado|La ansiedad del vendedor frente a la lógica del mercado|V|A|
+14/5/26|MKT|propiedades-publicadas-eternamente|¿Por qué algunas propiedades quedan publicadas durante meses?|V|A|
+13/5/26|MER|invertir-mercado-inmobiliario-poco-capital|Estrategias para invertir en el mercado inmobiliario con poco capital|I|B|
+12/5/26|TIP|comprar-en-pozo-construccion-terminado|Qué conviene: comprar en pozo, en construcción o ya terminado|C|A|
+11/5/26|MER|ley-de-potencia-mercado-inmobiliario|Qué es la ley de potencia y cómo se aplica al mercado inmobiliario|X||
+4/5/26|RE|como-crear-inmobiliaria-eficiente-santiago-magnin|Cómo construir una inmobiliaria eficiente: la visión de Santiago Magnin|X||
+29/4/26|TIP|barrios-tradicionales-caba-revalorizacion|Barrios tradicionales en CABA: por qué vuelven a ser atractivos|B|B|
+29/4/26|TIP|cuanto-cuesta-mantener-una-vivienda|Cuánto cuesta mantener una vivienda: gastos a considerar|C|B|
+27/4/26|MER|la-inmobiliaria-inteligente-lanzamiento-record|Récord de ventas y más de 6500 asistentes en el lanzamiento de La Inmobiliaria Inteligente|X||
+24/4/26|MKT|tours-virtuales-home-staging-vender-propiedad|Tours virtuales y Home Staging: claves para vender una propiedad|V|B|
+23/4/26|TAS|corredor-inmobiliario-revisa-una-carpeta-con-una-propietaria|Cómo manejar las expectativas de precio de un propietario|V|A|El precio que esperás vs. el precio que paga el mercado
+|MER|propiedades-chicas-o-grandes-que-se-vende-mas-hoy|Propiedades chicas o grandes: qué se vende más hoy|V|B|
+21/4/26|TIP|ph-o-departamento-en-caba-que-conviene-comprar|PH o departamento en CABA: qué conviene comprar|C|A|
+20/4/26|TAS|zonas-ruidosas-tranquilas-caba-precio-propiedad|Zonas ruidosas vs tranquilas en CABA: cómo influyen en el precio del inmueble|V|B|
+16/4/26|NEG|expensas-caba-valor-propiedad|Expensas en CABA: cómo afectan el valor de una propiedad|V|A|
+15/4/26|MER|mercado-inmobiliario-caba-2026-dolar-creditos|Mercado inmobiliario en CABA en 2026: dólar, salarios y créditos|I|C|Datos viejos, actualizar
+26/3/26|MKT|la-inmobiliaria-inteligente-la-guia-para-lanzar-y-hacer-crecer-tu-negocio-inmobiliario|La Inmobiliaria Inteligente: la guía para lanzar y hacer crecer tu negocio inmobiliario|X||
+20/3/26|MKT|santi-magnin-presenta-su-libro-la-inmobiliaria-inteligente|Santi Magnin presenta su libro La Inmobiliaria Inteligente|X||
+23/3/26||ayudar-cliente-comprador-despues-venta|Cómo ayudar a un cliente comprador luego de finalizar la venta|C|C|Ya compraste: qué hacer después de la escritura
+23/3/26|TIP|tasacion-profesional-vs-portales-inmobiliarios|Por qué una tasación profesional no es lo mismo que ver precios en portales|V|A|
+20/3/26|TIP|que-revisar-propiedad-nueva-antes-comprar|Qué revisar en una propiedad nueva antes de comprar|C|A|
+20/3/26|TIP|checklist-comprar-propiedad-usada|Checklist para comprar una propiedad usada|C|A|
+19/3/26|MKT|redes-sociales-para-corredores-destacar-y-aportar-valor|Redes sociales para corredores: cómo aportar valor y destacar|X||
+19/3/26||luz-natural-ventilacion-y-metros-al-elegir-vivienda|Qué prioriza el comprador al elegir vivienda: luz natural, ventilación y metros cuadrados|C|B|
+19/3/26|TIP|barrios-transformacion-caba-invertir-mudarse|Barrios en transformación en CABA: qué mirar antes de invertir o mudarse|I|B|
+18/3/26||precios-mismo-barrio-caba|Cómo varían los precios dentro de un mismo barrio en CABA|V|B|
+18/3/26|MER|comprar-departamento-caba-nuevo-o-usado|Comprar un departamento en CABA: diferencias entre unidades nuevas y usadas|C|B|
+18/3/26|MER|barrios-de-moda-en-caba-mercado-inmobiliario|Barrios de moda en CABA: qué significa para el mercado inmobiliario|I|C|
+17/3/26|MER|comprar-vender-o-esperar-mercado-inmobiliario|Comprar, vender o esperar: cómo leer el mercado sin ser especialista|V|A|
+17/3/26|MER|creditos-hipotecarios-p2p-argentina|Guía completa de créditos hipotecarios P2P en Argentina|C|C|
+17/3/26|TIP|como-influye-la-vivienda-en-la-calidad-de-vida|Cómo influye la vivienda en la calidad de vida|C|C|
+16/3/26|TIP|diccionario-inmobiliario-conceptos-esenciales-de-la-a-a-la-z|Diccionario inmobiliario: conceptos esenciales de la A a la Z|C|B|
+16/3/26|MUE|como-filtrar-interesados-antes-de-una-visita-inmobiliaria|Cómo filtrar a los interesados antes de coordinar una visita|V|B|Por qué filtro a los interesados antes de mostrar tu casa
+16/3/26|TAS|evaluar-propiedad-antes-comercializarla|Qué evaluar antes de tomar una propiedad en venta|V|C|
+13/3/26|MER|propiedad-apta-credito-hipotecario|¿Cuándo una propiedad es apta para crédito hipotecario?|V|A|¿Tu casa es apta crédito? Por qué te conviene saberlo
+13/3/26|ENT|creditos-hipotecarios-argentina-mercado-inmobiliario|Créditos hipotecarios y mercado inmobiliario hoy en Argentina|C|C|
+5/2/26|MER|cuanto-impactan-las-comisiones-impuestos-y-gastos-en-tu-patrimonio|¿Cuánto impactan las comisiones, impuestos y gastos en tu patrimonio?|I|C|
+5/1/26|TIP|consejos-para-remodelar-sin-fundirte-como-asesorar-a-un-vendedor-inmobiliario|Consejos para remodelar sin fundirte: cómo asesorar a un vendedor inmobiliario|V|B|Qué arreglar (y qué no) antes de vender
+15/1/26|MER|construir-un-negocio-inmobiliario-rentable-errores-y-estrategias-clave|Construir un negocio inmobiliario rentable: errores y estrategias clave|X||
+12/1/26|MER|planta-baja-piso-alto-o-ultimo-piso-ventajas-y-desventajas-en-caba-segun-el-barrio|Planta baja, piso alto o último piso: ventajas y desventajas en CABA según el barrio|C|B|
+20/1/26|MUE|cual-es-el-mejor-momento-del-dia-para-mostrar-una-propiedad-y-lograr-una-venta-exitosa|¿Cuál es el mejor momento del día para mostrar una propiedad?|V|C|
+15/1/26|MKT|por-que-hay-viviendas-publicadas-hace-mucho-que-no-se-venden|¿Por qué hay viviendas publicadas hace mucho que no se venden?|V|C|Duplica "publicadas eternamente"
+16/1/26|ENT|patricia-spoliansky-y-la-importancia-de-construir-confianza-para-crecer-en-el-rubro-inmobiliario|Patricia Spoliansky y la importancia de construir confianza|X||
+12/1/26|ENT|santiago-levrio-sobre-el-mercado-inmobiliario-en-caba-hay-buenas-expectativas-de-cara-a-2026|Santiago Levrio sobre el mercado inmobiliario en CABA|X||
+19/1/26|ENT|estrategia-en-redes-para-corredores-el-enfoque-de-tomas-oubina-para-potenciar-su-marca|Estrategia en redes para corredores: el enfoque de Tomás Oubiña|X||
+15/1/26|ENT|javier-aguilar-cuenta-como-potencio-su-negocio-inmobiliario-con-el-trabajo-en-red|Javier Aguilar cuenta cómo potenció su negocio inmobiliario con el trabajo en red|X||
+9/1/26|LID|5-tips-para-formar-un-equipo-inmobiliario-profesional|5 tips para formar un equipo inmobiliario profesional|X||
+23/11/25|MER|como-se-encuentra-el-mercado-inmobiliario-en-caba-luego-de-las-elecciones|¿Cómo se encuentra el mercado inmobiliario en CABA luego de las elecciones?|X||Datos viejos
+8/1/26|MER|como-entender-el-mercado-inmobiliario-en-argentina-en-2026|¿Cómo entender el mercado inmobiliario en Argentina en 2026?|I|C|
+3/1/26|RE|alquileres-en-argentina-2026-contratos-ajustes-y-oportunidades|Alquileres en Argentina 2026: contratos, ajustes y oportunidades|X||Malek no trabaja alquileres
+1/1/26|MER|como-esta-el-valor-del-m2-en-caba-segun-el-barrio|¿Cómo está el valor del m2 en CABA según el barrio?|V|B|Actualizar con datos vigentes
+6/1/26|TIP|los-5-errores-mas-frecuentes-al-comprar-una-propiedad-por-primera-vez|Los 5 errores más frecuentes al comprar una propiedad por primera vez|C|P|Ya publicada en malek.com.ar
+1/1/26|MER|tendencias-globales-que-redefinen-el-mercado-inmobiliario-en-argentina|Tendencias globales que redefinen el mercado inmobiliario en Argentina|X||
+17/12/25|MER|es-rentable-alquilar-por-airbnb-en-caba-hoy|¿Es rentable alquilar por Airbnb en CABA hoy?|I|C|
+6/1/26|MKT|como-esta-transformando-la-inteligencia-artificial-al-mercado-inmobiliario|¿Cómo está transformando la inteligencia artificial al mercado inmobiliario?|X||
+3/1/26|TIP|como-negociar-al-comprar-una-propiedad-claves-para-lograr-el-mejor-acuerdo|Cómo negociar al comprar una propiedad: claves para lograr el mejor acuerdo|C|A|
+3/1/26|MER|creditos-hipotecarios-en-argentina-que-podemos-esperar-en-2026|Créditos hipotecarios en Argentina: ¿qué podemos esperar en 2026?|C|C|
+2/1/26|RE|vender-cuando-nadie-vende-datos-reales-del-mercado-inmobiliario-en-caba|Vender cuando nadie vende: datos reales del mercado inmobiliario en CABA|V|B|
+1/11/25|MER|mercado-inmobiliario-en-argentina-analisis-y-posibles-pronosticos-para-2026|Mercado inmobiliario en Argentina: análisis y posibles pronósticos para 2026|X||Datos viejos
+28/12/25|RE|redes-inmobiliarias-en-argentina-el-ranking-definitivo-2025|Redes inmobiliarias en Argentina: el ranking definitivo 2025|X||
+1/11/25|TIP|como-publicar-propiedades-las-claves-del-marketing-exitoso-de-taylor-swift|Cómo publicar propiedades: las claves del marketing exitoso de Taylor Swift|X||
+8/11/25|RE|como-construir-un-equipo-inmobiliario-exitoso-basado-en-la-confianza|¿Cómo construir un equipo inmobiliario exitoso basado en la confianza?|X||
+5/11/25|PRO|como-hacer-crecer-tu-negocio-inmobiliario-con-referidos|Cómo hacer crecer tu negocio inmobiliario con referidos|X||
+3/11/25|MKT|como-demostrar-tu-valor-como-corredor-y-justificar-tus-honorarios|Cómo demostrar tu valor como corredor y justificar tus honorarios|V|B|Qué pagás cuando pagás la comisión
+1/10/25|MER|que-va-a-pasar-con-los-creditos-hipotecarios-en-argentina-en-2025|¿Qué va a pasar con los créditos hipotecarios en Argentina en 2025?|X||Datos viejos
+6/10/25|RE|tendencias-inmobiliarias-2025-que-buscan-los-compradores-en-argentina|Tendencias inmobiliarias 2025: qué buscan los compradores en Argentina|V|C|
+1/10/25|MKT|marketing-inmobiliario-disruptivo-como-hacer-ruido-y-atraer-mas-clientes|Marketing inmobiliario disruptivo: cómo hacer ruido y atraer más clientes|X||
+8/10/25|TIP|aprende-a-usar-la-psicologia-para-potenciar-tus-ventas-inmobiliarias|Aprendé a usar la psicología para potenciar tus ventas inmobiliarias|X||
+12/10/25|MKT|tendencias-tecnologicas-en-2026-como-transforma-la-ia-el-rubro-inmobiliario|Tendencias tecnológicas en 2026: cómo transforma la IA el rubro inmobiliario|X||
+3/10/25|TIP|de-emprendedor-a-empresario-inmobiliario-consejos-para-escalar-tu-negocio|De emprendedor a empresario inmobiliario: consejos para escalar tu negocio|X||
+7/10/25|MER|scoring-bancario-en-argentina-que-es-y-para-que-sirve|Scoring bancario en Argentina: qué es y para qué sirve|C|B|
+8/10/25|RE|como-abrir-una-inmobiliaria-en-argentina-requisitos-y-pasos-clave|Cómo abrir una inmobiliaria en Argentina: requisitos y pasos clave|X||
+17/9/25|TIP|programacion-neurolinguistica-inmobiliaria-que-es-y-como-usarla|Programación neurolingüística inmobiliaria: qué es y cómo usarla|X||
+6/9/25|TIP|como-lograr-la-mayor-productividad-en-el-rubro-inmobiliario|¿Cómo lograr la mayor productividad en el rubro inmobiliario?|X||
+15/9/25|MKT|como-mejorar-tu-trabajo-inmobiliario-con-la-ayuda-de-la-ia|¿Cómo mejorar tu trabajo inmobiliario con la ayuda de la IA?|X||
+17/9/25|PRO|prospeccion-inmobiliaria-el-nucleo-estrategico-que-sostiene-el-crecimiento-de-tu-negocio|Prospección inmobiliaria: el núcleo estratégico de tu negocio|X||
+17/9/25|RE|deinmobiliarios-la-red-que-potencia-a-los-corredores-inmobiliarios|deinmobiliarios: la red que potencia a los corredores inmobiliarios|X||
+3/9/25|CAP|como-destacar-en-la-captacion-de-propiedades|¿Cómo destacar en la captación de propiedades?|X||
+2/9/25|MER|variables-clave-del-mercado-inmobiliario-argentino-y-como-interpretarlas|Variables clave del mercado inmobiliario argentino y cómo interpretarlas|I|C|
+17/8/25|MUE|como-ofrecer-la-mejor-experiencia-al-mostrar-una-propiedad|¿Cómo ofrecer la mejor experiencia al mostrar una propiedad?|V|C|
+19/8/25|MKT|aprende-a-armar-tu-plan-de-negocios-para-el-sector-inmobiliario|Aprendé a armar tu plan de negocios para el sector inmobiliario|X||
+21/8/25|CAP|como-captar-un-lote-y-venderlo|¿Cómo captar un lote y venderlo?|V|C|
+17/8/25|PRO|la-importancia-de-prospectar-y-generar-relaciones-para-claudio-ciarallo|La importancia de prospectar y generar relaciones para Claudio Ciarallo|X||
+12/8/25|TIP|objetivos-y-estrategias-de-ventas-inmobiliarias|Objetivos y estrategias de ventas inmobiliarias|X||
+9/8/25|MER|como-evitar-la-timba-financiera|¿Cómo evitar la timba financiera?|I|C|
+5/8/25|MER|comprar-o-alquilar-que-conviene-hacer-en-2025|Comprar o alquilar: ¿qué conviene hacer en 2025?|C|B|Actualizar a hoy
+6/8/25|RE|como-elegir-la-mejor-inmobiliaria-en-argentina-en-2025|¿Cómo elegir la mejor inmobiliaria en Argentina en 2025?|V|A|Cómo elegir a quién le confiás la venta de tu casa
+31/7/25|RE|tendencias-inmobiliarias-2025-sostenibilidad-tecnologia-y-multifuncionalidad|Tendencias inmobiliarias 2025: sostenibilidad, tecnología y multifuncionalidad|X||
+31/7/25|NEG|todo-lo-que-tenes-que-saber-sobre-el-proceso-de-negociacion|Todo lo que tenés que saber sobre el proceso de negociación|V|B|
+23/7/25|PRO|que-es-la-prospeccion-en-el-sector-inmobiliario|¿Qué es la prospección en el sector inmobiliario?|X||
+14/7/25|RE|dudas-mas-frecuentes-antes-de-dar-el-salto-como-inmobiliario|Dudas más frecuentes antes de dar el salto como inmobiliario|X||
+16/7/25|MER|inversion-inteligente-acciones-o-propiedades-cual-elegir|Inversión inteligente: acciones o propiedades, ¿cuál elegir?|I|B|
+3/7/25||el-diccionario-del-inmobiliario-los-conceptos-mas-usados|El diccionario del inmobiliario: los conceptos más usados|X||Duplica el diccionario A-Z
+2/7/25|MKT|como-vender-tu-propiedad-a-mejor-precio-y-mas-rapido|¿Cómo vender tu propiedad a mejor precio y más rápido?|V|A|
+2/7/25|TIP|como-convertirte-en-el-mejor-vendedor-inmobiliario|¿Cómo convertirte en el mejor vendedor inmobiliario?|X||
+4/6/25|MER|airbnb-o-alquiler-a-largo-plazo-comparativa-en-caba|Airbnb o alquiler a largo plazo: comparativa en CABA|I|C|
+3/6/25|MER|3-senales-que-anticipan-un-boom-inmobiliario-en-argentina|3 señales que anticipan un boom inmobiliario en Argentina|I|C|
+4/6/25|MKT|como-convertir-likes-en-ventas|¿Cómo convertir likes en ventas?|X||
+5/6/25|MKT|10-ideas-de-contenido-inmobiliario-para-potenciar-tu-carrera|10 ideas de contenido inmobiliario para potenciar tu carrera|X||
+5/6/25|NEG|como-reservar-una-propiedad-paso-a-paso|Cómo reservar una propiedad paso a paso|C|A|
+4/6/25|PRO|como-construir-un-buen-vinculo-con-tu-cliente|¿Cómo construir un buen vínculo con tu cliente?|X||
+3/6/25|TIP|guia-completa-para-comprar-una-propiedad|Guía completa para comprar una propiedad|C|A|
+3/6/25|MER|como-cerro-el-mercado-inmobiliario-en-el-primer-trimestre-de-2025|¿Cómo cerró el mercado inmobiliario en el primer trimestre del 2025?|X||Datos viejos
+6/5/25|NEG|como-negociar-y-vender-como-el-mejor-profesional-inmobiliario|Cómo negociar y vender como el mejor profesional inmobiliario|X||
+4/5/25|TAS|como-debo-prepararme-para-realizar-una-tasacion|¿Cómo debo prepararme para realizar una tasación?|V|B|Cómo preparar tu casa para la tasación
+3/5/25|MER|aprende-a-invertir-como-un-experto|Aprendé a invertir como un experto|I|C|
+1/5/25|TIP|como-optimizar-espacios-pequenos-para-vender-mas|¿Cómo optimizar espacios pequeños para vender más?|V|B|
+14/4/25|TIP|por-que-rodearte-de-los-mejores-inmobiliarios-hace-que-tengas-mas-exito|¿Por qué rodearte de los mejores inmobiliarios hace que tengas más éxito?|X||
+8/4/25|RE|como-se-encuentran-los-precios-de-las-propiedades-en-caba|¿Cómo se encuentran los precios de las propiedades en CABA?|X||Datos viejos
+1/4/25|ENT|ingenieros-inmobiliarios-el-exito-detras-de-la-optimizacion-de-los-procesos|Ingenieros Inmobiliarios: el éxito detrás de la optimización de los procesos|X||
+28/3/25|TIP|santi-magnin-nos-ofrece-sus-tips-mas-importantes-para-tener-exito-como-inmobiliario|Santi Magnin nos ofrece sus tips más importantes para tener éxito como inmobiliario|X||
+4/3/25|MER|como-ahorrar-e-invertir-para-ser-un-emprendedor-inmobiliario-exitoso|Cómo ahorrar e invertir para ser un emprendedor inmobiliario exitoso|X||
+5/3/25|MKT|cuentas-inmobiliarias-que-tenes-que-seguir-en-tiktok-este-2025|Cuentas inmobiliarias que tenés que seguir en TikTok este 2025|X||
+9/11/24|TIP|donde-estudiar-corretaje-inmobiliario-en-2025|¿Dónde estudiar corretaje inmobiliario en el 2025?|X||
+6/11/24|CAP|como-perfilar-un-cliente-inmobiliario-que-quiere-vender|¿Cómo perfilar un cliente inmobiliario que quiere vender?|X||
+6/11/24||como-se-hace-la-tasacion-de-una-propiedad|¿Cómo se hace la tasación de una propiedad?|V|A|
+1/11/24|MER|como-viene-el-mercado-inmobiliario-en-argentina-2024|¿Cómo viene el mercado inmobiliario en Argentina 2024?|X||Datos viejos
+28/7/24|MER|como-influyen-los-salarios-en-el-mercado-inmobiliario-en-argentina-2024|¿Cómo influyen los salarios en el mercado inmobiliario en Argentina 2024?|X||Datos viejos
+23/8/24|MER|que-pasa-con-el-valor-de-las-propiedades-en-argentina-2024|¿Qué pasa con el valor de las propiedades en Argentina 2024?|X||Datos viejos
+1/8/24|MKT|guia-para-publicar-inmuebles-en-portales-inmobiliarios-gratis|Guía para publicar inmuebles en portales inmobiliarios gratis|X||
+9/8/24|RE|que-es-una-inmobiliaria-digital|¿Qué es una inmobiliaria digital?|X||
+13/8/24|TAS|que-documentacion-necesito-para-vender-una-casa|¿Qué documentación necesito para vender una casa?|V|P|Ya publicada en malek.com.ar
+28/8/24|RE|que-tipos-de-inmobiliarias-existen-2|¿Qué tipos de inmobiliarias existen?|V|C|
+22/8/24|MKT|que-es-un-funnel-de-venta-inmobiliario|¿Qué es un funnel de venta inmobiliario?|X||
+22/9/24|MER|cual-es-el-mejor-barrio-de-caba-para-invertir-en-propiedades|¿Cuál es el mejor barrio de CABA para invertir en propiedades?|I|B|Actualizar datos
+10/9/24|RE|cual-es-la-mejor-inmobiliaria-de-argentina-2024|¿Cuál es la mejor inmobiliaria de Argentina 2024?|X||
+3/4/24|MER|informe-inmobiliario-de-la-ciudad-autonoma-de-buenos-aires-primer-trimestre-2024|Informe inmobiliario de CABA: primer trimestre 2024|X||Datos viejos
+6/10/24|MER|que-puedo-hacer-con-un-credito-hipotecario-en-argentina|¿Qué puedo hacer con un crédito hipotecario en Argentina?|C|C|
+10/10/24|MER|que-credito-hipotecario-me-conviene-sacar|¿Qué crédito hipotecario me conviene sacar?|C|C|
+1/10/24|MER|conviene-invertir-en-propiedades-en-argentina-2024|¿Conviene invertir en propiedades en Argentina 2024?|I|C|Datos viejos
+17/10/24|TIP|3-preguntas-frecuentes-a-la-hora-de-fijar-objetivos-inmobiliarios|3 preguntas frecuentes a la hora de fijar objetivos inmobiliarios|X||
+1/10/24|TIP|por-que-es-importante-definir-objetivos-como-corredor-inmobiliario|¿Por qué es importante definir objetivos como corredor inmobiliario?|X||
+9/6/24|RE|que-inmobiliaria-tiene-las-mejores-comisiones-por-venta|¿Qué inmobiliaria tiene las mejores comisiones por venta?|X||
+3/6/24|MER|como-son-los-creditos-hipotecarios-en-argentina-2024|¿Cómo son los créditos hipotecarios en Argentina 2024?|X||Datos viejos
+5/6/24|MER|que-es-un-token-inmobiliario|¿Qué es un token inmobiliario?|I|C|
+17/5/24|LID|con-deinmobiliarios-dimitri-logro-triplicar-sus-ventas-y-expandir-su-negocio|Con deinmobiliarios Dimitri logró triplicar sus ventas|X||
+1/5/24|RE|que-es-el-metodo-flipping-house|¿Qué es el método flipping house?|I|C|
+11/5/24|MKT|como-usar-la-inteligencia-artificial-para-crear-amoblamientos-virtuales|¿Cómo usar la inteligencia artificial para crear amoblamientos virtuales?|V|B|Amoblamiento virtual: por qué lo uso en tu casa
+8/5/24|RE|valor-del-m2-en-caba-en-2024-segun-el-barrio|Valor del m2 en CABA en 2024 según el barrio|X||Datos viejos
+17/4/24|MER|criptomonedas-en-el-mercado-inmobiliario|Criptomonedas en el mercado inmobiliario|I|C|
+15/4/24|MKT|mejores-portales-inmobiliarios-para-vender-propiedades-en-2024|Mejores portales inmobiliarios para vender propiedades en 2024|V|C|
+12/4/24|MER|el-crowdfunding-inmobiliario-es-una-buena-inversion|¿El crowdfunding inmobiliario es una buena inversión?|I|C|
+10/3/24|TIP|cuales-son-los-gastos-a-la-hora-de-vender-o-comprar-una-propiedad-en-2024|¿Cuáles son los gastos a la hora de vender o comprar una propiedad en 2024?|V|A|Gastos al vender: actualizar datos
+8/3/24|RE|como-elegir-una-red-inmobiliaria|¿Cómo elegir una red inmobiliaria?|X||
+7/3/24|TIP|como-vender-propiedades-cuando-nadie-compra|¿Cómo vender propiedades cuando "nadie" compra?|V|B|
+5/2/24|ENT|transformacion-y-expansion-de-marcelo-pessah|Transformación y expansión de Marcelo Pessah|X||
+5/2/24|RE|como-crecer-en-el-rubro-inmobiliario-en-el-2024|¿Cómo crecer en el rubro inmobiliario en el 2024?|X||
+1/2/24|MKT|tendencias-2024-como-crear-contenido-inmobiliario-en-redes-sociales|Tendencias 2024: cómo crear contenido inmobiliario en redes sociales|X||
+2/2/24|TIP|refacciones-low-cost-en-argentina-aprende-a-remodelar-tu-bano-cocina-y-habitacion-a-un-bajo-costo|Refacciones low cost en Argentina: baño, cocina y habitación a bajo costo|V|B|
+1/1/24|TIP|6-pasos-para-abrir-una-inmobiliaria-en-2024|6 pasos para abrir una inmobiliaria en 2024|X||
+1/1/24|MER|que-se-viene-en-el-mercado-inmobiliario-en-el-2024|¿Qué se viene en el mercado inmobiliario en el 2024?|X||Datos viejos
+31/12/23|MKT|como-usar-chat-gpt-en-el-rubro-inmobiliario|¿Cómo usar Chat GPT en el rubro inmobiliario?|X||
+29/12/23|TIP|recap-2023-deinmobiliarios|Recap 2023 deinmobiliarios|X||
+22/12/23|ENT|marcela-genta-el-boom-inmobiliario-en-redes-sociales|Marcela Genta: el boom inmobiliario en redes sociales|X||
+6/12/23|MER|valor-del-metro-cuadrado-por-barrios-en-caba|Valor del metro cuadrado por barrios en CABA|X||Datos viejos
+4/12/23|ENT|exequiel-petagna-nos-cuenta-como-mejorar-nuestro-embudo-de-conversion-inmobiliaria|Exequiel Petagna: cómo mejorar el embudo de conversión inmobiliaria|X||
+1/12/23|TIP|como-organizar-la-comunicacion-interna-de-tu-inmobiliaria|¿Cómo organizar la comunicación interna de tu inmobiliaria?|X||
+14/11/23|TIP|3-tips-para-vender-una-propiedad-en-una-zona-sin-demanda|3 tips para vender una propiedad en una zona sin demanda|V|B|
+14/11/23|MER|que-va-a-pasar-con-el-mercado-inmobiliario-en-argentina-luego-de-las-elecciones|¿Qué va a pasar con el mercado inmobiliario luego de las elecciones?|X||Datos viejos
+27/10/23|MER|cual-es-el-valor-del-m2-en-recoleta-para-la-venta-2023|¿Cuál es el valor del m2 en Recoleta para la venta 2023?|B|C|Solo con datos actualizados
+18/10/23|MER|cual-es-el-valor-del-m2-en-villa-urquiza-para-la-venta-2023|¿Cuál es el valor del m2 en Villa Urquiza para la venta 2023?|B|C|Solo con datos actualizados
+3/11/23|MER|cual-es-el-valor-del-m2-en-palermo-para-la-venta-2023|¿Cuál es el valor del m2 en Palermo para la venta 2023?|B|C|Solo con datos actualizados
+2/11/23|MER|cual-es-el-valor-del-m2-en-flores-para-la-venta-2023|¿Cuál es el valor del m2 en Flores para la venta 2023?|B|C|Solo con datos actualizados
+20/10/23|MER|cual-es-el-valor-del-m2-en-colegiales-para-la-venta-2023|¿Cuál es el valor del m2 en Colegiales para la venta 2023?|B|C|Solo con datos actualizados
+3/11/23|MER|cuanto-vale-el-metro-cuadrado-en-caballito-para-la-venta-en-2023|¿Cuánto vale el metro cuadrado en Caballito para la venta en 2023?|B|C|Solo con datos actualizados
+1/11/23|MER|cual-es-el-valor-del-m2-en-belgrano-para-la-venta-2023|¿Cuál es el valor del m2 en Belgrano para la venta 2023?|B|C|Solo con datos actualizados
+24/10/23|MER|cual-es-el-valor-del-metro-cuadrado-en-almagro-para-la-venta-en-2023|¿Cuál es el valor del metro cuadrado en Almagro para la venta en 2023?|B|C|Solo con datos actualizados
+30/10/23|TIP|como-vender-tu-casa-en-4-pasos|¿Cómo vender tu casa en 4 pasos?|V|A|
+24/10/23|MKT|ux-inmobiliaria-como-estrategia-de-venta|UX inmobiliaria como estrategia de venta|X||
+16/10/23|TIP|un-dia-en-la-vida-de-un-corredor-inmobiliario|Un día en la vida de un corredor inmobiliario|X||
+13/10/23|TIP|cual-es-la-mejor-inmobiliaria-para-trabajar-en-el-2023|¿Cuál es la mejor inmobiliaria para trabajar en el 2023?|X||
+10/10/23|MER|3-libros-para-aprender-a-invertir|3 libros para aprender a invertir|I|C|
+2/10/23|TIP|los-5-errores-mas-comunes-que-cometen-los-inmobiliarios-evitalos|Los 5 errores más comunes que cometen los inmobiliarios|X||
+20/9/23|TIP|como-gestionar-una-inmobiliaria|¿Cómo gestionar una inmobiliaria?|X||
+21/8/23|TIP|conviene-lanzarse-como-corredor-inmobiliario-independiente-sin-tener-experiencia|¿Conviene lanzarse como corredor independiente sin experiencia?|X||
+18/8/23|TIP|los-mejores-procesos-comerciales-para-lograr-ventas-inmobiliarias|Los mejores procesos comerciales para lograr ventas inmobiliarias|X||
+14/8/23|MKT|que-es-mejor-una-marca-personal-o-una-empresa|¿Qué es mejor una marca personal o una empresa?|X||
+11/8/23|PRO|como-hacer-seguimiento-infinito-a-tus-clientes-inmobiliarios|¿Cómo hacer seguimiento infinito a tus clientes inmobiliarios?|X||
+9/8/23|TIP|top-6-aplicaciones-que-todo-inmobiliario-debe-tener|Top 6 aplicaciones que todo inmobiliario debe tener|X||
+4/8/23|TIP|como-crear-la-propuesta-de-valor-perfecta-para-tu-inmobiliaria|¿Cómo crear la propuesta de valor perfecta para tu inmobiliaria?|X||
+2/8/23|RE|departamento-nuevo-o-usado-que-tener-en-cuenta-a-la-hora-de-comprar|¿Departamento nuevo o usado?: qué tener en cuenta a la hora de comprar|C|C|Duplica nuevo vs usado 2026
+1/8/23|MER|estamos-viviendo-una-nueva-crisis-del-ladrillo|¿Estamos viviendo una nueva crisis del ladrillo?|X||Datos viejos
+8/7/23|PRO|como-fidelizar-clientes-inmobiliarios|¿Cómo fidelizar clientes inmobiliarios?|X||
+7/7/23|MKT|crea-videos-para-tus-redes-inmobiliarias-plantillas-calendarizacion-y-herramientas|Creá videos para tus redes inmobiliarias|X||
+6/7/23|MER|airbnb-es-un-buen-negocio-inmobiliario|¿Airbnb es un buen negocio inmobiliario?|I|C|
+6/7/23|MKT|seo-en-portales-inmobiliarios-como-aparecer-primero-en-en-zonaprop-mercadolibre-inmuebles-o-argenprop|SEO en portales inmobiliarios: ¿cómo aparecer primero?|X||
+4/7/23|TAS|como-tasar-una-casa-o-un-departamento|¿Cómo tasar una casa o un departamento?|V|B|
+3/7/23|MER|cuantas-propiedades-se-venden-en-argentina-en-2023|¿Cuántas propiedades se venden en Argentina en 2023?|X||Datos viejos
+2/7/23|TIP|como-organizar-tu-agenda-inmobiliaria-para-alcanzar-el-exito|¿Cómo organizar tu agenda inmobiliaria?|X||
+1/7/23|LID|habilidades-y-fortalezas-del-corredor-inmobiliario|Habilidades y fortalezas del corredor inmobiliario|X||
+8/6/23|TIP|inmobiliaria-para-principiantes|Inmobiliaria para principiantes|X||
+7/6/23|LID|como-atraer-talento-a-tu-equipo-inmobiliario|¿Cómo atraer talento a tu equipo inmobiliario?|X||
+5/6/23|MER|metricas-para-tu-negocio-inmobiliario|Métricas para tu negocio inmobiliario|X||
+4/6/23|TIP|2-libros-que-todo-corredor-inmobiliario-debe-leer|2 libros que todo corredor inmobiliario debe leer|X||
+3/6/23|CAP|como-darse-cuenta-que-una-propiedad-no-es-vendible|¿Cómo darse cuenta que una propiedad no es vendible?|V|B|Por qué tu casa no se vende
+2/6/23|MER|como-comprar-departamentos-baratos-en-caba|¿Cómo comprar departamentos baratos en CABA?|C|B|
+1/6/23|TIP|preguntas-frecuentes-sobre-ventas-inmobiliarias|Preguntas frecuentes sobre ventas inmobiliarias|V|B|
+8/6/23|MKT|evita-3-cosas-en-el-instagram-de-tu-inmobiliaria|¡Evitá 3 cosas en el Instagram de tu inmobiliaria!|X||
+2/5/23|MKT|humaniza-tu-estrategia-de-marketing-inmobiliario-para-potenciar-tu-negocio|Humanizá tu estrategia de marketing inmobiliario|X||
+9/5/23|NEG|como-comunicar-malas-noticias-en-el-sector-inmobiliario|¿Cómo comunicar malas noticias en el sector inmobiliario?|X||
+5/8/23|MKT|por-que-trabajar-tu-propia-marca-personal-inmobiliaria|¿Por qué trabajar tu propia marca personal inmobiliaria?|X||
+5/7/23|MKT|como-promocionar-propiedades-en-2023|¿Cómo promocionar propiedades en el 2023?|X||
+5/7/23|CAP|como-elevar-tu-ticket-promedio-como-corredor-inmobiliario|¿Cómo elevar tu ticket promedio como corredor inmobiliario?|X||
+6/5/23|TIP|5-habitos-para-ser-un-buen-corredor-inmobiliario|5 hábitos para ser un buen corredor inmobiliario|X||
+5/5/23|NEG|como-negociar-representando-al-comprador|¿Cómo negociar representando al comprador?|C|C|
+4/5/23|TIP|peliculas-que-todo-inmobiliario-deberia-ver|Películas que todo inmobiliario debería ver|X||
+10/4/23|RE|como-diferenciar-a-tu-inmobiliaria-de-la-competencia|¿Cómo diferenciar a tu inmobiliaria de la competencia?|X||
+10/4/23|LID|por-que-les-va-bien-a-los-que-les-va-bien-en-el-rubro-inmobiliario|¿Por qué les va bien a los que les va bien en el rubro?|X||
+9/4/23|RE|la-mejor-forma-de-capacitarte-para-ser-corredor-inmobiliario|La mejor forma de capacitarte para ser corredor inmobiliario|X||
+9/4/23|TIP|ideas-creativas-y-proactivas-para-vender-un-inmueble|Ideas creativas y proactivas para vender un inmueble|V|C|
+8/4/23|MER|cual-es-el-mejor-momento-para-comprar-un-departamento|¿Cuál es el mejor momento para comprar un departamento?|C|C|
+7/4/23|LID|como-ser-un-buen-ceo-inmobiliario|¿Cómo ser un buen CEO inmobiliario?|X||
+6/4/23|LID|como-delegar-tareas-en-el-rubro-inmobiliario|¿Cómo delegar tareas en el rubro inmobiliario?|X||
+4/4/23|PRO|como-crecer-en-el-rubro-inmobiliario-sin-una-base-de-contactos|¿Cómo crecer en el rubro inmobiliario sin una base de contactos?|X||
+25/3/23|TIP|como-hacer-un-cv-para-captar-la-atencion-de-las-inmobiliarias|¿Cómo hacer un CV para captar la atención de las inmobiliarias?|X||
+23/3/23|MKT|como-iniciarte-en-publicidad-inmobiliaria-digital-meta-y-google-ads|¿Cómo iniciarte en publicidad inmobiliaria digital?|X||
+21/3/23|NEG|que-es-la-ficha-de-visita-inmobiliaria-y-como-aprovecharla|¿Qué es la ficha de visita inmobiliaria y cómo aprovecharla?|X||
+17/3/23|MUE|transforma-visitas-de-propiedades-en-ventas|¡Transformá visitas de propiedades en ventas!|X||
+13/3/23|CAP|como-es-el-embudo-de-conversion-inmobiliario|¿Cómo es el embudo de conversión inmobiliario?|X||
+15/3/23|TIP|como-usar-la-inteligencia-artificial-en-el-rubro-inmobiliario|¿Cómo usar la Inteligencia Artificial en el rubro inmobiliario?|X||
+14/3/23|CAP|como-preparar-la-primera-reunion-con-un-propietario-que-quiere-vender-su-inmueble|¿Cómo preparar la primera reunión con un propietario que quiere vender?|V|B|Qué pasa en la primera reunión cuando decidís vender
+8/3/23|LID|por-que-las-mujeres-eligen-el-rubro-inmobiliario-para-trabajar|¿Por qué las mujeres eligen el rubro inmobiliario para trabajar?|X||
+13/2/23|TIP|como-definir-metas-y-objetivos-para-tu-negocio-inmobiliario-en-el-2023|¿Cómo definir metas y objetivos para tu negocio inmobiliario?|X||
+12/2/23|RE|cuanto-cuesta-remodelar-un-departamento-en-argentina|¿Cuánto cuesta remodelar un departamento en Argentina?|C|C|Datos viejos
+10/2/23|CAP|como-comprar-tu-primera-propiedad|¿Cómo comprar tu primera propiedad?|C|B|
+10/2/23|NET|como-elegir-proveedores-para-tu-negocio-inmobiliario|¿Cómo elegir proveedores para tu negocio inmobiliario?|X||
+8/2/23|MKT|que-son-las-visitas-virtuales-de-360deg|¿Qué son las visitas virtuales de 360°?|V|B|El recorrido 360° de tu casa: para qué sirve
+5/2/23|RE|como-definir-los-estandares-de-calidad-de-mi-negocio-inmobiliario|¿Cómo definir los estándares de calidad de mi negocio?|X||
+3/2/23|CAP|cuantas-propiedades-debe-tener-mi-cartera-inmobiliaria|¿Cuántas propiedades debe tener mi cartera inmobiliaria?|V|A|Por qué trabajo con hasta 10 propiedades, nunca más
+2/2/23|NEG|variables-importantes-para-tener-exito-en-una-negociacion|Variables importantes para tener éxito en una negociación|X||
+4/1/23|MKT|como-mejorar-mis-avisos-para-vender-mas|¿Cómo mejorar mis avisos para vender más?|X||
+10/1/23|MUE|kit-inmobiliario-que-llevar-para-mostrar-una-propiedad|Kit inmobiliario: ¿qué llevar para mostrar una propiedad?|X||
+9/1/23|RE|cuanto-gana-un-corredor-inmobiliario-en-buenos-aires|¿Cuánto gana un corredor inmobiliario en Buenos Aires?|X||
+9/1/23|TIP|recomendaciones-para-emprender-un-negocio-inmobiliario-en-el-2023|Recomendaciones para emprender un negocio inmobiliario|X||
+8/1/23|MER|como-invertir-en-el-mercado-inmobiliario-con-poco-dinero|¿Cómo invertir en el mercado inmobiliario con poco dinero?|I|C|Duplica poco capital 2026
+7/1/23|NEG|como-elaborar-un-informe-de-estatus-semanal-de-una-propiedad|¿Cómo elaborar un informe de estatus semanal de una propiedad?|V|B|Los reportes que te mando mientras tu casa está en venta
+6/1/23|TIP|como-gestionar-un-presupuesto-para-tu-negocio-inmobiliario|¿Cómo gestionar un presupuesto para tu negocio inmobiliario?|X||
+5/1/23|MKT|como-usar-el-virtual-staging-para-vender-mas-propiedades|Cómo usar el Virtual Staging para vender más propiedades|V|C|Duplica amoblamiento virtual
+5/12/22|MER|como-se-prepara-el-mercado-inmobiliario-en-argentina-para-el-2023|¿Cómo se prepara el mercado inmobiliario para el 2023?|X||Datos viejos
+1/12/22|RE|cual-es-el-modelo-inmobiliario-que-mas-crecio-en-argentina-este-2022|¿Cuál es el modelo inmobiliario que más creció?|X||
+7/12/22|MKT|como-publicar-propiedades-en-portales-online-y-obtener-visualizaciones|¿Cómo publicar propiedades en portales online?|X||
+3/12/22|LID|como-crecer-en-el-rubro-inmobiliario|¿Cómo crecer en el rubro inmobiliario?|X||
+2/12/22|TAS|que-es-lo-que-le-da-valor-a-una-propiedad|¿Qué es lo que le da valor a una propiedad?|V|B|
+5/12/22|TAS|que-es-y-como-elaborar-una-autorizacion-de-venta-inmobiliaria|¿Qué es y cómo elaborar una autorización de venta inmobiliaria?|V|A|Qué firmás cuando firmás la autorización de venta
+4/12/22|RE|como-saber-si-una-inmobiliaria-es-seria|¿Cómo saber si una inmobiliaria es seria?|V|A|
+1/12/22|RE|tecnicas-de-venta-inmobiliaria-usando-automatizaciones|Técnicas de venta inmobiliaria usando automatizaciones|X||
+23/11/22|MKT|tiktok-para-vender-propiedades-por-marcela-genta|TikTok para vender propiedades, por Marcela Genta|X||
+17/11/22|MER|metricas-indicadores-y-kpis-inmobiliarios-por-diego-nieto|Métricas, indicadores y KPIs inmobiliarios|X||
+18/11/22|LID|como-ser-el-mejor-corredor-inmobiliario-en-7-pasos|Cómo ser el mejor corredor inmobiliario en 7 pasos|X||
+19/11/22|MER|como-va-a-cerrar-el-mercado-inmobiliario-en-2022|¿Cómo va a cerrar el mercado inmobiliario?|X||Datos viejos
+20/11/22|MER|house-flipping-en-argentina-conviene-frente-a-otras-inversiones|House flipping en Argentina: ¿conviene frente a otras inversiones?|I|C|
+21/11/22|MKT|youtube-para-corredores-inmobiliarios|YouTube para corredores inmobiliarios|X||
+1/11/22|MER|cuantas-escrituras-oficializo-el-colegio-de-escribanos-en-2022|¿Cuántas escrituras oficializó el Colegio de Escribanos en 2022?|X||Datos viejos
+3/11/22|TAS|conviene-firmar-una-autorizacion-de-venta-multiexclusiva|¿Conviene firmar una autorización de venta multiexclusiva?|V|B|
+2/11/22|MER|como-invierten-las-nuevas-generaciones|¿Cómo invierten las nuevas generaciones?|I|C|
+4/11/22|RE|que-es-una-inmobiliaria-tecnologica|¿Qué es una inmobiliaria tecnológica?|X||
+31/10/22|ENT|actitud-inmobiliaria-para-vender-mas-y-mejor-por-martha-monsalvo|Actitud inmobiliaria para vender más y mejor|X||
+25/10/22|CAP|herramientas-electricas-necesarias-en-el-sector-inmobiliario|Herramientas eléctricas necesarias en el sector inmobiliario|X||
+23/10/22|MKT|que-es-el-email-marketing-inmobiliario-y-como-crear-una-campana-exitosa|¿Qué es el email marketing inmobiliario?|X||
+20/10/22|MKT|que-es-el-seo-inmobiliario|¿Qué es el SEO inmobiliario?|X||
+18/10/22|PRO|como-captar-clientes-inmobiliarios-haciendo-farming-demografico|¿Cómo captar clientes haciendo farming demográfico?|X||
+17/10/22|ENT|vender-propiedades-rapido-y-sin-estres-los-nuevos-inmobiliarios-01-con-tomas-oubina|Vender propiedades rápido y sin estrés, por Tomás Oubiña|X||
+9/10/22|MKT|herramientas-digitales-que-todo-inmobiliario-deberia-usar|Herramientas digitales que todo inmobiliario debería usar|X||
+5/10/22|TAS|que-es-un-informe-de-home-staging-inmobiliario|¿Qué es un informe de Home Staging inmobiliario?|V|B|
+7/10/22|PRO|que-es-un-metodo-de-prospeccion|¿Qué es un método de prospección?|X||
+2/10/22|PRO|prospectar-a-largo-plazo-vs-prospectar-a-corto-plazo|Prospectar a largo plazo vs a corto plazo|X||
+29/9/22|TIP|como-facturar-1-millon-de-dolares-en-comisiones-en-5-anos|¿Cómo facturar 1 millón de dólares en comisiones en 5 años?|X||
+27/9/22|MKT|guia-para-desarrollar-tu-marca-personal-inmobiliaria|Guía para desarrollar tu marca personal inmobiliaria|X||
+18/9/22|RE|que-es-y-como-arrancar-en-real-estate|¿Qué es y cómo arrancar en Real Estate?|X||
+12/10/22|TIP|que-libros-debe-leer-un-inmobiliario|¿Qué libros debe leer un inmobiliario?|X||
+11/9/22|TIP|economia-conductual-para-inmobiliarios-como-usar-la-psicologia-para-cerrar-negocios|Economía conductual para inmobiliarios|X||
+14/9/22|MKT|que-es-el-contrarian-marketing|¿Qué es el contrarian marketing?|X||
+6/9/22|PRO|como-capitalizar-tus-charlas-y-aprovecharlas-como-estrategia-de-prospeccion|¿Cómo capitalizar tus charlas como estrategia de prospección?|X||
+25/8/22|MER|que-es-el-crowdfunding-inmobiliario|¿Qué es el crowdfunding inmobiliario?|I|C|
+23/8/22|MER|que-variables-aumentan-o-disminuyen-el-valor-de-una-propiedad|Qué variables aumentan o disminuyen el valor de una propiedad|V|B|
+14/8/22|TAS|dudas-frecuentes-de-tus-clientes-en-una-tasacion|Dudas frecuentes de tus clientes en una tasación|V|A|Las preguntas que más me hacen cuando taso una casa
+15/3/24|TIP|fix-and-flip-comprar-refaccionar-y-vender-un-departamento-de-dos-ambientes|Fix and flip: comprar, refaccionar y vender un 2 ambientes|I|C|
+10/8/22|NEG|reservas-inmobiliarias-que-implican-y-como-tomarlas|Reservas inmobiliarias: qué implican y cómo tomarlas|C|B|
+9/8/22|NET|por-que-hacer-un-mastermind-inmobiliario|¿Por qué hacer un mastermind inmobiliario?|X||
+4/8/22|MKT|instagram-para-inmobiliarias-como-gestionar-tu-cuenta|Instagram para inmobiliarias: ¿cómo gestionar tu cuenta?|X||
+2/8/22|MER|nociones-basicas-para-invertir-en-el-rubro-inmobiliario|Nociones básicas para invertir en el rubro inmobiliario|I|C|
+1/8/22|CAP|como-hacer-farming-geografico-inmobiliario-con-exito|Cómo hacer farming geográfico inmobiliario con éxito|X||
+3/8/22|TAS|que-me-pueden-preguntar-en-una-tasacion-inmobiliaria|¿Qué me pueden preguntar en una tasación inmobiliaria?|V|B|
+1/7/22|RE|economia-de-la-pasion-en-el-rubro-inmobiliario|Economía de la pasión en el rubro inmobiliario|X||
+4/7/22|TIP|3-claves-para-tener-exito-en-el-rubro-inmobiliario|3 claves para tener éxito en el rubro inmobiliario|X||
+6/7/22|TAS|paso-a-paso-de-como-hacer-una-pre-tasacion|Paso a paso de cómo hacer una pre-tasación|X||
+8/7/22|CAP|como-captar-todas-las-propiedades-que-vas-a-tasar|¿Cómo captar todas las propiedades que vas a tasar?|X||
+11/7/22|MKT|como-comunicar-tu-propuesta-de-valor-inmobiliaria|¿Cómo comunicar tu propuesta de valor inmobiliaria?|X||
+14/7/22|PRO|errores-tenes-que-evitar-para-no-perder-clientes|Errores que tenés que evitar para no perder clientes|X||
+16/7/22|MKT|copywriting-inmobiliario-como-redactar-avisos-publicitarios|Copywriting inmobiliario: ¿cómo redactar avisos?|X||
+2/6/22|TIP|como-encontrar-al-cliente-perfecto-para-una-propiedad|¿Cómo encontrar al cliente perfecto para una propiedad?|X||
+9/6/22|LID|como-ser-un-corredor-inmobiliario-de-referencia-para-tus-contactos|¿Cómo ser un corredor de referencia para tus contactos?|X||
+8/6/22|MER|como-comprar-un-departamento-en-argentina-2022|¿Cómo comprar un departamento en Argentina?|C|C|Datos viejos
+5/6/22|NEG|como-definir-los-honorarios-del-corredor-inmobiliario|¿Cómo definir los honorarios del corredor inmobiliario?|V|C|
+16/5/22|TAS|que-es-una-escritura-traslativa-de-dominio|¿Qué es una escritura traslativa de dominio?|C|B|
+23/5/22|MKT|4-pasos-para-definir-tu-estrategia-de-marketing-de-contenidos-inmobiliarios|4 pasos para definir tu estrategia de marketing de contenidos|X||
+3/6/22|NEG|4-pasos-para-negociar-el-precio-de-una-propiedad-y-cerrar-una-venta|4 pasos para negociar el precio de una propiedad y cerrar una venta|V|B|
+27/5/22|TAS|que-es-el-refuerzo-inmobiliario-y-como-es-el-proceso|¿Qué es el refuerzo inmobiliario y cómo es el proceso?|C|B|
+9/5/22|NEG|como-cerrar-una-venta-inmobiliaria|¿Cómo cerrar una venta inmobiliaria?|X||
+22/4/22|PRO|como-identificar-clientes-potenciales|¿Cómo identificar clientes potenciales?|X||
+20/5/22|MER|tips-para-invertir-en-propiedades-en-el-2022|Tips para invertir en propiedades|I|C|Datos viejos
+13/5/22|MER|inversiones-inmobiliarias-una-propiedad-grande-o-muchas-pequenas|Inversiones inmobiliarias: una propiedad grande o muchas pequeñas|I|B|
+6/6/22|LID|claves-para-ser-un-buen-lider-en-el-rubro-inmobiliario|Claves para ser un buen líder en el rubro inmobiliario|X||
+30/5/22|NEG|como-lograr-que-el-propietario-vendedor-acepte-la-oferta-del-potencial-comprador|¿Cómo lograr que el propietario acepte la oferta?|X||
+26/5/22|TAS|como-tasar-una-propiedad-sin-comparables|¿Cómo tasar una propiedad sin comparables?|V|C|
+24/5/22|LID|que-tener-en-cuenta-al-armar-tu-equipo-de-trabajo-inmobiliario|¿Qué tener en cuenta al armar tu equipo inmobiliario?|X||
+19/5/22|MER|lo-que-se-viene-en-el-mercado-inmobiliario-en-el-2022|Lo que se viene en el mercado inmobiliario|X||Datos viejos
+17/5/22|NEG|como-es-el-journey-de-un-cliente-inmobiliario-y-como-acompanarlo-en-cada-instancia|¿Cómo es el journey de un cliente inmobiliario?|X||
+12/5/22|TIP|4-pasos-para-hacer-crecer-tu-negocio-inmobiliario|4 pasos para hacer crecer tu negocio inmobiliario|X||
+10/5/22|RE|que-son-los-nuevos-modelos-de-negocio-inmobiliarios|¿Qué son los Nuevos Modelos de Negocios Inmobiliarios?|X||
+5/5/22|TIP|3-ideas-para-elevar-el-valor-de-una-propiedad-antes-de-venderla|3 ideas para elevar el valor de una propiedad antes de venderla|V|A|
+3/5/22|TIP|como-vender-propiedades-rurales|¿Cómo vender propiedades rurales?|X||Malek solo CABA
+28/4/22|MKT|5-motivos-por-los-que-no-logras-vender-una-propiedad|5 motivos por los que no lográs vender una propiedad|V|B|
+26/4/22|MER|indicadores-para-medir-los-resultados-de-tu-negocio-inmobiliario|Indicadores para medir los resultados de tu negocio|X||
+26/2/25|NET|networking-inmobiliario-consejos-y-beneficios-del-trabajo-en-red|Networking inmobiliario: consejos y beneficios del trabajo en red|X||
+19/4/22|MUE|como-vestirte-al-mostrar-propiedades|¿Cómo vestirte al mostrar propiedades?|X||
+14/4/22|RE|las-mejores-inmobiliarias-para-trabajar-en-el-2022|Los mejores modelos inmobiliarios para trabajar|X||
+12/4/22|MKT|cuales-son-los-mejores-portales-inmobiliarios-de-argentina-para-publicar-propiedades|¿Cuáles son los mejores portales inmobiliarios de Argentina?|V|C|
+7/4/22|MKT|cuales-son-las-mejores-redes-sociales-para-inmobiliarias|¿Cuáles son las mejores redes sociales para inmobiliarias?|X||
+5/4/22|MKT|las-mejores-cuentas-inmobiliarias-de-tiktok-para-seguir-en-2022|Las mejores cuentas inmobiliarias de TikTok|X||
+31/3/22|MKT|como-generar-contenido-inmobiliario-para-tiktok|¿Cómo generar contenido inmobiliario para TikTok?|X||
+24/3/22|PRO|como-generar-confianza-con-el-cliente-inmobiliario|¿Cómo generar confianza con el cliente inmobiliario?|X||
+22/3/22|TIP|requisitos-para-abrir-una-inmobiliaria-en-argentina|Requisitos para abrir una inmobiliaria en Argentina|X||
+17/3/22|MUE|como-mostrar-una-propiedad|¿Cómo mostrar una propiedad?|X||
+15/3/22|TIP|4-tips-para-llevar-adelante-tu-negocio-inmobiliario|4 tips para llevar adelante tu negocio inmobiliario|X||
+10/3/22|CAP|como-captar-propiedades-en-el-2022-2023|¿Cómo captar propiedades?|X||
+8/3/22|TIP|donde-estudiar-corretaje-inmobiliario-en-el-2022|¿Dónde estudiar corretaje inmobiliario?|X||
+3/3/22|MKT|plan-de-marketing-inmobiliario|Plan de Marketing Inmobiliario|X||
+1/3/22|TIP|como-abrir-una-inmobiliaria-en-el-2022-2023|¿Cómo abrir una inmobiliaria?|X||
