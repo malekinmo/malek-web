@@ -3,437 +3,1525 @@
   "propiedad": "Av. La Plata 100",
   "barrio": "Caballito / Almagro",
   "foto": "/images/uploads/Av La Plata 164-1.jpg",
-  "condiciones": {
-    "valor": "USD 94.000",
-    "formaPago": "Contado efectivo",
-    "plazoAprobacion": "Hasta el 16 de noviembre de 2026",
-    "plazoFirma": "Hasta el 15 de enero de 2027",
-    "entrega": "A la firma de la escritura",
-    "inventario": [
-      "2 ventiladores de techo",
-      "1 estufa de gas"
-    ],
-    "gastos": "Entre las partes, según uso y costumbre",
-    "lugarFirma": "Banco Nación — Sucursal Central",
-    "escribania": "A definir por el banco"
-  },
-  "credito": "El comprador financia la compra con un crédito hipotecario del Banco Nación. El día de la firma, el banco entrega el dinero en efectivo: para vos es una venta de contado.",
-  "montos": {
-    "reserva": 1000,
-    "refuerzo": 4000
-  },
-  "diaFirma": {
-    "vos": [
-      "DNI original de todos los titulares (y del cónyuge, si corresponde)",
-      "Título original, si todavía no quedó en la escribanía",
-      "Todas las llaves y controles del edificio",
-      "Últimas facturas pagas de luz, gas, AySA, ABL y expensas",
-      "Copia de la reserva y del refuerzo",
-      "Un bolso o mochila para el efectivo"
+  "incluye": [
+    "Fotografía profesional HDR",
+    "Amoblamiento virtual",
+    "Tour 360° de la propiedad",
+    "Video del recorrido",
+    "Plano profesional de la planta",
+    "Portales con la opción de mayor destaque"
+  ],
+  "despues": "Cada viernes actualizo esta página con los datos hasta el jueves. Si a los 60 días no conseguimos el resultado buscado, revisamos juntos la estrategia.",
+  "guia": {
+    "titulo": "Consejos para la sesión de fotos",
+    "grupos": [
+      {
+        "titulo": "En todo el inmueble",
+        "items": [
+          "Abrir persianas y cortinas",
+          "Si hay lámparas quemadas, reemplazarlas",
+          "Mantener la limpieza de los espacios",
+          "Sin publicidad visible, ni elementos religiosos o políticos",
+          "Liberar el mayor espacio posible para que el ambiente se vea más amplio"
+        ]
+      },
+      {
+        "titulo": "Living y comedor",
+        "items": [
+          "Despejar mesas y otras superficies",
+          "Guardar controles remotos y adornos pequeños",
+          "Apagar TV y otras pantallas"
+        ]
+      },
+      {
+        "titulo": "En los dormitorios",
+        "items": [
+          "Tender las camas",
+          "Despejar mesas de luz y otras superficies",
+          "Guardar ropa y calzado",
+          "En habitaciones de niños, guardar juguetes"
+        ]
+      },
+      {
+        "titulo": "En los baños",
+        "items": [
+          "Guardar botellas y elementos de aseo",
+          "Liberar la bañadera",
+          "Limpiar vidrios y espejos",
+          "Quitar tachos de basura, toallas, toallones, batas y alfombras",
+          "Guardar juguetes y objetos de niños"
+        ]
+      },
+      {
+        "titulo": "En la cocina",
+        "items": [
+          "Despejar bachas, mesadas y otras superficies",
+          "Guardar repasadores y trapos",
+          "Descolgar utensilios de las paredes (ollas, sartenes, etc.)",
+          "Guardar tachos de basura",
+          "Guardar camitas y juguetes"
+        ]
+      }
     ]
   },
   "fases": [
     {
-      "id": "reserva",
-      "titulo": "Reserva",
-      "intro": "El comprador se comprometió a comprar. Firmó la reserva, vos la aceptaste y ahora la refuerza con más dinero como garantía."
+      "id": "tasacion",
+      "titulo": "Tasación",
+      "intro": "El punto de partida: conocer cuánto vale hoy tu departamento y con qué estrategia salimos a venderlo."
     },
     {
-      "id": "credito",
-      "titulo": "Crédito hipotecario",
-      "intro": "El comprador paga con un crédito del Banco Nación. Antes de prestar el dinero, el banco revisa los papeles y manda un tasador a ver el departamento. Los trámites con el banco los hago yo."
+      "id": "documentacion",
+      "titulo": "Documentación",
+      "intro": "Antes de publicar dejo todos los papeles en orden y firmamos la autorización de venta. Así, cuando aparezca un comprador, no hay sorpresas ni demoras."
     },
     {
-      "id": "escritura",
-      "titulo": "Escritura",
-      "intro": "Con el crédito aprobado, el banco designa una escribanía que revisa que todo esté en orden y prepara la escritura. El día de la firma cobrás y entregás las llaves."
+      "id": "preparacion",
+      "titulo": "Preparación",
+      "intro": "La primera impresión se gana en las fotos. Preparamos el departamento y hacemos todo el material visual con equipo profesional."
+    },
+    {
+      "id": "publicacion",
+      "titulo": "Publicación",
+      "intro": "Salimos al mercado con el aviso completo y el máximo destaque en los portales, para estar entre las propiedades mejor publicadas de la Ciudad."
     }
   ],
   "respaldo": {
     "etapas": [
       {
-        "id": "3dbbabd6e026806c92edf6288f2f2dc0",
-        "fase": "reserva",
-        "titulo": "Reserva firmada",
-        "detalle": "El comprador reservó la propiedad con una oferta formal.",
-        "fecha": "2026-09-14",
+        "id": "r1",
+        "fase": "tasacion",
+        "titulo": "Tasación",
+        "detalle": "Recorrí el departamento, tomé medidas y lo comparé con lo que se vende hoy en la zona para definir el precio.",
+        "fecha": "",
         "listo": true,
-        "tareas": [
-          {
-            "id": "3dcbabd6e026810ca417fedb2de84bad",
-            "titulo": "Presentar la oferta al propietario",
-            "ayuda": "Te acerqué la propuesta del comprador.",
-            "fecha": "2026-09-14",
-            "listo": true
-          }
-        ]
+        "tareas": []
       },
       {
-        "id": "3dbbabd6e02680959d88c6f7edce61ad",
-        "fase": "reserva",
-        "titulo": "Aceptación de la oferta",
-        "detalle": "Firmás la aceptación y la reserva queda confirmada.",
-        "fecha": "2026-09-15",
+        "id": "r2",
+        "fase": "documentacion",
+        "titulo": "Documentación y autorización",
+        "detalle": "Reuní los papeles del departamento y firmamos la autorización de venta.",
+        "fecha": "",
         "listo": true,
-        "tareas": [
-          {
-            "id": "3dcbabd6e02681ccb7eac04d09b601ae",
-            "titulo": "Comunicar la aceptación al comprador",
-            "ayuda": "Le confirmé al comprador que aceptaste.",
-            "fecha": "2026-09-16",
-            "listo": true
-          }
-        ]
+        "tareas": []
       },
       {
-        "id": "3ddbabd6e026814a9c57d8ff4fb75da0",
-        "fase": "credito",
-        "titulo": "Vinculamos la Propiedad al crédito",
-        "detalle": "La cargamos desde la plataforma del banco para vincularla con la solicitud de crédito del comprador.",
-        "fecha": "2026-09-17T18:00:00Z",
-        "listo": false,
-        "tareas": [
-          {
-            "id": "3dcbabd6e026814bb0b4c77f924093f0",
-            "titulo": "Revisar y enviar la documentación al banco",
-            "ayuda": "El banco ya tiene la documentación de la propiedad",
-            "fecha": "2026-09-10",
-            "listo": true
-          },
-          {
-            "id": "3debabd6e02680708704eed691f4185b",
-            "titulo": "Enviar la aceptación y el refuerzo al banco",
-            "ayuda": "El banco necesita ver lo firmado para avanzar con el crédito.",
-            "fecha": "2026-09-17T20:30:00Z",
-            "listo": true
-          },
-          {
-            "id": "3dcbabd6e02681a2afb0f2282b5aa6f3",
-            "titulo": "Hacer seguimiento con el oficial del banco",
-            "ayuda": "El oficial es la persona del banco a cargo del crédito.",
-            "fecha": "2026-09-21",
-            "listo": false
-          }
-        ]
-      },
-      {
-        "id": "3dcbabd6e0268131ba85f5860cadc647",
-        "fase": "reserva",
-        "titulo": "Refuerzo",
-        "detalle": "El comprador suma dinero a la reserva como garantía de que sigue adelante.",
-        "fecha": "2026-09-17T20:00:00Z",
+        "id": "r3",
+        "fase": "preparacion",
+        "titulo": "Preparación del material",
+        "detalle": "Fotos profesionales, plano y video del departamento.",
+        "fecha": "",
         "listo": true,
-        "tareas": [
-          {
-            "id": "3dcbabd6e026812784fdc1dc026790fd",
-            "titulo": "Agendar el refuerzo",
-            "ayuda": "Coordinamos día y hora para firmarlo.",
-            "fecha": "2026-09-16",
-            "listo": true
-          },
-          {
-            "id": "3debabd6e026808ca6a9fb328975e6bd",
-            "titulo": "Refuerzo Tomado",
-            "ayuda": "",
-            "fecha": "2026-09-17T17:00:00Z",
-            "listo": true
-          },
-          {
-            "id": "3dcbabd6e02681e1befbf2d4dffff36f",
-            "titulo": "Entregar copia del refuerzo",
-            "ayuda": "Te entrego copia de todo lo firmado.",
-            "fecha": "2026-09-17T18:00:00Z",
-            "listo": true
-          }
-        ]
+        "tareas": []
       },
       {
-        "id": "3dcbabd6e02681aa8119f02b439544fc",
-        "fase": "credito",
-        "titulo": "Tasación del banco",
-        "detalle": "Es un requisito del banco para prestar el dinero: un tasador visita el departamento, hace su informe y lo presenta.",
-        "fecha": "2026-10-09",
-        "listo": false,
-        "tareas": [
-          {
-            "id": "3dcbabd6e02681b696bfdf2c84eef464",
-            "titulo": "Agendar la visita del tasador",
-            "ayuda": "Esperamos contacto del tasador del banco para coordinar día y horario para la visita presencial al departamento",
-            "fecha": "2026-09-24",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e026816c88ece764d7dfb46c",
-            "titulo": "Recibir al tasador en el departamento",
-            "ayuda": "Recorre el departamento y toma medidas y fotos.",
-            "fecha": "2026-09-29",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e02681b486c8e37275e586b3",
-            "titulo": "Seguir el informe con el banco",
-            "ayuda": "Controlo que el informe del banco avance sin demoras.",
-            "fecha": "2026-10-05",
-            "listo": false
-          }
-        ]
+        "id": "r4",
+        "fase": "publicacion",
+        "titulo": "Publicación",
+        "detalle": "El aviso salió con el máximo destaque en los portales.",
+        "fecha": "2026-06-01",
+        "listo": true,
+        "tareas": []
+      }
+    ]
+  },
+  "precio": {
+    "valor": "USD 96.000",
+    "label": "Valor de publicación"
+  },
+  "condiciones": [
+    {
+      "lab": "Exclusividad",
+      "val": "120 días · Compromiso de Calidad"
+    }
+  ],
+  "informe": {
+    "_nota": "Datos del informe semanal. Los completa n8n (o a mano) cada viernes. Fuente: Sheet maestro.",
+    "generado": "2026-09-11",
+    "actualizado": "11 de septiembre",
+    "estado": "Publicada",
+    "fecha_publicacion": "2026-06-01",
+    "dias_autorizacion": 120,
+    "fin_autorizacion": "30 sep 2026",
+    "proximo_informe": "Viernes 18 sep",
+    "destacado": {
+      "titulo": "9 visitas realizadas y 13 consultas nuevas esta semana",
+      "detalle": "8 de Zonaprop y 5 de Mercado Libre"
+    },
+    "proximo": {
+      "titulo": "Hacer la visita agendada",
+      "detalle": "Pedro"
+    },
+    "semana": {
+      "rango": "4 sep al 10 sep",
+      "primera": false,
+      "actual": {
+        "exposicion": 4192,
+        "clics": 375,
+        "consultas": 11,
+        "visitas": 0,
+        "descartaron": 37
+      },
+      "anterior": {
+        "exposicion": 3141,
+        "clics": 212,
+        "consultas": 4,
+        "visitas": 0,
+        "descartaron": null
+      }
+    },
+    "lectura": "Promedio de 29 clics por día, en zona de prueba. El mejor día fue el 15 jul, con 113 clics y 1.238 de exposición. El último día (10 sep) tuvo 55 clics y 675 de exposición. Hay 67 consultas y 23 visitas.",
+    "totales": {
+      "exposicion": 36949,
+      "clics": 2938,
+      "consultas": 67,
+      "visitas": 23
+    },
+    "umbrales": {
+      "especulacion": 25,
+      "prueba": 50
+    },
+    "dias": [
+      {
+        "fecha": "2026-06-01",
+        "exposicion": 924,
+        "clics": 9
       },
       {
-        "id": "3dcbabd6e02681faa759ce198c5bf6a2",
-        "fase": "credito",
-        "titulo": "Crédito aprobado",
-        "detalle": "El banco aprueba la documentación y el crédito del comprador. Plazo: hasta el 16 de noviembre.",
-        "fecha": "2026-10-30",
-        "listo": false,
-        "tareas": [
-          {
-            "id": "3dcbabd6e026815b93b5f3f5ab97fce6",
-            "titulo": "Seguir semanalmente la aprobación",
-            "ayuda": "Consulto cada semana en qué está la aprobación.",
-            "fecha": "2026-10-19",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e0268170b8d2da3867f73a54",
-            "titulo": "Obtener la aprobación de la documentación",
-            "ayuda": "El banco da el OK a todos los papeles.",
-            "fecha": "2026-10-30",
-            "listo": false
-          }
-        ]
+        "fecha": "2026-06-02",
+        "exposicion": 753,
+        "clics": 56
       },
       {
-        "id": "3dcbabd6e026816f895edf9115ab22df",
-        "fase": "escritura",
-        "titulo": "Asignación de Escribania",
-        "detalle": "El banco designa la escribanía que va a hacer la escritura.",
-        "fecha": "2026-11-09",
-        "listo": false,
-        "tareas": [
-          {
-            "id": "3dcbabd6e026817794f4fc3aa17be2aa",
-            "titulo": "Hacer el primer contacto con la escribanía",
-            "ayuda": "Me presento y coordinamos los próximos pasos.",
-            "fecha": "2026-11-09",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e0268138a7c6e80bf0287b1f",
-            "titulo": "Pedir la proforma de gastos estimada",
-            "ayuda": "Un primer cálculo de los gastos de la escritura.",
-            "fecha": "2026-11-10",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e026816bbd6ded09436b30bf",
-            "titulo": "Enviar la documentación a la escribanía",
-            "ayuda": "Les paso todos los papeles del departamento.",
-            "fecha": "2026-11-10",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e02681cf9c62d1652bafff19",
-            "titulo": "Entregar el título original a la escribanía",
-            "ayuda": "La escritura de donación hay que llevar el original.",
-            "fecha": "2026-11-13",
-            "listo": false
-          }
-        ]
+        "fecha": "2026-06-03",
+        "exposicion": 366,
+        "clics": 20
       },
       {
-        "id": "3debabd6e0268170be3de4ea5ac80d36",
-        "fase": "escritura",
-        "titulo": "Fichas de datos personales y UIF",
-        "detalle": "Completamos y enviamos a la escribanía las fichas que pide para la escritura.",
-        "fecha": "2026-11-23",
-        "listo": false,
-        "tareas": [
-          {
-            "id": "3dcbabd6e02681b18359eb442d61e235",
-            "titulo": "Completar la ficha de datos personales",
-            "ayuda": "Los datos de los vendedores que van en la escritura.",
-            "fecha": "2026-11-17",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e026813fb68cdd3c48e480ca",
-            "titulo": "Completar la ficha UIF de la escribanía",
-            "ayuda": "Declaración jurada que exige la normativa antilavado.",
-            "fecha": "2026-11-20",
-            "listo": false
-          },
-          {
-            "id": "3ddbabd6e02681c7a91af2f415b0e2e5",
-            "titulo": "Enviar la ficha de datos personales a la escribanía",
-            "ayuda": "",
-            "fecha": "2026-11-20",
-            "listo": false
-          },
-          {
-            "id": "3ddbabd6e02681d3b069e46402ad5154",
-            "titulo": "Completar la ficha UIF de la inmobiliaria",
-            "ayuda": "La misma declaración, para mi registro como corredor.",
-            "fecha": "2026-11-20",
-            "listo": false
-          }
-        ]
+        "fecha": "2026-06-04",
+        "exposicion": 243,
+        "clics": 8
       },
       {
-        "id": "3dcbabd6e02681abace6e62d17b07177",
-        "fase": "escritura",
-        "titulo": "Papeles para poder escriturar",
-        "detalle": "La escribanía revisa la historia legal del departamento para confirmar que se puede vender sin problemas.",
-        "fecha": "2026-11-30",
-        "listo": false,
-        "tareas": [
-          {
-            "id": "c9dbabd6e0268366a464015d5ce6b5b8",
-            "titulo": "Estudio de Titulos",
-            "ayuda": "Revisan todas las escrituras del departamento de los últimos 20 años",
-            "fecha": "2026-11-12",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e02681afb8b4e2286eb04274",
-            "titulo": "Pedir el libre deuda de expensas a la administración",
-            "ayuda": "Constancia de que las expensas están al día.",
-            "fecha": "2026-11-18",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e02681a3a215e5c88bc390b1",
-            "titulo": "Recibir el libre deuda de expensas",
-            "ayuda": "",
-            "fecha": "2026-11-27",
-            "listo": false
-          }
-        ]
+        "fecha": "2026-06-05",
+        "exposicion": 264,
+        "clics": 7
       },
       {
-        "id": "3dcbabd6e02681f3a3dac30d4f5d6c97",
-        "fase": "escritura",
-        "titulo": "Sala y fecha de firma",
-        "detalle": "El banco nos asigna el día, la hora y la sala en la Sucursal Central para firmar.",
-        "fecha": "2026-12-14",
-        "listo": false,
-        "tareas": [
-          {
-            "id": "3ddbabd6e026803d9313fc926f787ce8",
-            "titulo": "Pedir los certificados de dominio e inhibición",
-            "ayuda": "Confirman que el departamento está a tu nombre y sin embargos.",
-            "fecha": "2026-12-18",
-            "listo": false
-          },
-          {
-            "id": "3ddbabd6e02680e5b81ed14782c15e3b",
-            "titulo": "Recibir los certificados de dominio e inhibición",
-            "ayuda": "",
-            "fecha": "2026-12-30",
-            "listo": false
-          }
-        ]
+        "fecha": "2026-06-06",
+        "exposicion": 372,
+        "clics": 13
       },
       {
-        "id": "3dcbabd6e02681e6a477d0dcc8495134",
-        "fase": "escritura",
-        "titulo": "Escritura y entrega",
-        "detalle": "Firmamos, cobrás y entregás las llaves. Plazo máximo: 15 de enero.",
-        "fecha": "2027-01-04",
-        "listo": false,
-        "tareas": [
-          {
-            "id": "3ddbabd6e026808e928ffed5b525cabd",
-            "titulo": "Dejar el departamento desocupado y limpio",
-            "ayuda": "",
-            "fecha": "2026-09-15",
-            "listo": true
-          },
-          {
-            "id": "3dcbabd6e02681b78543c56d34ff440c",
-            "titulo": "Juntar los últimos comprobantes de servicios",
-            "ayuda": "Últimas facturas pagas de luz, gas, AySA y ABL.",
-            "fecha": "2026-12-23",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e0268125850ee16d827dae4a",
-            "titulo": "Armar los proporcionales de servicios y expensas",
-            "ayuda": "Calculo lo que le toca pagar a cada parte hasta el día de la firma.",
-            "fecha": "2026-12-30",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e0268138b536ddc80870ed87",
-            "titulo": "Confirmar horario y asistentes",
-            "ayuda": "",
-            "fecha": "2026-12-31",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e02681f9a54cc71f9ff3cd91",
-            "titulo": "Pedir la proforma de gastos final",
-            "ayuda": "El monto exacto de los gastos, el día previo.",
-            "fecha": "2026-12-31",
-            "listo": false
-          },
-          {
-            "id": "3dcbabd6e026819ca1b1d4d39e9a7aa3",
-            "titulo": "Hacer la recorrida final con el comprador",
-            "ayuda": "El comprador ve el departamento antes de firmar.",
-            "fecha": "2027-01-03",
-            "listo": false
-          }
-        ]
+        "fecha": "2026-06-07",
+        "exposicion": 221,
+        "clics": 6
+      },
+      {
+        "fecha": "2026-06-08",
+        "exposicion": 294,
+        "clics": 18
+      },
+      {
+        "fecha": "2026-06-09",
+        "exposicion": 297,
+        "clics": 5
+      },
+      {
+        "fecha": "2026-06-10",
+        "exposicion": 179,
+        "clics": 8
+      },
+      {
+        "fecha": "2026-06-11",
+        "exposicion": 218,
+        "clics": 11
+      },
+      {
+        "fecha": "2026-06-12",
+        "exposicion": 184,
+        "clics": 7
+      },
+      {
+        "fecha": "2026-06-13",
+        "exposicion": 204,
+        "clics": 13
+      },
+      {
+        "fecha": "2026-06-14",
+        "exposicion": 156,
+        "clics": 7
+      },
+      {
+        "fecha": "2026-06-15",
+        "exposicion": 387,
+        "clics": 22
+      },
+      {
+        "fecha": "2026-06-16",
+        "exposicion": 176,
+        "clics": 36
+      },
+      {
+        "fecha": "2026-06-17",
+        "exposicion": 162,
+        "clics": 13
+      },
+      {
+        "fecha": "2026-06-18",
+        "exposicion": 213,
+        "clics": 15
+      },
+      {
+        "fecha": "2026-06-19",
+        "exposicion": 218,
+        "clics": 15
+      },
+      {
+        "fecha": "2026-06-20",
+        "exposicion": 130,
+        "clics": 16
+      },
+      {
+        "fecha": "2026-06-21",
+        "exposicion": 293,
+        "clics": 28
+      },
+      {
+        "fecha": "2026-06-22",
+        "exposicion": 167,
+        "clics": 15
+      },
+      {
+        "fecha": "2026-06-23",
+        "exposicion": 184,
+        "clics": 9
+      },
+      {
+        "fecha": "2026-06-24",
+        "exposicion": 244,
+        "clics": 23
+      },
+      {
+        "fecha": "2026-06-25",
+        "exposicion": 217,
+        "clics": 19
+      },
+      {
+        "fecha": "2026-06-26",
+        "exposicion": 143,
+        "clics": 9
+      },
+      {
+        "fecha": "2026-06-27",
+        "exposicion": 273,
+        "clics": 24
+      },
+      {
+        "fecha": "2026-06-28",
+        "exposicion": 175,
+        "clics": 16
+      },
+      {
+        "fecha": "2026-06-29",
+        "exposicion": 207,
+        "clics": 24
+      },
+      {
+        "fecha": "2026-06-30",
+        "exposicion": 240,
+        "clics": 18
+      },
+      {
+        "fecha": "2026-07-01",
+        "exposicion": 202,
+        "clics": 37
+      },
+      {
+        "fecha": "2026-07-02",
+        "exposicion": 169,
+        "clics": 13
+      },
+      {
+        "fecha": "2026-07-03",
+        "exposicion": 151,
+        "clics": 9
+      },
+      {
+        "fecha": "2026-07-04",
+        "exposicion": 97,
+        "clics": 20
+      },
+      {
+        "fecha": "2026-07-05",
+        "exposicion": 139,
+        "clics": 28
+      },
+      {
+        "fecha": "2026-07-06",
+        "exposicion": 135,
+        "clics": 15
+      },
+      {
+        "fecha": "2026-07-07",
+        "exposicion": 133,
+        "clics": 21
+      },
+      {
+        "fecha": "2026-07-08",
+        "exposicion": 206,
+        "clics": 14
+      },
+      {
+        "fecha": "2026-07-09",
+        "exposicion": 334,
+        "clics": 16
+      },
+      {
+        "fecha": "2026-07-10",
+        "exposicion": 176,
+        "clics": 15
+      },
+      {
+        "fecha": "2026-07-11",
+        "exposicion": 234,
+        "clics": 19
+      },
+      {
+        "fecha": "2026-07-12",
+        "exposicion": 109,
+        "clics": 7
+      },
+      {
+        "fecha": "2026-07-13",
+        "exposicion": 335,
+        "clics": 14
+      },
+      {
+        "fecha": "2026-07-14",
+        "exposicion": 257,
+        "clics": 25
+      },
+      {
+        "fecha": "2026-07-15",
+        "exposicion": 1238,
+        "clics": 113
+      },
+      {
+        "fecha": "2026-07-16",
+        "exposicion": 724,
+        "clics": 56
+      },
+      {
+        "fecha": "2026-07-17",
+        "exposicion": 516,
+        "clics": 47
+      },
+      {
+        "fecha": "2026-07-18",
+        "exposicion": 545,
+        "clics": 47
+      },
+      {
+        "fecha": "2026-07-19",
+        "exposicion": 296,
+        "clics": 35
+      },
+      {
+        "fecha": "2026-07-20",
+        "exposicion": 447,
+        "clics": 37
+      },
+      {
+        "fecha": "2026-07-21",
+        "exposicion": 474,
+        "clics": 45
+      },
+      {
+        "fecha": "2026-07-22",
+        "exposicion": 540,
+        "clics": 39
+      },
+      {
+        "fecha": "2026-07-23",
+        "exposicion": 311,
+        "clics": 19
+      },
+      {
+        "fecha": "2026-07-24",
+        "exposicion": 322,
+        "clics": 33
+      },
+      {
+        "fecha": "2026-07-25",
+        "exposicion": 423,
+        "clics": 27
+      },
+      {
+        "fecha": "2026-07-26",
+        "exposicion": 274,
+        "clics": 15
+      },
+      {
+        "fecha": "2026-07-27",
+        "exposicion": 427,
+        "clics": 38
+      },
+      {
+        "fecha": "2026-07-28",
+        "exposicion": 412,
+        "clics": 30
+      },
+      {
+        "fecha": "2026-07-29",
+        "exposicion": 382,
+        "clics": 39
+      },
+      {
+        "fecha": "2026-07-30",
+        "exposicion": 319,
+        "clics": 18
+      },
+      {
+        "fecha": "2026-07-31",
+        "exposicion": 352,
+        "clics": 32
+      },
+      {
+        "fecha": "2026-08-01",
+        "exposicion": 377,
+        "clics": 35
+      },
+      {
+        "fecha": "2026-08-02",
+        "exposicion": 251,
+        "clics": 26
+      },
+      {
+        "fecha": "2026-08-03",
+        "exposicion": 470,
+        "clics": 51
+      },
+      {
+        "fecha": "2026-08-04",
+        "exposicion": 418,
+        "clics": 47
+      },
+      {
+        "fecha": "2026-08-05",
+        "exposicion": 348,
+        "clics": 61
+      },
+      {
+        "fecha": "2026-08-06",
+        "exposicion": 380,
+        "clics": 55
+      },
+      {
+        "fecha": "2026-08-07",
+        "exposicion": 369,
+        "clics": 36
+      },
+      {
+        "fecha": "2026-08-08",
+        "exposicion": 304,
+        "clics": 23
+      },
+      {
+        "fecha": "2026-08-09",
+        "exposicion": 341,
+        "clics": 36
+      },
+      {
+        "fecha": "2026-08-10",
+        "exposicion": 427,
+        "clics": 32
+      },
+      {
+        "fecha": "2026-08-11",
+        "exposicion": 328,
+        "clics": 28
+      },
+      {
+        "fecha": "2026-08-12",
+        "exposicion": 321,
+        "clics": 29
+      },
+      {
+        "fecha": "2026-08-13",
+        "exposicion": 270,
+        "clics": 33
+      },
+      {
+        "fecha": "2026-08-14",
+        "exposicion": 315,
+        "clics": 23
+      },
+      {
+        "fecha": "2026-08-15",
+        "exposicion": 245,
+        "clics": 26
+      },
+      {
+        "fecha": "2026-08-16",
+        "exposicion": 268,
+        "clics": 21
+      },
+      {
+        "fecha": "2026-08-17",
+        "exposicion": 329,
+        "clics": 29
+      },
+      {
+        "fecha": "2026-08-18",
+        "exposicion": 337,
+        "clics": 33
+      },
+      {
+        "fecha": "2026-08-19",
+        "exposicion": 433,
+        "clics": 39
+      },
+      {
+        "fecha": "2026-08-20",
+        "exposicion": 277,
+        "clics": 26
+      },
+      {
+        "fecha": "2026-08-21",
+        "exposicion": 1175,
+        "clics": 49
+      },
+      {
+        "fecha": "2026-08-22",
+        "exposicion": 583,
+        "clics": 25
+      },
+      {
+        "fecha": "2026-08-23",
+        "exposicion": 506,
+        "clics": 27
+      },
+      {
+        "fecha": "2026-08-24",
+        "exposicion": 502,
+        "clics": 42
+      },
+      {
+        "fecha": "2026-08-25",
+        "exposicion": 385,
+        "clics": 38
+      },
+      {
+        "fecha": "2026-08-26",
+        "exposicion": 494,
+        "clics": 31
+      },
+      {
+        "fecha": "2026-08-27",
+        "exposicion": 380,
+        "clics": 37
+      },
+      {
+        "fecha": "2026-08-28",
+        "exposicion": 360,
+        "clics": 17
+      },
+      {
+        "fecha": "2026-08-29",
+        "exposicion": 211,
+        "clics": 19
+      },
+      {
+        "fecha": "2026-08-30",
+        "exposicion": 277,
+        "clics": 38
+      },
+      {
+        "fecha": "2026-08-31",
+        "exposicion": 303,
+        "clics": 39
+      },
+      {
+        "fecha": "2026-09-01",
+        "exposicion": 269,
+        "clics": 35
+      },
+      {
+        "fecha": "2026-09-02",
+        "exposicion": 249,
+        "clics": 17
+      },
+      {
+        "fecha": "2026-09-03",
+        "exposicion": 1472,
+        "clics": 47
+      },
+      {
+        "fecha": "2026-09-04",
+        "exposicion": 1039,
+        "clics": 59
+      },
+      {
+        "fecha": "2026-09-05",
+        "exposicion": 607,
+        "clics": 66
+      },
+      {
+        "fecha": "2026-09-06",
+        "exposicion": 531,
+        "clics": 50
+      },
+      {
+        "fecha": "2026-09-07",
+        "exposicion": 512,
+        "clics": 41
+      },
+      {
+        "fecha": "2026-09-08",
+        "exposicion": 410,
+        "clics": 55
+      },
+      {
+        "fecha": "2026-09-09",
+        "exposicion": 418,
+        "clics": 49
+      },
+      {
+        "fecha": "2026-09-10",
+        "exposicion": 675,
+        "clics": 55
       }
     ],
-    "documentos": [
+    "semanas": [
       {
-        "titulo": "Boleta de ABL",
-        "ok": true
+        "n": 1,
+        "inicio": "2026-06-01",
+        "fin": "2026-06-04",
+        "parcial": false,
+        "dias": 4,
+        "exposicion": 2286,
+        "clics": 93,
+        "clicsDia": 23,
+        "tasa": 4.1,
+        "consultas": 0,
+        "visitas": 0
       },
       {
-        "titulo": "Copia del título de propiedad",
-        "ok": true
+        "n": 2,
+        "inicio": "2026-06-05",
+        "fin": "2026-06-11",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 1845,
+        "clics": 68,
+        "clicsDia": 10,
+        "tasa": 3.7,
+        "consultas": 0,
+        "visitas": 0
       },
       {
-        "titulo": "Expensas",
-        "ok": true
+        "n": 3,
+        "inicio": "2026-06-12",
+        "fin": "2026-06-18",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 1482,
+        "clics": 113,
+        "clicsDia": 16,
+        "tasa": 7.6,
+        "consultas": 3,
+        "visitas": 0
       },
       {
-        "titulo": "Informe de dominio",
-        "ok": true
+        "n": 4,
+        "inicio": "2026-06-19",
+        "fin": "2026-06-25",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 1453,
+        "clics": 125,
+        "clicsDia": 18,
+        "tasa": 8.6,
+        "consultas": 5,
+        "visitas": 0
       },
       {
-        "titulo": "Informe de inhibición",
-        "ok": true
+        "n": 5,
+        "inicio": "2026-06-26",
+        "fin": "2026-07-02",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 1409,
+        "clics": 141,
+        "clicsDia": 20,
+        "tasa": 10,
+        "consultas": 4,
+        "visitas": 0
       },
       {
-        "titulo": "Plano del departamento",
-        "ok": true
+        "n": 6,
+        "inicio": "2026-07-03",
+        "fin": "2026-07-09",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 1195,
+        "clics": 123,
+        "clicsDia": 18,
+        "tasa": 10.3,
+        "consultas": 1,
+        "visitas": 0
       },
       {
-        "titulo": "Reglamento del edificio",
-        "ok": true
+        "n": 7,
+        "inicio": "2026-07-10",
+        "fin": "2026-07-16",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 3073,
+        "clics": 249,
+        "clicsDia": 36,
+        "tasa": 8.1,
+        "consultas": 4,
+        "visitas": 0
       },
       {
-        "titulo": "Certificado de defunción",
-        "ok": false
+        "n": 8,
+        "inicio": "2026-07-17",
+        "fin": "2026-07-23",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 3129,
+        "clics": 269,
+        "clicsDia": 38,
+        "tasa": 8.6,
+        "consultas": 3,
+        "visitas": 0
       },
       {
-        "titulo": "DNI de los titulares",
-        "ok": false
+        "n": 9,
+        "inicio": "2026-07-24",
+        "fin": "2026-07-30",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 2559,
+        "clics": 200,
+        "clicsDia": 29,
+        "tasa": 7.8,
+        "consultas": 3,
+        "visitas": 0
       },
       {
-        "titulo": "Factura de AySA",
-        "ok": false
+        "n": 10,
+        "inicio": "2026-07-31",
+        "fin": "2026-08-06",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 2596,
+        "clics": 307,
+        "clicsDia": 44,
+        "tasa": 11.8,
+        "consultas": 10,
+        "visitas": 0
       },
       {
-        "titulo": "Factura de gas",
-        "ok": false
+        "n": 11,
+        "inicio": "2026-08-07",
+        "fin": "2026-08-13",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 2360,
+        "clics": 217,
+        "clicsDia": 31,
+        "tasa": 9.2,
+        "consultas": 6,
+        "visitas": 0
       },
       {
-        "titulo": "Factura de luz",
-        "ok": false
+        "n": 12,
+        "inicio": "2026-08-14",
+        "fin": "2026-08-20",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 2204,
+        "clics": 197,
+        "clicsDia": 28,
+        "tasa": 8.9,
+        "consultas": 5,
+        "visitas": 0
+      },
+      {
+        "n": 13,
+        "inicio": "2026-08-21",
+        "fin": "2026-08-27",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 4025,
+        "clics": 249,
+        "clicsDia": 36,
+        "tasa": 6.2,
+        "consultas": 5,
+        "visitas": 0
+      },
+      {
+        "n": 14,
+        "inicio": "2026-08-28",
+        "fin": "2026-09-03",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 3141,
+        "clics": 212,
+        "clicsDia": 30,
+        "tasa": 6.7,
+        "consultas": 4,
+        "visitas": 0
+      },
+      {
+        "n": 15,
+        "inicio": "2026-09-04",
+        "fin": "2026-09-10",
+        "parcial": false,
+        "dias": 7,
+        "exposicion": 4192,
+        "clics": 375,
+        "clicsDia": 54,
+        "tasa": 8.9,
+        "consultas": 11,
+        "visitas": 0
+      }
+    ],
+    "portales": [
+      {
+        "nombre": "Zonaprop",
+        "color": "#f57c1f",
+        "consultas": 43
+      },
+      {
+        "nombre": "MercadoLibre",
+        "color": "#ffd100",
+        "consultas": 15
+      },
+      {
+        "nombre": "Argenprop",
+        "color": "#4caf50",
+        "consultas": 5
+      },
+      {
+        "nombre": "Malek.com.ar",
+        "color": "#0097D9",
+        "consultas": 1
+      }
+    ],
+    "mercado": {
+      "mes": 4,
+      "exposicion": 22103,
+      "consultas": 39,
+      "visitas": 17
+    },
+    "consultas": [
+      {
+        "nombre": "Florencia S.",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-09-11",
+        "feedback": "",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Pedro",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-09-11",
+        "feedback": "",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Jorge M.",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-09-11",
+        "feedback": "",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Samanta",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-09-10",
+        "feedback": "",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Araceli S.",
+        "fuente": "Zonaprop",
+        "etapa": "Compro",
+        "visito": false,
+        "fecha": "2026-09-10",
+        "feedback": "Compran con crédito, visitan el lunes",
+        "contacto": "2026-09-10"
+      },
+      {
+        "nombre": "Graciela N.",
+        "fuente": "MercadoLibre",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-09-09",
+        "feedback": "",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Lucia O.",
+        "fuente": "MercadoLibre",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-09-09",
+        "feedback": "Le gustó mucho el tamaño de la cocina,  destaco la entrada del sol por la tarde. Analiza numeros en base a reformas, compra con crédito",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Ignacio A.",
+        "fuente": "MercadoLibre",
+        "etapa": "Coordinar",
+        "visito": false,
+        "fecha": "2026-09-08",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "ERICA",
+        "fuente": "Zonaprop",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-09-08",
+        "feedback": "Con crédito, vienen de  una reserva fallida, Les gusto, verán algunas opciones más",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Juan B.",
+        "fuente": "MercadoLibre",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-09-07",
+        "feedback": "Con crédito, No lo descartan, aunque no les termino de cerrar por luz y vista y refacciones que harían",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Noemi",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-09-07",
+        "feedback": "",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Anto",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-09-07",
+        "feedback": "",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Paula G.",
+        "fuente": "MercadoLibre",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-09-06",
+        "feedback": "Compra con crédito, como inversor, estudian números con el banco. Segunda visita con los hijos también lo aprobaron. Les gustó definen en estos días",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Andrea V.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-09-04",
+        "feedback": "No le gusto la luminosidad, descarto por telefono",
+        "contacto": "2026-09-04"
+      },
+      {
+        "nombre": "Veronica M.",
+        "fuente": "MercadoLibre",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-09-03",
+        "feedback": "Descarto por no ser Apto profesional ",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Hernan L.",
+        "fuente": "MercadoLibre",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-09-01",
+        "feedback": "objeto la falta de luz directa, Avanzo por otro",
+        "contacto": "2026-09-01"
+      },
+      {
+        "nombre": "Yanina M.",
+        "fuente": "Argenprop",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-08-31",
+        "feedback": "Le gusto, no le parecio tan oscuro como imaginaba. lo tiene que ver la amiga que compra con ella",
+        "contacto": "2026-09-04"
+      },
+      {
+        "nombre": "Simona J.",
+        "fuente": "MercadoLibre",
+        "etapa": "No califica",
+        "visito": false,
+        "fecha": "2026-08-31",
+        "feedback": "Contactada",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Silvana B.",
+        "fuente": "Zonaprop",
+        "etapa": "Coordinar",
+        "visito": false,
+        "fecha": "2026-08-26",
+        "feedback": "Cancelo Visita, Reagendando",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Pedro",
+        "fuente": "Zonaprop",
+        "etapa": "Muestra",
+        "visito": false,
+        "fecha": "2026-08-25",
+        "feedback": "esperando rta",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "belen",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-21",
+        "feedback": "esperando rta",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Martin",
+        "fuente": "Zonaprop",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-08-21",
+        "feedback": "Para inversión, le interesa aunque haría una oferta ",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Graciela P.",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-21",
+        "feedback": "Lo está analizando",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Lucas",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-20",
+        "feedback": "esperando rta",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Laura/Alberto",
+        "fuente": "MercadoLibre",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-20",
+        "feedback": "Lo paso al cliente",
+        "contacto": "2026-08-27"
+      },
+      {
+        "nombre": "Fernando",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-19",
+        "feedback": "esperando rta",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Tamara V.",
+        "fuente": "MercadoLibre",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-18",
+        "feedback": "Descarto por vista lateral",
+        "contacto": "2026-08-27"
+      },
+      {
+        "nombre": "Natalia A.",
+        "fuente": "MercadoLibre",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-17",
+        "feedback": "Avanzo por otro dpto.",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Nicolas D.",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-12",
+        "feedback": "",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "PATRICIA G.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-08-10",
+        "feedback": "Avanzo por otro //  Mencionó varias refacciones para hacer",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Perla R.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-09",
+        "feedback": "Busca piso bajo.",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Ezequiel G.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-08-07",
+        "feedback": "Descartaron por el ruido de la avenida, avanzan por otro.",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "liliana",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-07",
+        "feedback": "Quiere con Balcón",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Gonzalo (.",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-07",
+        "feedback": "Coordinando está semana  ",
+        "contacto": "2026-08-27"
+      },
+      {
+        "nombre": "Sandra F.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-06",
+        "feedback": "Ya compro otro",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Verónica K.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-06",
+        "feedback": "Buscaba con vista abierta/luminoso ",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Sil S.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-06",
+        "feedback": "Busca con al frente con vista abierta",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Patricia C.",
+        "fuente": "MercadoLibre",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-05",
+        "feedback": "Descarto por el Balcón",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Gabriel C.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-08-05",
+        "feedback": "Por lo que viene viendo no le convenció la vista ",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Marco Z.",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-05",
+        "feedback": "Coordinando está semana  ",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "María E.",
+        "fuente": "Zonaprop",
+        "etapa": "Calificar",
+        "visito": false,
+        "fecha": "2026-08-05",
+        "feedback": "Contactada",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Santiago S.",
+        "fuente": "Malek.com.ar",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-08-05",
+        "feedback": "Compra con crédito, destaco expensas, Silencioso. Comparan con otros más amplios",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Alejandra I.",
+        "fuente": "MercadoLibre",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-08-02",
+        "feedback": "Destaco  valor de expensas, ubicación y estado. No le gusta la luminosidad y vista",
+        "contacto": "2026-08-27"
+      },
+      {
+        "nombre": "Dilan",
+        "fuente": "Mas Hogares",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-07-31",
+        "feedback": "Destaco Amplitud, placares, ventiladores. menciono linea de pintura",
+        "contacto": "2026-08-10"
+      },
+      {
+        "nombre": "Jacqueline",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-07-29",
+        "feedback": "Buscaba 4 ambientes",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Mauro",
+        "fuente": "Mas Hogares",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-07-29",
+        "feedback": "Cumple con lo que busca, sigue comparando antes de definir",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Ernesto D.",
+        "fuente": "Zonaprop",
+        "etapa": "sin rta",
+        "visito": false,
+        "fecha": "2026-07-28",
+        "feedback": "Sin respuestas",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Diego T.",
+        "fuente": "Rommix",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-07-20",
+        "feedback": "Busca 4 ambientes",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Anabela L.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-07-20",
+        "feedback": "descarto por ser piso alto",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Carolina S.",
+        "fuente": "Zonaprop",
+        "etapa": "Seguimiento",
+        "visito": true,
+        "fecha": "2026-07-19",
+        "feedback": "Vendría segunda visita",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Agostina V.",
+        "fuente": "Zonaprop",
+        "etapa": "sin rta",
+        "visito": false,
+        "fecha": "2026-07-14",
+        "feedback": "Nunca respondió",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Florencia R.",
+        "fuente": "MercadoLibre",
+        "etapa": "sin rta",
+        "visito": false,
+        "fecha": "2026-07-13",
+        "feedback": "Nunca respondió",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Mauricio S.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-07-13",
+        "feedback": "Descarto por balcón",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Mónica L.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-07-10",
+        "feedback": "Postergaron la compra",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Melina",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-07-05",
+        "feedback": "Les habia gustado, Ya compraron otro",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Victoria",
+        "fuente": "Zonaprop",
+        "etapa": "sin rta",
+        "visito": false,
+        "fecha": "2026-07-01",
+        "feedback": "Sin respuesta",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Gaston",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-06-29",
+        "feedback": "Reubicandose, Van a ver más opciones",
+        "contacto": "2026-08-10"
+      },
+      {
+        "nombre": "Magalí P.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-06-28",
+        "feedback": "Ya compro otro",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "María S.",
+        "fuente": "Argenprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-06-26",
+        "feedback": "Le parecio oscuro",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Julieta C.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-06-25",
+        "feedback": "Encontro otro depto.",
+        "contacto": "2026-07-06"
+      },
+      {
+        "nombre": "Estela",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": false,
+        "fecha": "2026-06-25",
+        "feedback": "buscaba para consultorio",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Damián",
+        "fuente": "Argenprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-06-23",
+        "feedback": "Pausaron la busqueda",
+        "contacto": "2026-08-10"
+      },
+      {
+        "nombre": "Luis A.",
+        "fuente": "MercadoLibre",
+        "etapa": "sin rta",
+        "visito": false,
+        "fecha": "2026-06-22",
+        "feedback": "Nunca respondió",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Carmen",
+        "fuente": "Argenprop",
+        "etapa": "No califica",
+        "visito": true,
+        "fecha": "2026-06-22",
+        "feedback": "Le enanto pero se le cayo la reserva de su depto.",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Hipólito A.",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-06-18",
+        "feedback": "Destaco expensas y estado habitable",
+        "contacto": "2026-10-20"
+      },
+      {
+        "nombre": "Marcelo",
+        "fuente": "Argenprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-06-17",
+        "feedback": "Le parecio alto el valor",
+        "contacto": "2026-09-23"
+      },
+      {
+        "nombre": "Luisa",
+        "fuente": "Zonaprop",
+        "etapa": "Descarto",
+        "visito": true,
+        "fecha": "2026-06-17",
+        "feedback": "Reservo otro depto.",
+        "contacto": "2026-10-20"
       }
     ]
   }
