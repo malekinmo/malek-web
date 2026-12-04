@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu selección · Malek Inmobiliaria</title>
+<style>
+/* VOICE: cercano, de vos, como un mensaje de Jaco.
+   IDEA: una carpeta de opciones que se revisa una por una.
+   PICTURE: las fotos de cada opción, grandes.
+   COLOUR and TYPE: negro, blanco hueso y celeste de marca; Blacker para títulos, Gotham para todo número.
+   LAYOUT: una columna de fichas, barra fija abajo con el resumen. */
+@font-face{font-family:'Blacker Sans Display';src:url('/fonts/Blacker-Text-Medium-trial.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Gotham';src:url('/fonts/GOTHAM-LIGHT.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Gotham';src:url('/fonts/GOTHAM-MEDIUM.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Gotham';src:url('/fonts/GOTHAM-BOLD.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--negro:#0A0A0A;--hueso:#F5F2EC;--celeste:#0097D9;--celeste-osc:#00618C;--gris:#8C8A85;--gris2:#C9C5BE;--borde:#DCD6CB;--tinte:#E8F4FA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--hueso);color:var(--negro);font:300 16px/1.55 'Gotham',system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Blacker Sans Display',Georgia,serif;font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+.num{font-family:'Gotham',system-ui,sans-serif;font-weight:500}
+button{font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--negro);color:var(--hueso);padding:28px max(5vw,18px) 40px}
+.top .bar{display:flex;align-items:center;justify-content:space-between;max-width:880px;margin:0 auto 36px}
+.top .bar img{height:34px;width:auto}
+.top .wrap{max-width:880px;margin:0 auto}
+.hola{font-family:'Brittany',cursive;font-style:italic;color:var(--celeste);font-size:30px;margin:0 0 6px}
+.top h1{font-size:clamp(32px,6vw,50px)}
+.top p{color:var(--gris2);max-width:60ch;margin:16px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.chips li{border:1px solid #2a2a2a;border-radius:99px;padding:6px 14px;font-size:14px;color:var(--hueso)}
+.como{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.como div{background:#151515;border-radius:12px;padding:14px;font-size:14px;color:var(--gris2)}
+.como b{display:block;color:var(--hueso);font-weight:500;margin-bottom:2px}
+@media(max-width:600px){.como{grid-template-columns:1fr}}
+</style>
+<header class="top">
+  <div class="bar">
+    <a href="/"><img src="/images/logo-malek-white.png" alt="Malek Inmobiliaria"></a>
+  </div>
+  <div class="wrap">
+    <p class="hola">Hola, Stella</p>
+    <h1>Estas son las opciones que elegí para vos</h1>
+    <p>Revisé todos los avisos de Floresta y Villa Luro y me quedé con los que cumplen lo que buscás. Miralas con tiempo y decime cuáles te gustan.</p>
+    <ul class="chips">
+      <li>2 ambientes</li><li>Floresta o Villa Luro</li><li>Cerca de Av. Rivadavia</li>
+      <li>Hasta <span class="num">USD 70.000</span></li><li>Con ascensor o en planta baja</li><li>Para entrar a vivir</li>
+    </ul>
+    <div class="como">
+      <div><b>Me gusta</b>La guardo para comparar.</div>
+      <div><b>Quiero visitarla</b>Coordino la visita con vos.</div>
+      <div><b>La descarto</b>Contame por qué, así afino la búsqueda.</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.lista{max-width:880px;margin:0 auto;padding:32px max(4vw,14px) 140px;display:grid;gap:28px}
+.ficha{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--borde);transition:opacity .25s}
+.ficha.descartada{opacity:.45}
+.galeria{position:relative;background:#1a1a1a}
+.fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:720/532;max-height:460px}
+.fotos::-webkit-scrollbar{display:none}
+.fotos img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.n{position:absolute;top:14px;left:14px;background:var(--negro);color:var(--hueso);border-radius:99px;padding:4px 12px;font-size:14px}
+.flechas button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,10,10,.65);color:#fff;font-size:20px}
+.flechas .prev{left:10px}.flechas .next{right:10px}
+.estado{position:absolute;top:14px;right:14px;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:500;display:none}
+.ficha[data-e=gusta] .estado{display:block;background:var(--celeste);color:#fff}
+.ficha[data-e=visita] .estado{display:block;background:#fff;color:var(--negro)}
+.ficha[data-e=descarto] .estado{display:block;background:var(--gris);color:#fff}
+.cuerpo{padding:22px clamp(18px,3vw,28px) 24px}
+.cab{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.cab h2{font-size:clamp(24px,3.4vw,30px)}
+.zona{color:var(--gris);font-size:14px;margin-top:4px}
+.precio{text-align:right}
+.precio .usd{font-size:26px;color:var(--negro);white-space:nowrap}
+.precio .exp{font-size:14px;color:var(--gris);white-space:nowrap}
+.datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--borde);border:1px solid var(--borde);border-radius:12px;overflow:hidden;margin:18px 0}
+.datos div{background:#fff;padding:10px 12px}
+.datos small{display:block;color:var(--gris);font-size:13px}
+.datos span{font-family:'Gotham',system-ui,sans-serif;font-weight:500;font-size:15px}
+@media(max-width:600px){.datos{grid-template-columns:repeat(2,minmax(0,1fr))}.precio{text-align:left}}
+.desc{margin:0 0 10px;max-width:68ch}
+.ojo{background:var(--tinte);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 0}
+.ojo b{font-weight:500}
+.acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.acc button{min-height:48px;border-radius:12px;border:1.5px solid var(--negro);background:#fff;color:var(--negro);font-weight:500;font-size:15px;padding:8px}
+.acc button:hover{border-color:var(--celeste)}
+.acc button:focus-visible,.motivos button:focus-visible,.enviar:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+.ficha[data-e=gusta] .b-gusta{background:var(--celeste);border-color:var(--celeste);color:#fff}
+.ficha[data-e=visita] .b-visita{background:var(--negro);color:var(--hueso)}
+.ficha[data-e=descarto] .b-descarto{background:var(--gris);border-color:var(--gris);color:#fff}
+@media(max-width:600px){.acc{grid-template-columns:1fr}}
+.motivos{display:none;margin-top:14px;padding:16px;border-radius:12px;background:var(--hueso)}
+.motivos.on{display:block}
+.motivos p{margin:0 0 10px;font-weight:500}
+.motivos .op{display:flex;flex-wrap:wrap;gap:8px}
+.motivos .op button{min-height:40px;border-radius:99px;border:1px solid var(--gris2);background:#fff;padding:6px 14px;font-size:14px}
+.motivos .op button[aria-pressed=true]{background:var(--negro);color:var(--hueso);border-color:var(--negro)}
+.motivos textarea{width:100%;margin-top:10px;min-height:64px;border-radius:10px;border:1px solid var(--gris2);padding:10px;font:inherit;font-size:16px}
+.motivos .listo{margin-top:10px;min-height:44px;border-radius:10px;border:0;background:var(--negro);color:var(--hueso);padding:8px 18px;font-weight:500}
+</style>
+<main class="lista" id="lista"></main>
+
+<style>
+.resumen{position:fixed;left:0;right:0;bottom:0;background:var(--negro);color:var(--hueso);padding:12px max(4vw,14px);z-index:5}
+.resumen .in{max-width:880px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.resumen .cont{font-size:14px;color:var(--gris2)}
+.resumen .cont b{color:var(--hueso);font-weight:500}
+.enviar{min-height:48px;border-radius:12px;border:0;background:var(--celeste);color:#fff;font-weight:500;padding:10px 20px;font-size:15px}
+.enviar:hover{background:var(--celeste-osc)}
+.pie{max-width:880px;margin:0 auto;padding:0 max(4vw,14px) 150px;color:var(--gris);font-size:13px}
+</style>
+<p class="pie">Los datos salen de los avisos publicados y pueden cambiar. Antes de cada visita confirmo precio, expensas y disponibilidad. Jacobo Malek · Corredor Público Inmobiliario · CPI 8865.</p>
+<div class="resumen">
+  <div class="in">
+    <div class="cont" id="cont">Todavía no marcaste ninguna opción.</div>
+    <button class="enviar" id="enviar" type="button">Mandarme tu selección por WhatsApp</button>
+  </div>
+</div>
+
+<script>
+{
+const WA='5491122540182';
+const Z='https://imgar.zonapropcdn.com/avisos/';
+const OPS=[
+ {t:'Rivadavia al 10700',z:'Villa Luro',usd:'70.000',exp:'$ 100.000',tot:34,cub:29,ant:'1 año',ubi:'Al frente',p:'1/00/60/76/45/99',f:[2093821853,2093821845,2093821858],d:'Edificio nuevo, casi sin uso. Balcón grande al frente, muy luminoso y con vista abierta. Es la opción más nueva de la lista.'},
+ {t:'Rivadavia al 10500',z:'Villa Luro',usd:'68.500',exp:'$ 145.000',tot:32,cub:28,ant:'8 años',ubi:'Piso 7, contrafrente',p:'1/00/60/70/08/03',f:[2092128532,2092128381,2092128415],d:'Balcón con vista abierta. Cocina integrada con lugar para lavarropas. Apto crédito.',o:'El edificio no tiene gas: la cocina y el termotanque son eléctricos. El dormitorio no tiene placard.'},
+ {t:'Rivadavia al 10600',z:'Villa Luro',usd:'53.000',exp:'$ 150.000',tot:33,cub:30,ant:'12 años',ubi:'Piso 8, al frente',p:'1/00/43/43/39/75',f:[1700887592,1656869552,1719475640],d:'Balcón terraza al frente con orientación norte y buena vista. Cerca de la estación Villa Luro.',o:'Hoy está alquilado. Tengo que confirmar cuándo se desocupa.'},
+ {t:'Rivadavia al 9300',z:'Villa Luro',usd:'69.000',exp:'$ 120.000',tot:39,cub:33,ant:'13 años',ubi:'Al frente',p:'1/00/59/29/74/50',f:[2057442868,2057442853,2057442862],d:'Balcón amplio al frente con vista abierta. Pisos de porcelanato, aberturas de aluminio y cocina equipada.'},
+ {t:'Rivadavia al 8900',z:'Vélez Sarsfield',usd:'62.000',exp:'$ 138.000',tot:37,cub:37,ant:'16 años',ubi:'Piso 3, contrafrente',p:'1/00/59/29/57/88',f:[2057400710,2057400666,2057400754],d:'Edificio accesible para personas con movilidad reducida. Living con cocina integrada y gran ventanal. Dormitorio con placard.',o:'No es apto crédito: se compra con fondos propios.'},
+ {t:'Cervantes al 100',z:'Villa Luro',usd:'63.000',exp:'$ 90.000',tot:36,cub:36,ant:'20 años',ubi:'Piso 2, lateral',p:'1/00/60/38/51/15',f:[2084129637,2084129676,2084129609],d:'Orientación norte, muy luminoso. A 100 m de Av. Rivadavia y a 5 cuadras de la estación Villa Luro.'},
+ {t:'Donizetti, a media cuadra de Rivadavia',z:'Villa Luro',usd:'63.000',exp:'$ 110.000',tot:47,cub:41,ant:'30 años',ubi:'Contrafrente',p:'1/00/60/46/35/54',f:[2086113848,2086113863,2086113861],d:'Silencioso y luminoso. Cocina independiente, lavadero aparte y dormitorio con salida al balcón. De los más amplios de la lista.'},
+ {t:'Donizetti, esquina Rivadavia',z:'Villa Luro',usd:'69.000',exp:'$ 120.000',tot:40,cub:38,ant:'30 años',ubi:'Piso 10, lateral',p:'1/00/59/25/27/85',f:[2056382074,2056382083,2056382081],d:'Incluye cochera cubierta. Todos los ambientes con buena luz y ventilación. Lavadero independiente.'},
+ {t:'Chivilcoy al 200',z:'Floresta',usd:'65.000',exp:'$ 150.000',tot:42,cub:42,ant:'35 años',ubi:'Piso 1, contrafrente',p:'1/00/60/79/26/57',f:[2094537311,2094537310,2094537298],d:'Edificio con 2 ascensores y encargado. Cocina amplia con lavadero. A 2 cuadras de Av. Rivadavia y cerca del tren.'},
+ {t:'Donizetti al 0',z:'Villa Luro',usd:'70.000',exp:'$ 75.000',tot:49,cub:44,ant:'46 años',ubi:'Edificio con ascensor',p:'1/00/60/76/44/62',f:[2093810503,2093810588,2093810565],d:'Tiene toilette además del baño, y lavadero. Las expensas son las más bajas de la lista.'}
+];
+const MOT=['Precio','Expensas','Muy chico','Ubicación','Estado','No me gusta','Orientación / luz'];
+const ET={gusta:'Me gusta',visita:'Quiero visitarla',descarto:'Descartada'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={};try{st=JSON.parse(localStorage.getItem('sel-stella')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sel-stella',JSON.stringify(st))}catch(e){}};
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const ir=t=>{location.href=wa(t)};
+
+const lista=document.getElementById('lista');
+lista.innerHTML=OPS.map((o,i)=>`
+<article class="ficha" id="op${i+1}">
+  <div class="galeria">
+    <div class="fotos" tabindex="0" aria-label="Fotos de la opción ${i+1}">
+      ${o.f.map((f,j)=>`<img src="${Z}${o.p}/720x532/${f}.jpg" alt="Opción ${i+1}, foto ${j+1}" loading="${i<2?'eager':'lazy'}" referrerpolicy="no-referrer" onerror="this.remove()">`).join('')}
+    </div>
+    <span class="n num">Opción ${i+1}</span>
+    <span class="estado"></span>
+    <div class="flechas"><button class="prev" type="button" aria-label="Foto anterior">‹</button><button class="next" type="button" aria-label="Foto siguiente">›</button></div>
+  </div>
+  <div class="cuerpo">
+    <div class="cab">
+      <div><h2>${esc(o.t)}</h2><div class="zona">${esc(o.z)}</div></div>
+      <div class="precio"><div class="usd num">USD ${o.usd}</div><div class="exp num">Expensas ${o.exp}</div></div>
+    </div>
+    <div class="datos">
+      <div><small>Superficie total</small><span>${o.tot} m²</span></div>
+      <div><small>Cubierta</small><span>${o.cub} m²</span></div>
+      <div><small>Antigüedad</small><span>${o.ant}</span></div>
+      <div><small>Ubicación</small><span>${esc(o.ubi)}</span></div>
+    </div>
+    <p class="desc">${esc(o.d)}</p>
+    ${o.o?`<p class="ojo"><b>A tener en cuenta:</b> ${esc(o.o)}</p>`:''}
+    <div class="acc">
+      <button class="b-gusta" type="button" data-a="gusta">Me gusta</button>
+      <button class="b-visita" type="button" data-a="visita">Quiero visitarla</button>
+      <button class="b-descarto" type="button" data-a="descarto">La descarto</button>
+    </div>
+    <div class="motivos">
+      <p>¿Por qué la descartás?</p>
+      <div class="op">${MOT.map(m=>`<button type="button" aria-pressed="false">${m}</button>`).join('')}</div>
+      <textarea placeholder="Si querés, contame algo más"></textarea>
+      <button class="listo" type="button">Listo</button>
+    </div>
+  </div>
+</article>`).join('');
+
+function pintar(){
+  OPS.forEach((o,i)=>{const el=document.getElementById('op'+(i+1));const s=st[i+1];
+    el.dataset.e=s?s.e:'';el.classList.toggle('descartada',!!s&&s.e==='descarto');
+    el.querySelector('.estado').textContent=s?ET[s.e]:'';});
+  const c={gusta:0,visita:0,descarto:0};Object.values(st).forEach(s=>c[s.e]++);
+  const tot=c.gusta+c.visita+c.descarto;
+  document.getElementById('cont').innerHTML=tot?`<b class="num">${c.gusta}</b> me gustan · <b class="num">${c.visita}</b> para visitar · <b class="num">${c.descarto}</b> descartadas`:'Todavía no marcaste ninguna opción.';
+}
+lista.addEventListener('click',e=>{
+  const art=e.target.closest('.ficha');if(!art)return;const n=+art.id.slice(2);const o=OPS[n-1];
+  const fotos=art.querySelector('.fotos');
+  if(e.target.closest('.prev')){fotos.scrollBy({left:-fotos.clientWidth,behavior:'smooth'});return}
+  if(e.target.closest('.next')){fotos.scrollBy({left:fotos.clientWidth,behavior:'smooth'});return}
+  const mb=e.target.closest('.motivos .op button');
+  if(mb){mb.setAttribute('aria-pressed',mb.getAttribute('aria-pressed')==='true'?'false':'true');return}
+  if(e.target.closest('.listo')){
+    const m=[...art.querySelectorAll('.motivos .op button[aria-pressed=true]')].map(b=>b.textContent);
+    const txt=art.querySelector('textarea').value.trim();
+    st[n]={e:'descarto',m,txt};save();pintar();art.querySelector('.motivos').classList.remove('on');return}
+  const b=e.target.closest('.acc button');if(!b)return;const a=b.dataset.a;
+  if(a==='descarto'){art.querySelector('.motivos').classList.toggle('on');return}
+  if(st[n]&&st[n].e===a){delete st[n];save();pintar();return}
+  st[n]={e:a};save();pintar();
+  if(a==='visita')ir(`Hola Jaco, soy Stella. Quiero visitar la opción ${n}: ${o.t} (USD ${o.usd}). ¿Cuándo podemos ir?`);
+});
+document.getElementById('enviar').addEventListener('click',()=>{
+  const ks=Object.keys(st).sort((a,b)=>a-b);
+  if(!ks.length){ir('Hola Jaco, soy Stella. Ya vi las opciones, ¿hablamos?');return}
+  const lin=ks.map(k=>{const s=st[k],o=OPS[k-1];let l=`• Opción ${k} (${o.t}): ${ET[s.e]}`;
+    if(s.e==='descarto'){const r=[...(s.m||[])];if(s.txt)r.push(s.txt);if(r.length)l+=' — '+r.join(', ')}return l});
+  ir('Hola Jaco, soy Stella. Esta es mi selección:\n'+lin.join('\n'));
+});
+pintar();
+}
+</script>
+</body>
+</html>
