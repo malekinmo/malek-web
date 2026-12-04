@@ -1,11 +1,10 @@
 ---
 // Panel de seguimiento para el comprador — Av. La Plata 100
 //
-// TODO el recorrido (etapas, tareas, textos, fechas y documentación) sale de Notion:
-//   /api/compra/laplata100 → worker/index.js → base Tareas (solo lo marcado para el Comprador)
-// Este archivo solo tiene la parte fija (condiciones, montos, textos de las fases)
-// y una copia de respaldo del recorrido, que se muestra si Notion no responde:
-//   src/data/compra/laplata100.json
+// Etapa 3 (reserva → escritura), operación al contado, sin crédito.
+// Todo sale de src/data/compra/laplata100.json: condiciones, montos y recorrido ("respaldo").
+// Las tareas vienen de la lista "Reservada" del Sistema Malek. No usa Notion.
+// El bloque "informe" del JSON es el de la etapa de métricas. No se muestra acá.
 import '../../styles/global.css';
 import data from '../../data/compra/laplata100.json';
 
@@ -14,7 +13,7 @@ const c = d.condiciones;
 
 const condiciones = [
   { lab: 'Forma de pago', val: c.formaPago },
-  { lab: 'Aprobación del crédito', val: c.plazoAprobacion },
+  { lab: 'Reserva', val: c.reserva },
   { lab: 'Firma de la escritura', val: c.plazoFirma },
   { lab: 'Entrega del departamento', val: c.entrega },
   { lab: 'Gastos de la operación', val: c.gastos },
@@ -113,7 +112,7 @@ const CIRC = +(2 * Math.PI * R).toFixed(2);
         </div>
 
         <div id="sgFases"></div>
-        <p class="sg-updated" id="sgUpdated"></p>
+        <p class="sg-updated">Actualizado el {d.actualizado}</p>
       </div>
 
       <aside class="sg-side">
@@ -215,7 +214,7 @@ const CIRC = +(2 * Math.PI * R).toFixed(2);
 
         $('sgFases').innerHTML = usadas.map((f, i) => {
           const dentro = etapas.filter((e) => e.fase === f.id);
-          const ultimaId = etapas[etapas.length - 1].id;
+          const ultimaId = (etapas.find((x) => /^firma de la escritura/i.test(x.titulo)) || etapas[etapas.length - 1]).id;
           const actual = etapas.find((e) => !e.listo);
           return '<section class="sg-fase"><header class="sg-fase-head" data-rv="up">' +
             '<span class="sg-fase-num" aria-hidden="true">0' + (i + 1) + '</span>' +
@@ -251,7 +250,7 @@ const CIRC = +(2 * Math.PI * R).toFixed(2);
         const hechos = items.filter((x) => x.listo).length;
         const pct = Math.round((hechos / items.length) * 100);
         const actual = etapas.find((e) => !e.listo);
-        const ultimaEtapa = etapas[etapas.length - 1];
+        const ultimaEtapa = etapas.find((e) => /^firma de la escritura/i.test(e.titulo)) || etapas[etapas.length - 1];
         const orden = new Map(items.map((x, i) => [x.id, i]));
         const porFecha = (a, b) => (a.fecha || '9999').localeCompare(b.fecha || '9999') || orden.get(a.id) - orden.get(b.id);
         const hoy = new Date().toISOString().slice(0, 10);
@@ -261,9 +260,9 @@ const CIRC = +(2 * Math.PI * R).toFixed(2);
 
         $('sgUltimo').textContent = ult ? ult.titulo : '—';
         $('sgUltimoFecha').textContent = ult ? fmt(ult.fecha) : '';
-        $('sgProximo').textContent = prox ? prox.titulo : '¡Venta concretada!';
+        $('sgProximo').textContent = prox ? prox.titulo : '¡Compra concretada!';
         $('sgProximoFecha').textContent = prox ? 'Estimado ' + fmt(prox.fecha) : '';
-        $('sgActual').textContent = actual ? actual.titulo : '¡Venta concretada!';
+        $('sgActual').textContent = actual ? actual.titulo : '¡Compra concretada!';
         $('sgFirma').textContent = (ultimaEtapa.listo ? '' : '~ ') + fmt(ultimaEtapa.fecha);
         $('sgTotal').textContent = items.length;
         $('sgHechos').textContent = hechos;
@@ -324,17 +323,6 @@ const CIRC = +(2 * Math.PI * R).toFixed(2);
       window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
 
       pintar(respaldo);
-      fetch('/api/compra/' + slug, { cache: 'no-store' })
-        .then((r) => r.json())
-        .then((res) => {
-          if (!res.ok || !(res.etapas || []).length) return;
-          pintar(res);
-          const t = new Date(res.actualizado);
-          $('sgUpdated').textContent = 'Actualizado el ' +
-            t.toLocaleDateString('es-AR', { day: 'numeric', month: 'long' }) + ', ' +
-            t.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false }) + ' hs.';
-        })
-        .catch(() => {});
     </script>
   </body>
 </html>
