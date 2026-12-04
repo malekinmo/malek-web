@@ -308,44 +308,38 @@
   },
   "informe": {
     "_nota": "Datos del informe semanal. Los completa n8n (o a mano) cada viernes. Fuente: Sheet maestro + Notion.",
-    "generado": "2026-11-27",
-    "actualizado": "27 de noviembre",
+    "generado": "2026-12-04",
+    "actualizado": "4 de diciembre",
     "estado": "Publicada",
     "fecha_publicacion": "2026-10-25",
     "dias_autorizacion": 120,
     "fin_autorizacion": "23 feb 2027",
-    "proximo_informe": "Viernes 4 dic",
+    "proximo_informe": "Viernes 11 dic",
     "destacado": {
-      "titulo": "17 consultas nuevas esta semana",
-      "detalle": "2 de Zonaprop y 15 de Mercado Libre"
+      "titulo": "5 consultas nuevas esta semana",
+      "detalle": "2 de Zonaprop y 3 de Mercado Libre"
     },
     "proximo": {
       "titulo": "Coordinar nuevas visitas",
-      "detalle": "29 interesados para coordinar visita. 3 ya visitaron y siguen evaluando"
+      "detalle": "34 interesados para coordinar visita. 3 ya visitaron y siguen evaluando"
     },
     "semana": {
-      "rango": "20 nov al 26 nov",
+      "rango": "27 nov al 3 dic",
       "primera": false,
       "actual": {
         "exposicion": 0,
         "clics": 0,
-        "consultas": 17,
+        "consultas": 5,
         "visitas": 0,
         "descartaron": 2
       },
-      "anterior": {
-        "exposicion": 541,
-        "clics": 85,
-        "consultas": 0,
-        "visitas": 0,
-        "descartaron": 0
-      }
+      "anterior": null
     },
-    "lectura": "Promedio de 23 clics por día, en zona de especulación. El mejor día fue el 26 oct, con 64 clics y 755 de exposición. El último día (16 nov) tuvo 10 clics y 82 de exposición. Hay 34 consultas y 4 visitas.",
+    "lectura": "Promedio de 23 clics por día, en zona de especulación. El mejor día fue el 26 oct, con 64 clics y 755 de exposición. El último día (16 nov) tuvo 10 clics y 82 de exposición. Hay 39 consultas y 4 visitas.",
     "totales": {
       "exposicion": 5011,
       "clics": 538,
-      "consultas": 34,
+      "consultas": 39,
       "visitas": 4
     },
     "umbrales": {
@@ -474,12 +468,12 @@
       {
         "nombre": "Zonaprop",
         "color": "#f57c1f",
-        "consultas": 11
+        "consultas": 13
       },
       {
         "nombre": "MercadoLibre",
         "color": "#ffd100",
-        "consultas": 23
+        "consultas": 26
       },
       {
         "nombre": "Argenprop",
@@ -499,6 +493,51 @@
       "visitas": 12
     },
     "consultas": [
+      {
+        "nombre": "Malena",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-12-01",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Cecilia M.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-30",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Gustavo G.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-29",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "Fernando T.",
+        "fuente": "MercadoLibre",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-29",
+        "feedback": "",
+        "contacto": ""
+      },
+      {
+        "nombre": "barbara D.",
+        "fuente": "Zonaprop",
+        "etapa": "Nuevo",
+        "visito": false,
+        "fecha": "2026-11-29",
+        "feedback": "",
+        "contacto": ""
+      },
       {
         "nombre": "Melisa",
         "fuente": "Zonaprop",
