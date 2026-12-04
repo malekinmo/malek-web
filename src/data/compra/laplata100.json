@@ -5,8 +5,8 @@
   "foto": "/images/uploads/Av La Plata 164-1.jpg",
   "condiciones": {
     "valor": "USD 92.500",
-    "formaPago": "Contado, sin crédito hipotecario",
-    "reserva": "A confirmar",
+    "formaPago": "Contado, en dólares",
+    "reserva": "USD 1.000, firmada el 4 de diciembre de 2026, más refuerzo de USD 4.000",
     "plazoFirma": "Hasta el 20 de enero de 2027",
     "entrega": "A la firma de la escritura",
     "inventario": [
@@ -17,16 +17,16 @@
     "lugarFirma": "Lo define el vendedor",
     "escribania": "Lo define el comprador"
   },
-  "credito": "Pagás el total al contado el día de la firma. No hay crédito hipotecario. El saldo se calcula descontando la reserva y el refuerzo del valor de USD 92.500, más los gastos de la escritura.",
+  "credito": "Pagás el total al contado, en dólares, el día de la firma. Ya reservaste con USD 1.000 y sumás USD 4.000 de refuerzo. El saldo es de USD 87.500 más los gastos de la escritura.",
   "montos": {
-    "reserva": 0,
-    "refuerzo": 0
+    "reserva": 1000,
+    "refuerzo": 4000
   },
   "diaFirma": {
     "vos": [
       "DNI original de todos los compradores (y del cónyuge, si corresponde)",
       "Copia de la reserva y del refuerzo firmados",
-      "El saldo y los gastos, según la proforma final",
+      "El saldo de USD 87.500 y los gastos, según la proforma final",
       "Ficha UIF completa, si todavía no la entregaste"
     ]
   },
@@ -46,7 +46,7 @@
   "respaldo": {
     "etapas": [
       {
-        "id": "c1",
+        "id": "e1",
         "fase": "reserva",
         "titulo": "Reserva firmada",
         "detalle": "Reservaste el departamento con una oferta formal.",
@@ -54,23 +54,37 @@
         "listo": true,
         "tareas": [
           {
-            "id": "c1a",
-            "titulo": "Presentar tu oferta al propietario",
-            "ayuda": "Le acerqué tu propuesta.",
+            "id": "t1",
+            "titulo": "Presentar la oferta al propietario",
+            "ayuda": "Le acerqué tu propuesta al propietario.",
+            "fecha": "2026-12-01",
+            "listo": true
+          },
+          {
+            "id": "t2",
+            "titulo": "Presentar contraoferta",
+            "ayuda": "Presentamos la contraoferta a las partes.",
             "fecha": "2026-12-04",
             "listo": true
           },
           {
-            "id": "c1b",
+            "id": "t3",
             "titulo": "Firmar la reserva",
             "ayuda": "Firmaste la reserva.",
+            "fecha": "2026-12-01",
+            "listo": true
+          },
+          {
+            "id": "t4",
+            "titulo": "Firmar el acuerdo",
+            "ayuda": "Firmaron el acuerdo entre las partes.",
             "fecha": "2026-12-04",
             "listo": true
           }
         ]
       },
       {
-        "id": "c2",
+        "id": "e2",
         "fase": "reserva",
         "titulo": "Aceptación de la oferta",
         "detalle": "El propietario aceptó y la reserva quedó confirmada.",
@@ -78,47 +92,40 @@
         "listo": true,
         "tareas": [
           {
-            "id": "c2a",
-            "titulo": "Confirmarte la aceptación",
-            "ayuda": "Te avisé que el propietario aceptó tu oferta.",
+            "id": "t5",
+            "titulo": "Comunicar la aceptación al comprador",
+            "ayuda": "Te avisé que el propietario aceptó.",
             "fecha": "2026-12-04",
             "listo": true
           }
         ]
       },
       {
-        "id": "c3",
+        "id": "e3",
         "fase": "reserva",
         "titulo": "Refuerzo",
         "detalle": "Sumás dinero a la reserva como garantía de que seguís adelante.",
-        "fecha": "2026-12-09",
+        "fecha": "2026-12-10",
         "listo": false,
         "tareas": [
           {
-            "id": "c3a",
+            "id": "t6",
             "titulo": "Agendar el refuerzo",
             "ayuda": "Coordinamos día y hora para firmarlo.",
-            "fecha": "2026-12-07",
-            "listo": false
+            "fecha": "2026-12-04",
+            "listo": true
           },
           {
-            "id": "c3b",
-            "titulo": "Firmar el refuerzo",
-            "ayuda": "Firmamos el refuerzo juntos.",
-            "fecha": "2026-12-09",
-            "listo": false
-          },
-          {
-            "id": "c3c",
-            "titulo": "Recibir copia del refuerzo",
-            "ayuda": "Te paso una copia firmada.",
-            "fecha": "2026-12-09",
+            "id": "t7",
+            "titulo": "Tomar el refuerzo",
+            "ayuda": "Firmamos el refuerzo el 10 de diciembre a las 14:30.",
+            "fecha": "2026-12-10",
             "listo": false
           }
         ]
       },
       {
-        "id": "c4",
+        "id": "e4",
         "fase": "escritura",
         "titulo": "Escribanía y documentación",
         "detalle": "Elegís la escribanía y le paso los papeles del departamento.",
@@ -126,52 +133,59 @@
         "listo": false,
         "tareas": [
           {
-            "id": "c4a",
-            "titulo": "Elegir la escribanía",
-            "ayuda": "La escribanía la definís vos.",
+            "id": "t8",
+            "titulo": "Hacer el primer contacto con la escribanía",
+            "ayuda": "Me presento y coordinamos los próximos pasos.",
             "fecha": "2026-12-11",
             "listo": false
           },
           {
-            "id": "c4b",
+            "id": "t9",
             "titulo": "Enviar la documentación a la escribanía",
             "ayuda": "Le paso todos los papeles del departamento.",
             "fecha": "2026-12-11",
             "listo": false
           },
           {
-            "id": "c4c",
+            "id": "t10",
             "titulo": "Pedir la proforma de gastos estimada",
             "ayuda": "Un primer cálculo de los gastos de la escritura.",
+            "fecha": "2026-12-11",
+            "listo": false
+          },
+          {
+            "id": "t11",
+            "titulo": "Entregar el título original a la escribanía",
+            "ayuda": "Lo entrega el vendedor.",
             "fecha": "2026-12-11",
             "listo": false
           }
         ]
       },
       {
-        "id": "c5",
+        "id": "e5",
         "fase": "escritura",
         "titulo": "Fichas de datos personales y UIF",
-        "detalle": "Completamos las fichas que pide la escribanía para la escritura.",
+        "detalle": "Completamos y enviamos a la escribanía las fichas que pide para la escritura.",
         "fecha": "2026-12-16",
         "listo": false,
         "tareas": [
           {
-            "id": "c4a",
+            "id": "t12",
             "titulo": "Completar la ficha de datos personales",
             "ayuda": "Tus datos, tal como van en la escritura.",
             "fecha": "2026-12-16",
             "listo": false
           },
           {
-            "id": "c4b",
+            "id": "t13",
             "titulo": "Completar la ficha UIF de la escribanía",
             "ayuda": "Declaración jurada que exige la normativa antilavado.",
             "fecha": "2026-12-16",
             "listo": false
           },
           {
-            "id": "c4c",
+            "id": "t14",
             "titulo": "Completar la ficha UIF de la inmobiliaria",
             "ayuda": "La misma declaración, para mi registro como corredor.",
             "fecha": "2026-12-16",
@@ -180,7 +194,7 @@
         ]
       },
       {
-        "id": "c6",
+        "id": "e6",
         "fase": "escritura",
         "titulo": "Papeles para poder escriturar",
         "detalle": "La escribanía revisa la historia legal del departamento para confirmar que se puede comprar sin problemas.",
@@ -188,30 +202,44 @@
         "listo": false,
         "tareas": [
           {
-            "id": "c5a",
+            "id": "t15",
             "titulo": "Pedir los certificados de dominio e inhibición",
             "ayuda": "Confirman que el departamento está a nombre del vendedor y sin embargos.",
             "fecha": "2026-12-30",
             "listo": false
           },
           {
-            "id": "c5b",
-            "titulo": "Pedir el libre deuda de expensas",
-            "ayuda": "Confirma que no hay deudas con el consorcio.",
+            "id": "t16",
+            "titulo": "Pedir el libre deuda de expensas a la administración",
+            "ayuda": "Constancia de que las expensas están al día.",
             "fecha": "2026-12-30",
             "listo": false
           },
           {
-            "id": "c5c",
+            "id": "t17",
+            "titulo": "Recibir los certificados de dominio e inhibición",
+            "ayuda": "",
+            "fecha": "2026-12-30",
+            "listo": false
+          },
+          {
+            "id": "t18",
+            "titulo": "Recibir el libre deuda de expensas",
+            "ayuda": "",
+            "fecha": "2026-12-30",
+            "listo": false
+          },
+          {
+            "id": "t19",
             "titulo": "Confirmar el estudio de títulos",
-            "ayuda": "La escribanía revisa las escrituras de los últimos 20 años.",
+            "ayuda": "Revisan las escrituras anteriores del departamento.",
             "fecha": "2026-12-30",
             "listo": false
           }
         ]
       },
       {
-        "id": "c7",
+        "id": "e7",
         "fase": "escritura",
         "titulo": "Fecha y lugar de firma",
         "detalle": "El vendedor define el lugar. Coordinamos con la escribanía el día y la hora.",
@@ -219,16 +247,16 @@
         "listo": false,
         "tareas": [
           {
-            "id": "c7a",
+            "id": "t20",
             "titulo": "Confirmar día, horario y asistentes",
-            "ayuda": "El lugar lo define el vendedor.",
+            "ayuda": "Quiénes firman y a qué hora.",
             "fecha": "2027-01-12",
             "listo": false
           }
         ]
       },
       {
-        "id": "c8",
+        "id": "e8",
         "fase": "escritura",
         "titulo": "Escritura y entrega",
         "detalle": "Pagás el saldo, firmás la escritura y recibís las llaves. Plazo máximo: 20 de enero.",
@@ -236,30 +264,37 @@
         "listo": false,
         "tareas": [
           {
-            "id": "c8a",
-            "titulo": "Pedir la proforma de gastos final",
-            "ayuda": "El monto exacto de los gastos, el día previo.",
-            "fecha": "2027-01-19",
+            "id": "t21",
+            "titulo": "Juntar los últimos comprobantes de servicios",
+            "ayuda": "Luz, gas, AySA y ABL pagos.",
+            "fecha": "2027-01-15",
             "listo": false
           },
           {
-            "id": "c8b",
+            "id": "t22",
             "titulo": "Armar los proporcionales de servicios y expensas",
             "ayuda": "Calculo lo que le toca pagar a cada parte hasta el día de la firma.",
             "fecha": "2027-01-18",
             "listo": false
           },
           {
-            "id": "c8c",
-            "titulo": "Hacer la recorrida final",
-            "ayuda": "Ves el departamento antes de firmar.",
+            "id": "t24",
+            "titulo": "Pedir la proforma de gastos final",
+            "ayuda": "El monto exacto de los gastos, el día previo.",
+            "fecha": "2027-01-19",
+            "listo": false
+          },
+          {
+            "id": "t25",
+            "titulo": "Hacer la recorrida final con el comprador",
+            "ayuda": "El comprador ve el departamento antes de firmar.",
             "fecha": "2027-01-20",
             "listo": false
           },
           {
-            "id": "c8d",
-            "titulo": "Firmar la escritura, pagar el saldo y recibir las llaves",
-            "ayuda": "Cierre de la operación.",
+            "id": "t26",
+            "titulo": "Firmar la escritura y entregar las llaves",
+            "ayuda": "Pagás el saldo y recibís las llaves.",
             "fecha": "2027-01-20",
             "listo": false
           }
