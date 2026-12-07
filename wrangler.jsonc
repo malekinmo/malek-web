@@ -12,6 +12,6 @@
     "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "malek-sistema", "database_id": "REEMPLAZAR_POR_EL_ID_DE_D1" }
+    { "binding": "DB", "database_name": "malek-sistema", "database_id": 53fbb16b-854f-4d95-b6fb-425c92b9b151 }
   ]
 }
