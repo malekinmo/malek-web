@@ -323,6 +323,11 @@ const CIRC = +(2 * Math.PI * R).toFixed(2);
       window.addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
 
       pintar(respaldo);
+      // En vivo: el estado sale del Sistema Malek. Si no responde, queda el respaldo.
+      fetch('/api/' + (location.pathname.includes('/compra/') ? 'compra' : 'seguimiento') + '/' + slug, { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => { if (j && j.ok && j.etapas && j.etapas.length) pintar(j); })
+        .catch(() => {});
     </script>
   </body>
 </html>
