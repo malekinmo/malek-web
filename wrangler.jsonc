@@ -1,17 +1,10 @@
 {
-  "name": "malek-sistema",
+  "name": "malek-web",
   "compatibility_date": "2026-07-01",
   "main": "./worker/index.js",
-  "workers_dev": false,
-  "routes": [
-    { "pattern": "sistema.malek.com.ar", "custom_domain": true }
-  ],
   "assets": {
-    "directory": "./public",
+    "directory": "./dist",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
-  },
-  "d1_databases": [
-    { "binding": "DB", "database_name": "malek-sistema", "database_id": 53fbb16b-854f-4d95-b6fb-425c92b9b151 }
-  ]
+  }
 }
