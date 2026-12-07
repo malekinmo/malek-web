@@ -7,6 +7,12 @@
   "routes": [
     { "pattern": "sistema.malek.com.ar", "custom_domain": true }
   ],
+  "vars": {
+    "ACCESS_TEAM": "bold-unit-3df2",
+    "ACCESS_AUD": "d831dc2f38467466575ebfca4b79593bc08c473aa3c0707b4cadc621d8ff7b5d",
+    "ALLOWED_EMAILS": "jacobomalek@deinmobiliarios.com",
+    "GOOGLE_CLIENT_ID": "457865872869-dokukrfoab491vjoktvurp1uvcnvce0i.apps.googleusercontent.com"
+  },
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
