@@ -3,12 +3,31 @@
 // Cuerpo JSON:
 //   nombre, telefono, mail, fuente (zonaprop | mercadolibre | argenprop | web | ads | otra),
 //   propiedad (dirección o título del aviso), mensaje, tipo (compra | venta; por defecto compra),
-//   externoId (id del mail o del aviso, evita duplicados), notion (url de la página, si también se cargó ahí)
+//   externoId (opcional: id del mail, evita cargar dos veces el mismo envío), notion (url de la página, si también se cargó ahí)
 // Respuesta: { ok, resultado: 'nueva' | 'actualizada' | 'repetida', oportunidadId, personaId, num }
 
 const hoyBA = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
 const uid = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const telKey = (t) => String(t || '').replace(/\D/g, '').slice(-8);
+// teléfono normalizado: sin país, sin 9 de celular, sin 0 ni 15 (11 15 1234-5678 = 11 1234-5678)
+const telNorm = (t) => {
+  let d = String(t || '').replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('54')) d = d.slice(2);
+  if (d.startsWith('9') && d.length >= 11) d = d.slice(1);
+  if (d.startsWith('0')) d = d.slice(1);
+  // 15 después de la característica (2 a 4 dígitos) cuando sobran dos dígitos
+  if (d.length === 12) { for (const k of [2, 3, 4]) { if (d.slice(k, k + 2) === '15') { d = d.slice(0, k) + d.slice(k + 2); break; } } }
+  if (d.length === 10 && d.startsWith('15')) d = d.slice(2);
+  return d;
+};
+// mismo número: iguales, o uno sin característica termina igual que el otro (mínimo 7 dígitos)
+const mismoTel = (a, b) => {
+  const x = telNorm(a), y = telNorm(b);
+  if (x.length < 7 || y.length < 7) return false;
+  if (x === y) return true;
+  const [c, l] = x.length < y.length ? [x, y] : [y, x];
+  return l.length - c.length <= 4 && l.endsWith(c);
+};
 const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^av(enida)?\.?\s+/, '').replace(/[^a-z0-9]/g, '');
 const FUENTES = { zonaprop: 'zonaprop', mercadolibre: 'mercadolibre', 'mercado libre': 'mercadolibre', ml: 'mercadolibre', argenprop: 'argenprop', web: 'web', 'malek.com.ar': 'web', meta: 'ads', ads: 'ads', facebook: 'ads', instagram: 'ads' };
 const NOMBRE_FUENTE = { zonaprop: 'Zonaprop', mercadolibre: 'Mercado Libre', argenprop: 'Argenprop', web: 'malek.com.ar', ads: 'Publicidad (Meta)', otra: 'otra fuente' };
@@ -51,8 +70,7 @@ export async function entrada(env, b) {
 
   // la persona: por teléfono o por mail
   const personas = await todos(env, 'personas');
-  const tk = telKey(tel);
-  let per = (tk.length >= 8 && personas.find((p) => telKey(p.tel) === tk || telKey(p.tel2) === tk)) ||
+  let per = (tel && personas.find((p) => mismoTel(p.tel, tel) || mismoTel(p.tel2, tel))) ||
     (mail && personas.find((p) => (p.email || '').toLowerCase() === mail.toLowerCase())) || null;
   const hoy = hoyBA();
 
