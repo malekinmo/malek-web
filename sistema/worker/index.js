@@ -17,6 +17,7 @@
 import { armarPanel } from './panel.js';
 import { googleConectar, googleVuelta, googleHerramienta, secretoLeer } from './google.js';
 import { notionHerramienta } from './notion.js';
+import { entrada } from './entrada.js';
 
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), {
@@ -177,6 +178,25 @@ export default {
       try {
         const r = await panel(env, m[2], m[1] === 'compra' ? 'comprador' : 'propietario');
         return r ? json(r) : json({ ok: false, error: 'no-encontrado' }, 404);
+      } catch (e) {
+        console.error(e);
+        return json({ ok: false, error: 'base' }, 500);
+      }
+    }
+
+    // Entrada directa de consultas desde n8n (servidor a servidor, con clave)
+    if (path === '/api/entrada') {
+      if (request.method !== 'POST') return json({ ok: false, error: 'metodo' }, 405);
+      const k = (request.headers.get('x-entrada-key') || (request.headers.get('authorization') || '').replace(/^Bearer /, '')).trim();
+      const clave = env.ENTRADA_KEY || env.PANEL_KEY;
+      if (!clave || !igual(k, clave)) return json({ ok: false, error: 'clave' }, 401);
+      let body;
+      try { body = await request.json(); } catch { return json({ ok: false, error: 'json' }, 400); }
+      try {
+        const lista = Array.isArray(body) ? body.slice(0, 50) : [body];
+        const out = [];
+        for (const b of lista) out.push(await entrada(env, b || {}));
+        return json(Array.isArray(body) ? { ok: true, resultados: out } : out[0], out[0] && out[0].ok === false ? 400 : 200);
       } catch (e) {
         console.error(e);
         return json({ ok: false, error: 'base' }, 500);
