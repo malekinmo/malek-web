@@ -18,6 +18,7 @@ import { armarPanel } from './panel.js';
 import { googleConectar, googleVuelta, googleHerramienta, secretoLeer } from './google.js';
 import { notionHerramienta } from './notion.js';
 import { entrada } from './entrada.js';
+import { agendaCliente, agendaVisita, agendaConfirmar, agendaCancelar, agendaInfo } from './agenda.js';
 
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), {
@@ -178,6 +179,26 @@ export default {
       try {
         const r = await panel(env, m[2], m[1] === 'compra' ? 'comprador' : 'propietario');
         return r ? json(r) : json({ ok: false, error: 'no-encontrado' }, 404);
+      } catch (e) {
+        console.error(e);
+        return json({ ok: false, error: 'base' }, 500);
+      }
+    }
+
+    // Puente con el agendador de visitas (por service binding, con clave)
+    if (path.startsWith('/api/agenda/')) {
+      const k = (request.headers.get('x-agenda-key') || (request.headers.get('authorization') || '').replace(/^Bearer /, '')).trim();
+      const clave = env.AGENDA_KEY || env.PANEL_KEY;
+      if (!clave || !igual(k, clave)) return json({ ok: false, error: 'clave' }, 401);
+      try {
+        const mc = path.match(/^\/api\/agenda\/cliente\/(\d{1,6})$/);
+        if (mc && request.method === 'GET') { const r = await agendaCliente(env, mc[1]); return json(r, r.ok ? 200 : 404); }
+        if (request.method !== 'POST') return json({ ok: false, error: 'metodo' }, 405);
+        let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'json' }, 400); }
+        const f = { '/api/agenda/visita': agendaVisita, '/api/agenda/confirmar': agendaConfirmar, '/api/agenda/cancelar': agendaCancelar, '/api/agenda/info': agendaInfo }[path];
+        if (!f) return json({ ok: false, error: 'ruta' }, 404);
+        const r = await f(env, b || {});
+        return json(r, r.ok ? 200 : 400);
       } catch (e) {
         console.error(e);
         return json({ ok: false, error: 'base' }, 500);

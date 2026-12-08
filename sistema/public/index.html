@@ -4097,7 +4097,7 @@ function gcDeseado(C){
   }
   for(const [f,l] of Object.entries(grupos))M.set('d:'+f,{summary:'Seguimientos ('+l.length+')',allDay:true,start:f,colorId:'7',description:l.join('\n')});
   for(const v of all('visitas')){
-    if(!v.fecha||v.fecha<t||['cancelada','hecha'].includes(v.estado))continue;
+    if(!v.fecha||v.fecha<t||['cancelada','hecha'].includes(v.estado)||v.origen==='agendador')continue;
     const pr=get('propiedades',v.propiedadId);const o=get('oportunidades',v.oportunidadId);const dir=(pr&&pr.direccion)||(o?dirDe(o):'');const p=get('personas',v.personaId)||{};
     const hora=/^\d{1,2}:\d{2}$/.test(v.hora||'')?v.hora.padStart(5,'0'):'';
     M.set('v:'+v.id,{summary:(V_TIPOS[v.tipo]||'Visita')+' · '+[dir,p.nombre].filter(Boolean).join(' · '),allDay:!hora,start:v.fecha,hora,min:v.tipo==='muestra'?45:60,location:dir,colorId:'10',aviso:true,

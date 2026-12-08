@@ -6,8 +6,8 @@
 //   externoId (opcional: id del mail, evita cargar dos veces el mismo envío), notion (url de la página, si también se cargó ahí)
 // Respuesta: { ok, resultado: 'nueva' | 'actualizada' | 'repetida', oportunidadId, personaId, num }
 
-const hoyBA = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
-const uid = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+export const hoyBA = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
+export const uid = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 // teléfono normalizado: sin país, sin 9 de celular, sin 0 ni 15 (11 15 1234-5678 = 11 1234-5678)
 const telNorm = (t) => {
   let d = String(t || '').replace(/\D/g, '');
@@ -21,26 +21,26 @@ const telNorm = (t) => {
   return d;
 };
 // mismo número: iguales, o uno sin característica termina igual que el otro (mínimo 7 dígitos)
-const mismoTel = (a, b) => {
+export const mismoTel = (a, b) => {
   const x = telNorm(a), y = telNorm(b);
   if (x.length < 7 || y.length < 7) return false;
   if (x === y) return true;
   const [c, l] = x.length < y.length ? [x, y] : [y, x];
   return l.length - c.length <= 4 && l.endsWith(c);
 };
-const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^av(enida)?\.?\s+/, '').replace(/[^a-z0-9]/g, '');
+export const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/^av(enida)?\.?\s+/, '').replace(/[^a-z0-9]/g, '');
 const FUENTES = { zonaprop: 'zonaprop', mercadolibre: 'mercadolibre', 'mercado libre': 'mercadolibre', ml: 'mercadolibre', argenprop: 'argenprop', web: 'web', 'malek.com.ar': 'web', meta: 'ads', ads: 'ads', facebook: 'ads', instagram: 'ads' };
 const NOMBRE_FUENTE = { zonaprop: 'Zonaprop', mercadolibre: 'Mercado Libre', argenprop: 'Argenprop', web: 'malek.com.ar', ads: 'Publicidad (Meta)', otra: 'otra fuente' };
 
-async function todos(env, col) {
+export async function todos(env, col) {
   const { results } = await env.DB.prepare('SELECT id,data FROM docs WHERE col=? AND del=0').bind(col).all();
   return results.map((r) => ({ id: r.id, ...JSON.parse(r.data) }));
 }
-async function poner(env, col, id, data) {
+export async function poner(env, col, id, data) {
   await env.DB.prepare('INSERT INTO docs(col,id,data,updated,del) VALUES(?,?,?,?,0) ON CONFLICT(col,id) DO UPDATE SET data=excluded.data,updated=excluded.updated,del=0')
     .bind(col, id, JSON.stringify(data), new Date().toISOString()).run();
 }
-async function registrar(env, tipo, texto, refs) {
+export async function registrar(env, tipo, texto, refs) {
   await poner(env, 'registro', uid('r'), { ts: new Date().toISOString(), dia: hoyBA(), tipo, texto, ...refs });
 }
 
