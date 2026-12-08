@@ -1634,10 +1634,10 @@ const fillMsg=(m,o,extra)=>{const p=get('personas',o.personaId)||{};let s=(m||''
   if(extra)for(const [k,v] of Object.entries(extra))s=s.replaceAll(k,v);return s;};
 const mensajeDe=o=>{const p=pasoActual(o);return p?fillLinks(fillMsg(p.m,o),p.mat||''):'';};
 const brecha=o=>(o.pretende&&o.cierre)?Math.round((o.pretende-o.cierre)/o.cierre*100):null;
-const proxContacto=p=>{if(!p.frecuencia)return null;return p.ultimo?addDays(p.ultimo,Number(p.frecuencia)):today();};
+const proxContacto=p=>{if(p.proxManual)return p.proxManual;if(!p.frecuencia)return null;return p.ultimo?addDays(p.ultimo,Number(p.frecuencia)):today();};
 
 function log(tipo,texto,refs){const id=uid('r');const d={ts:new Date().toISOString(),dia:today(),tipo,texto,...refs};Store.put('registro',id,d);
-  if(refs&&refs.personaId&&['toque','charla','visita','seguimiento','evento'].includes(tipo))Store.patch('personas',refs.personaId,{ultimo:today()});}
+  if(refs&&refs.personaId&&['toque','charla','visita','seguimiento','evento'].includes(tipo))Store.patch('personas',refs.personaId,{ultimo:today(),proxManual:null});}
 
 /* --- automatizaciones de propiedades --- */
 function cargarChecklist(propId,etapa){
@@ -1761,7 +1761,7 @@ function hoyLista(){
   const tareas=all('tareas').filter(x=>x.estado==='pendiente'&&x.fecha&&x.fecha<=t).sort((a,b)=>(a.fecha||'').localeCompare(b.fecha||'')||(a.orden||0)-(b.orden||0));
   const espera=all('tareas').filter(x=>x.estado==='espera').length+activas().filter(o=>o.esperaTercero).length;
   const conOp=new Set(activas().map(o=>o.personaId));
-  const base=all('personas').filter(p=>!conOp.has(p.id)&&p.frecuencia&&proxContacto(p)<=t).sort((a,b)=>(proxContacto(a)||'').localeCompare(proxContacto(b)||'')).slice(0,6);
+  const base=all('personas').filter(p=>!conOp.has(p.id)&&(p.frecuencia||p.proxManual)&&proxContacto(p)<=t).sort((a,b)=>(proxContacto(a)||'').localeCompare(proxContacto(b)||'')).slice(0,6);
   const agenda=visitasDe(t);
   const confirmar=visitasDe(addDays(t,1)).filter(v=>v.estado==='a_confirmar'||v.estado==='reagendar');
   return {actualizar,seguir,tareas,espera,base,agenda,confirmar,alertas:alertas()};
@@ -3892,6 +3892,102 @@ async function syncLeadsMeta(manual){
   syncMeta.corriendo=false;render();
 }
 {const s0=syncNotion;syncNotion=async function(manual){await s0(manual);await syncLeadsMeta(manual);};}
+
+/* ======================= MENSAJES DE WHATSAPP =======================
+   n8n guarda en la base "Mensajes WhatsApp" de Notion una fila por contacto por día.
+   El sistema la lee con tu conexión a Notion y cruza por teléfono:
+   - Persona con oportunidad abierta: el próximo paso pasa a hoy y queda la marca "Te escribió".
+   - Persona sin oportunidad: su próximo contacto pasa a hoy.
+   - Número nuevo sin anuncio: crea la persona como "Sin clasificar".
+   - Número nuevo desde un anuncio: lo crea "Leads Meta" en Conversión.
+   - Si después le escribiste vos, la marca se va sola. */
+const NOTION_WA='collection://430babd6-e026-8176-abf6-000b4761f7d5';
+const WA_GRUPO_PILL={'Tasar o vender':'green','Visita':'blue','Precio':'red','Más adelante':'amber','Baja':'','Saludo':'','Otro':''};
+let syncWA={corriendo:false};
+function waAplicar(row,proc){
+  const url=row.url;const key=nid(url);if(!key)return null;
+  const entr=Number(row['Entrantes']||0),mios=Number(row['Míos']||0);
+  const firma=entr+'/'+mios;if(proc[key]===firma)return null;
+  const ant=(proc[key]||'0/0').split('/').map(Number);proc[key]=firma;
+  const dia=(row['Día']||'').trim()||today();
+  const tel=(row['Teléfono']||'').trim();const tk=telKey(tel);if(tk.length<8)return null;
+  const ultE=row['Último entrante']||'',ultM=row['Último mío']||'';
+  const pendiente=entr>0&&(!ultM||ultE>ultM);
+  const nuevosEntr=entr>ant[0];
+  const texto=(row['Último texto']||'').trim();const grupo=(row['Grupo']||'').trim();
+  const nombre=(row['Nombre']||'').trim();
+  let per=all('personas').find(p=>telKey(p.tel)===tk);
+  if(!per){
+    if(!entr)return null;
+    if((row['Anuncio']||'').trim())return null; // lo crea Leads Meta
+    const pid=uid('p');
+    Store.put('personas',pid,{nombre:nombre&&!/^\d+$/.test(nombre)?nombre:('WhatsApp '+tel.slice(-8)),tel,tel2:'',email:'',vinculo:'frio',tipo:'transaccional',frecuencia:null,
+      ultimo:dia,proxManual:today(),notas:'Llegó por WhatsApp. '+SIN_CLASIF+'.',creado:dia,wa:{dia,texto,grupo,n:entr,pend:true,notion:url}});
+    log('alta','Persona nueva por WhatsApp · '+SIN_CLASIF,{personaId:pid,canal:'whatsapp'});
+    return 'nueva';
+  }
+  const op=all('oportunidades').filter(o=>o.personaId===per.id&&!['ganada','perdida'].includes(o.estado))
+    .sort((a,b)=>(a.estado==='pausa')-(b.estado==='pausa')||(b.actualizado||'').localeCompare(a.actualizado||''))[0]||null;
+  const wa={dia,texto,grupo,n:entr,pend:pendiente,notion:url};
+  if(op){
+    const patch={ultimoContacto:dia,wa};
+    if(pendiente&&nuevosEntr&&(!op.fecha||op.fecha>today()))patch.fecha=today();
+    Store.patch('oportunidades',op.id,patch);
+  }
+  const pp={ultimo:dia,wa};
+  if(!op){pp.proxManual=pendiente?today():null;}
+  Store.patch('personas',per.id,pp);
+  if(nuevosEntr)log('whatsapp','Te escribió por WhatsApp'+(grupo?' · '+grupo:'')+(texto?': '+texto.slice(0,140):''),{personaId:per.id,oportunidadId:op?op.id:null,canal:'whatsapp'});
+  return nuevosEntr&&pendiente?'pend':'ok';
+}
+async function syncWhatsApp(manual){
+  if(syncWA.corriendo)return;
+  const cfg=get('config','whatsapp')||{};
+  if(!manual&&cfg.ultima&&Date.now()-Date.parse(cfg.ultima)<3*60*1000)return;
+  let mcp=null;try{mcp=window.claude&&window.claude.use?await window.claude.use('mcp'):null;}catch(e){}
+  if(!mcp)return;
+  syncWA.corriendo=true;
+  const desde=addDays(today(),-2);
+  try{
+    const pay=await notionTool(mcp,'notion-query-data-sources',{data:{mode:'rows',data_source_url:NOTION_WA,
+      filter:{type:'group',operator:'and',filters:[{type:'property',property:'Fecha de creación',propertyType:'created_time',operator:'date_is_on_or_after',value:{type:'exact',value:desde}}]},
+      sort:[{property:'Fecha de creación',direction:'ascending'}],limit:100}});
+    const rows=(pay&&pay.results)||[];
+    const proc={...(cfg.proc||{})};let pend=0,nuevas=0;
+    for(const row of rows){const r=waAplicar(row,proc);if(r==='pend')pend++;if(r==='nueva'){nuevas++;pend++;}}
+    const vivos=new Set(rows.map(r=>nid(r.url)));Object.keys(proc).forEach(k=>{if(!vivos.has(k))delete proc[k];});
+    await Store.put('config','whatsapp',{...cfg,proc,ultima:new Date().toISOString()});
+    if(pend)toast(pend+(pend===1?' mensaje nuevo de WhatsApp para responder':' mensajes nuevos de WhatsApp para responder'));
+    else if(manual)toast('Sin mensajes nuevos de WhatsApp');
+  }catch(e){if(manual)toast('No se pudieron leer los mensajes de WhatsApp.');}
+  syncWA.corriendo=false;render();
+}
+{const s1=syncNotion;syncNotion=async function(manual){await s1(manual);await syncWhatsApp(manual);};}
+setInterval(()=>{if(!document.hidden)syncWhatsApp(false);},3*60*1000);
+
+/* Hoy: bloque "Te escribieron por WhatsApp" */
+function waPendientes(){
+  const t=today();const out=[];const vistas=new Set();
+  activas().forEach(o=>{if(o.wa&&o.wa.pend&&(!o.fecha||o.fecha<=t)){out.push({o,p:get('personas',o.personaId)});vistas.add(o.personaId);}});
+  all('personas').forEach(p=>{if(!vistas.has(p.id)&&p.wa&&p.wa.pend&&(!p.proxManual||p.proxManual<=t))out.push({o:null,p});});
+  return out.sort((a,b)=>((b.o||b.p).wa.dia||'').localeCompare((a.o||a.p).wa.dia||''));
+}
+function waListo(x){
+  if(x.o)Store.patch('oportunidades',x.o.id,{wa:{...x.o.wa,pend:false}});
+  if(x.p)Store.patch('personas',x.p.id,{wa:{...(x.p.wa||{}),pend:false},proxManual:null});
+  toast('Marcado como respondido');
+}
+function waBloque(){
+  const L=waPendientes();if(!L.length)return null;
+  return section('Te escribieron por WhatsApp',L.length,h('div',{class:'rows'},...L.map(x=>{const w=(x.o||x.p).wa||{};const nom=x.p?x.p.nombre:nombreDe(x.o.personaId);
+    return h('div',{class:'row'},
+      h('div',{class:'grow click',style:'cursor:pointer',onclick:()=>x.o?openDrawer('oportunidad',x.o.id):openDrawer('persona',x.p.id)},
+        h('div',{class:'t'},nom,' ',w.grupo?pill(WA_GRUPO_PILL[w.grupo]||'',w.grupo):null,x.o?null:pill('','Sin oportunidad')),
+        h('div',{class:'s'},(w.dia&&w.dia!==today()?fmt(w.dia)+' · ':'')+(w.texto||'—')+(w.n>1?' ('+w.n+' mensajes)':''))),
+      h('div',{class:'end'},h('button',{class:'btn ghost sm',onclick:()=>waListo(x)},'Ya respondí')));})));
+}
+{const hd0=hoyDia;hoyDia=function(D,seg,nV){const r=hd0(D,seg,nV);try{const b=waBloque();if(b&&Array.isArray(r))r.splice(Math.max(0,r.length-1),0,b);}catch(e){}return r;};}
+
 
 /* ficha del vendedor: zona y tipo de caso (también quedan como etiquetas para filtrar) */
 function boxClasif(o){
