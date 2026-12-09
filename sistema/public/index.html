@@ -6359,7 +6359,7 @@ function viewBusquedas(seg){
   const grupos=[['Con cambios del cliente',L.filter(o=>bqDe(o).cambiosSinVer>0)],['En curso',L.filter(o=>!bqDe(o).cambiosSinVer&&!['ganada','perdida','pausa'].includes(o.estado))],['En pausa o cerradas',L.filter(o=>!bqDe(o).cambiosSinVer&&['ganada','perdida','pausa'].includes(o.estado))]];
   for(const [t,xs] of grupos){if(!xs.length)continue;
     out.push(h('section',{class:'box'},h('h3',null,t+' · '+xs.length),
-      h('div',{class:'tbl-wrap',style:'overflow-x:auto'},h('table',{class:'tbl'},
+      h('div',{class:'tbl'},h('table',{class:'t'},
         h('thead',null,h('tr',null,...['Cliente','Etapa','Opciones','Marcó','Próximo paso','Fecha'].map(x=>h('th',null,x)))),
         h('tbody',null,...xs.map(o=>{const b=bqDe(o),c=bqMarcadas(b);
           return h('tr',{class:'click',style:'cursor:pointer',onclick:()=>openDrawer('oportunidad',o.id)},
@@ -6372,12 +6372,13 @@ function viewBusquedas(seg){
   return out;
 }
 function openModalNuevaBq(){
-  let q='';const lista=h('div',{class:'hist'});
+  let q='';const lista=h('div',{class:'bq-lista'});
   const pintar=()=>{const t=q.trim().toLowerCase();const ps=all('personas').filter(p=>!t||(p.nombre||'').toLowerCase().includes(t)||(p.tel||'').includes(t)).slice(0,12);
-    lista.replaceChildren(...ps.map(p=>h('div',null,h('button',{class:'linkish',onclick:()=>{closeModal();bqNueva(p.id);}},p.nombre||'Sin nombre'),h('span',{class:'small muted'},' '+(p.tel||'')))),
-      h('div',{style:'margin-top:8px'},h('button',{class:'btn sm',onclick:()=>{closeModal();openDrawer('persona',null);toast('Creá la persona y después tocá "Nueva búsqueda" en su ficha');}},svg(ICON.plus),'Persona nueva')));};
+    lista.replaceChildren(...(t?ps:[]).map(p=>h('button',{class:'bq-pick',onclick:()=>{closeModal();bqNueva(p.id);}},h('b',null,p.nombre||'Sin nombre'),h('span',{class:'small muted'},p.tel||''))),
+      ...(t&&!ps.length?[h('div',{class:'small muted'},'No encontré a nadie con ese nombre.')]:[]),
+      h('div',{style:'margin-top:6px'},h('button',{class:'btn sm ghost',onclick:()=>{closeModal();openDrawer('persona',null);toast('Creá la persona y después tocá "Nueva búsqueda" en su ficha');}},svg(ICON.plus),'Persona nueva')));};
   openModal(h('h2',null,'Nueva búsqueda'),h('p',{class:'small muted'},'Elegí para quién es.'),
-    h('input',{id:'bq-q',placeholder:'Buscar persona por nombre o teléfono',autofocus:true,oninput:e=>{q=e.target.value;pintar();}}),lista,
+    F('Persona',h('input',{id:'bq-q',placeholder:'Buscar por nombre o teléfono',autofocus:true,oninput:e=>{q=e.target.value;pintar();}}),'full'),lista,
     h('div',{class:'row',style:'justify-content:flex-end;margin-top:12px'},h('button',{class:'btn ghost',onclick:closeModal},'Cancelar')));
   pintar();
 }
@@ -6505,6 +6506,11 @@ function openModalCargarOpciones(id){
       h('div',{class:'hist'},...xs.map(o=>{const b=bqDe(o);return h('div',null,h('time',null,o.fecha?fmt(o.fecha):'—'),h('span',null,h('button',{class:'linkish',onclick:()=>openDrawer('oportunidad',o.id)},nombreDe(o.personaId)),' · '+(o.proximo||'Seguir la búsqueda')+' ',b.cambiosSinVer?h('span',{class:'pill red'},b.cambiosSinVer+' cambio'+(b.cambiosSinVer>1?'s':'')+' sin ver'):null));})));
     if(Array.isArray(out)){out.splice(Math.min(1,out.length),0,box);return out;}
     return [box,out];}catch(e){console.warn(e);return out;}};}
+{const st=document.createElement('style');st.textContent=`
+.bq-lista{display:flex;flex-direction:column;gap:4px;max-height:46vh;overflow:auto}
+.bq-pick{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);color:inherit;font:inherit;cursor:pointer}
+.bq-pick:hover,.bq-pick:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
+`;document.head.appendChild(st);}
 /* ======================= ARRANQUE ======================= */
 {const v=location.hash.slice(1);if(VIEWS.some(x=>x[0]===v))view=v;}
 render();
