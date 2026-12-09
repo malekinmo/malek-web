@@ -1,4 +1,8 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="icon" href="data:,"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Sistema Malek</title>
+<!doctype html><html><head><meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.st-pill.st-auto{padding:1px 9px;font-size:12px;font-weight:700;vertical-align:baseline;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;line-height:1.5}
+td .st-pill.st-auto{vertical-align:middle}
+select.st-sel{color:var(--c)!important;font-weight:700!important;background-color:color-mix(in srgb,var(--c) 14%,transparent)!important;border-color:color-mix(in srgb,var(--c) 35%,transparent)!important;border-radius:99px}
+</style></head><body>
+<title>Sistema Malek</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -522,7 +526,7 @@ table.t.edit td{padding:8px 12px;vertical-align:middle}
 select.cell{font-weight:600;cursor:pointer}
 .cell.wide{width:100%;min-width:220px}
 .cell.late{color:var(--red);font-weight:600}
-.cell-ro{font-size:13.5px;padding:0 8px}
+.cell-ro{font-size:13.5px;padding:0 8px;display:block;overflow-wrap:anywhere;line-height:1.45}
 @media (max-width:980px){.d-two{grid-template-columns:1fr}.d-side{position:static;padding:0 24px 28px}}
 @media (max-width:820px){
   .drawer,.drawer.k-persona,.drawer.k-propiedad,.drawer.k-nueva{width:100vw;height:100%;max-height:none;border-radius:0;top:0;left:0;transform:translateY(16px);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1341,7 +1345,7 @@ const RUTAS = {
     {t:'"Más adelante"', m:'Dale perfecto\n\n¿Para cuándo te gustaría estar mudado?'}]},
   {t:'Visita guardada por defecto', gap:3, m:'Dale, te guardo el [día] a las [hora]\n\nSi no te sirve me avisás', tip:'Él tiene que cancelar, no confirmar.'},
   {t:'Una línea', gap:11, m:'{n} ¿seguís con la idea de vender?'}]},
- pretasacion:{nombre:'Pretasación', obj:'Presentar el valor frente a todos los que deciden.', entra:'Etapa Pretasación.', fin:'seguimiento', tip:'En la visita: ¿para qué vendés? ¿para cuándo? ¿qué pasa si no vendés? ¿qué valor tenés en mente? ¿con quién más hablaste?', pasos:[
+ pretasacion:{nombre:'Tasación', obj:'Presentar el valor frente a todos los que deciden.', entra:'Etapa Tasación.', fin:'seguimiento', tip:'En la visita: ¿para qué vendés? ¿para cuándo? ¿qué pasa si no vendés? ¿qué valor tenés en mente? ¿con quién más hablaste?', pasos:[
   {t:'Pactar presentación con todos', gap:0, m:'El [día] te presento el informe completo\n\nSumá a quien decide con vos, así no lo tenés que explicar dos veces'},
   {t:'Cerrar con fecha', gap:7, m:'{n} ¿te parece que el [día] me decís si arrancamos?', tip:'Con la respuesta, cargá motivo y traba.'}]},
  silencio:{nombre:'Silencio', obj:'Una respuesta, la que sea. Preguntas de una línea.', entra:'Traba "No contesta", en cualquier etapa.', fin:'base', pasos:[
@@ -1399,7 +1403,7 @@ const MES_C=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const DIAS_C=['dom','lun','mar','mié','jue','vie','sáb'];
 
-const ETAPAS_VENTA={marketing:'Marketing',pretasacion:'Pretasación',seguimiento:'Seguimiento'};
+const ETAPAS_VENTA={marketing:'Marketing',pretasacion:'Tasación',seguimiento:'Seguimiento'};
 const ETAPAS_COMPRA={nuevo:'Nuevo',calificar:'Calificar',coordinar:'Coordinar',muestra:'Muestra',seguimiento:'Seguimiento',oferta:'Oferta',reserva:'Reserva'};
 const MOTIVOS={no_se:'No sé todavía',necesidad:'Necesidad con fecha',reubicacion:'Quiere mudarse',sin_necesidad:'Sin necesidad'};
 const TRABAS={no_se:'No sé todavía',ninguna:'Ninguna',silencio:'No contesta',precio:'Precio: quiere más',otra:'Está con otra inmobiliaria',decisor:'Otra persona no está convencida',papeles:'Papeles'};
@@ -1417,11 +1421,11 @@ const canalDe=f=>(CANALES.find(c=>c.f.includes(f))||{k:'otra'}).k;
 const VINCULOS={refieren:'Me refieren',conocen:'Me conocen',saben:'Saben que soy inmo',contacto:'Contacto',frio:'Frío'};
 const TIPOS_P={relacional:'Relacional',profesional:'Profesional',transaccional:'Transaccional'};
 const PERDIDA={vendio_otro:'Vendió con otro',no_vende:'Decidió no vender',compro_otro:'Compró por otro lado',sin_respuesta:'No respondió nunca',no_aplica:'No es mi perfil',otro:'Otro'};
-const ETAPAS_PROP={pretasacion:'Pretasación',tasacion:'Tasación',captacion:'Captación',publicada:'Publicada',reservada:'Reservada',escriturada:'Escriturada'};
+const ETAPAS_PROP={pretasacion:'Tasación',tasacion:'Presentar tasación',captacion:'Captación',publicada:'Publicada',reservada:'Reservada',escriturada:'Escriturada'};
 const PROP_ORDEN=Object.keys(ETAPAS_PROP);
 const AREAS={propiedad:'Propiedades',cliente:'Clientes',marketing:'Marketing',admin:'Administración',sistema:'Sistema'};
 const REG_TIPOS={toque:'Toque',charla:'Charla',evento:'Evento',nota:'Nota'};
-const V_TIPOS={pretasacion:'Pretasación',tasacion:'Presentar tasación',muestra:'Muestra',relevamiento:'Relevamiento',cafe:'Café',reserva:'Reserva',escritura:'Escritura',otra:'Otra'};
+const V_TIPOS={pretasacion:'Tasación',tasacion:'Presentar tasación',muestra:'Muestra',relevamiento:'Relevamiento',cafe:'Café',reserva:'Reserva',escritura:'Escritura',otra:'Otra'};
 const V_ESTADOS={a_confirmar:'A confirmar',confirmada:'Confirmada',reagendar:'Reagendar',hecha:'Hecha',cancelada:'Cancelada'};
 const V_PILL={a_confirmar:'amber',confirmada:'blue',reagendar:'red',hecha:'green',cancelada:''};
 const PAGO={ahorro:'Ahorro',credito:'Crédito',venta:'Vende para comprar',no_se:'No sé'};
@@ -1716,7 +1720,7 @@ function visitaHecha(v,devolucion){
   if(o&&o.tipo==='venta'&&v.tipo==='pretasacion'){const s0=seq(o);if(s0&&RUTAS[s0])Store.patch('oportunidades',o.id,{paso:0,fecha:stepDate(s0,0),proximo:RUTAS[s0].pasos[0].t,ultimoContacto:today()});}
   if(v.tipo==='pretasacion'&&v.propiedadId){const pr=get('propiedades',v.propiedadId);
     all('tareas').filter(t=>t.propiedadId===v.propiedadId&&t.etapa==='pretasacion'&&t.estado!=='hecha').forEach(t=>Store.patch('tareas',t.id,{estado:'hecha',hecha:today()}));
-    if(pr&&pr.etapa==='pretasacion'){moverPropiedad(v.propiedadId,'tasacion',true);msg='Pretasación hecha · la propiedad pasó a Tasación';}}
+    if(pr&&pr.etapa==='pretasacion'){moverPropiedad(v.propiedadId,'tasacion',true);msg='Tasación hecha · la propiedad pasó a Presentar tasación';}}
   if(v.tipo==='tasacion'&&o&&o.tipo==='venta'&&o.etapa!=='seguimiento'){moverOportunidad(o.id,'seguimiento',true);msg='Tasación presentada · pasó a Seguimiento';}
   toast(msg);
 }
@@ -1804,7 +1808,7 @@ function bloquesDelDia(){
   const segOf=k=>L.actualizar.filter(o=>o.tipo===k).concat(L.seguir.filter(o=>o.tipo===k));
   const hechos=k=>all('registro').filter(r=>r.dia===t&&r.tipo==='seguimiento'&&(get('oportunidades',r.oportunidadId)||{}).tipo===k).length;
   const b=[];
-  b.push({k:'segv',n:'Seguimientos de vendedores',d:'Marketing, pretasación y seguimiento',items:segOf('venta'),falta:segOf('venta').length,hecho:hechos('venta'),full:()=>{ui.segTipo='venta';go('seguimientos');},fullTxt:'Ver todos los vendedores'});
+  b.push({k:'segv',n:'Seguimientos de vendedores',d:'Marketing, tasación y seguimiento',items:segOf('venta'),falta:segOf('venta').length,hecho:hechos('venta'),full:()=>{ui.segTipo='venta';go('seguimientos');},fullTxt:'Ver todos los vendedores'});
   b.push({k:'segc',n:'Seguimientos de compradores',d:'Consultas, visitas y ofertas',items:segOf('compra'),falta:segOf('compra').length,hecho:hechos('compra'),full:()=>{ui.segTipo='compra';go('seguimientos');},fullTxt:'Ver todos los compradores'});
   for(const r of all('rondas').filter(r=>r.estado!=='pausada').sort((a,b)=>(a.orden||0)-(b.orden||0))){
     const hoyN=r.hoy&&r.hoy.dia===t?r.hoy.n:0;const resto=r.tipo==='lista'?Math.max(0,(r.total||0)-(r.hechos||0)):Infinity;
@@ -2229,13 +2233,13 @@ function viewProps(){
   const ps=all('propiedades').filter(p=>ui.propFiltro==='todas'||p.etapa!=='escriturada').sort((a,b)=>PROP_ORDEN.indexOf(b.etapa)-PROP_ORDEN.indexOf(a.etapa));
   const out=[head('Propiedades',ps.length+' en curso',h('div',{class:'seg'},...[['activas','En curso'],['todas','Todas']].map(([k,l])=>h('button',{'aria-pressed':ui.propFiltro===k,onclick:()=>{ui.propFiltro=k;render();}},l))),
     h('button',{class:'btn primary',onclick:()=>openModalPropiedad()},svg(ICON.plus),'Nueva'))];
-  if(!ps.length){out.push(h('div',{class:'empty'},'Todavía no hay propiedades. Se crean solas cuando un vendedor pasa a Pretasación.'));return out;}
+  if(!ps.length){out.push(h('div',{class:'empty'},'Todavía no hay propiedades. Se crean solas cuando un vendedor pasa a Tasación.'));return out;}
   out.push(h('div',{class:'cards'},...ps.map(p=>{
     const own=get('personas',p.propietarioId);const ts=all('tareas').filter(t=>t.propiedadId===p.id&&t.etapa===p.etapa);const hechas=ts.filter(t=>t.estado==='hecha').length;
     const i=PROP_ORDEN.indexOf(p.etapa);const cons=all('oportunidades').filter(o=>o.tipo==='compra'&&o.propiedadId===p.id).length;const match=['captacion','publicada'].includes(p.etapa)?compradoresPara(p).length:0;
     return h('article',{class:'card prop'},
       h('div',{class:'card-top'},h('div',{class:'who'},h('button',{class:'name addr',onclick:()=>openDrawer('propiedad',p.id)},p.direccion),h('div',{class:'meta'},[own?own.nombre:'Sin propietario',TIPO_INM[p.tipo||'depto'],p.zona,p.ocupada?'ocupada':null].filter(Boolean).join(' · '))),pill('blue',ETAPAS_PROP[p.etapa])),
-      h('div',null,h('div',{class:'stepper'},...PROP_ORDEN.map((k,j)=>h('span',{class:j<i?'on':j===i?'now':''}))),h('div',{class:'stepper-l'},h('span',null,'Pretasación'),h('span',null,'Escriturada'))),
+      h('div',null,h('div',{class:'stepper'},...PROP_ORDEN.map((k,j)=>h('span',{class:j<i?'on':j===i?'now':''}))),h('div',{class:'stepper-l'},h('span',null,'Tasación'),h('span',null,'Escriturada'))),
       ts.length?h('div',{class:'progress'},h('span',null,'Checklist '+hechas+'/'+ts.length),h('div',{class:'bar'},h('i',{style:'width:'+(hechas/ts.length*100)+'%'}))):null,
       h('div',{class:'kv'},h('div',null,h('small',null,'Tasación US$'),h('b',null,money(p.valorTasacion))),h('div',null,h('small',null,'Publicada US$'),h('b',null,money(p.valorPublicado))),h('div',null,h('small',null,'Pretende US$'),h('b',null,money(p.pretende)))),
       cons||match?h('div',{class:'small muted'},[cons?cons+' consultas':null,match?match+' compradores le sirven':null].filter(Boolean).join(' · ')):null);
@@ -2437,7 +2441,7 @@ function viewPanel(){
   const segs=reg.filter(r=>r.tipo==='seguimiento'||r.tipo==='toque');
   const out=[head('Panel',MESES[d.getMonth()][0].toUpperCase()+MESES[d.getMonth()].slice(1)+' '+d.getFullYear())];
   out.push(h('div',{class:'stats'},goal(tas,8,'Tasaciones del mes'),goal(cap,2,'Captaciones del mes'),
-    h('div',{class:'stat'},h('div',{class:'label'},'Visitas hechas'),h('div',{class:'big'},vis),h('div',{class:'small muted'},'Pretasaciones, muestras y reuniones del mes')),
+    h('div',{class:'stat'},h('div',{class:'label'},'Visitas hechas'),h('div',{class:'big'},vis),h('div',{class:'small muted'},'Tasaciones, muestras y reuniones del mes')),
     h('div',{class:'stat'},h('div',{class:'label'},'Reactivados'),h('div',{class:'big'},reac),h('div',{class:'small muted'},'Volvieron al embudo este mes'))));
   const days=[...Array(14)].map((_,i)=>addDays(today(),i-13));
   const counts=days.map(x=>segs.filter(r=>r.dia===x).length);const mx=Math.max(4,...counts);
@@ -2834,7 +2838,7 @@ function openNuevo(){
   const op=(l,d,fn)=>h('button',{class:'choice-btn',onclick:()=>{closeModal();fn();}},h('b',null,l),h('span',null,d));
   openModal(h('h2',null,'Nuevo'),h('div',{class:'choice'},
     op('Vendedor o comprador','Con su propiedad y la primera visita',()=>openDrawer('nueva',null)),
-    op('Visita','Pretasación, tasación, muestra, reserva',()=>openModalVisita({})),
+    op('Visita','Tasación, presentación, muestra, reserva',()=>openModalVisita({})),
     op('Tarea','Con o sin propiedad',()=>openModalTarea()),
     op('Persona','Solo la agenda, sin oportunidad',()=>openDrawer('persona',null)),
     op('Propiedad','Con su dueño y la visita',()=>openModalPropiedad())),
@@ -2917,7 +2921,7 @@ function hoyDia(D,seg,nV){
   if(D.visHoy.length)B.push({k:'vis',n:'Visitas de hoy',d:D.visHoy.map(v=>(v.hora||'')+' '+nombreDe(v.personaId)).join(' · '),falta:D.visHoy.filter(v=>v.estado!=='hecha').length,hecho:D.visHoy.filter(v=>v.estado==='hecha').length,
     body:()=>h('div',{class:'rows'},...D.visHoy.map(v=>rowVisita(v,true)))});
   if(D.confirmar.length)B.push({k:'conf',n:'Confirmar visitas de mañana',d:D.confirmar.map(v=>nombreDe(v.personaId)).join(' · '),falta:D.confirmar.length,hecho:0,body:()=>h('div',{class:'cards'},...D.confirmar.map(cardConfirmar))});
-  for(const [k,n,dsc] of [['venta','Seguimientos de vendedores','Marketing, pretasación y seguimiento'],['compra','Seguimientos de compradores','Consultas, visitas y ofertas']]){
+  for(const [k,n,dsc] of [['venta','Seguimientos de vendedores','Marketing, tasación y seguimiento'],['compra','Seguimientos de compradores','Consultas, visitas y ofertas']]){
     const items=D.opsHoy.filter(o=>o.tipo===k);
     B.push({k:'seg-'+k,n,d:dsc,falta:items.length,hecho:hechosSeg(k),body:()=>focoLista('hoy-'+k,items,o=>o.id,rowOp,cardOp)||h('div',{class:'empty'},'Nada para hoy.'),full:()=>{ui.tipo=k;go('seguimientos');},fullTxt:'Ver todos en Conversión'});
   }
@@ -3070,7 +3074,7 @@ function viewProps(){
   const ps=all('propiedades').filter(p=>todas||!p.cierre).sort((a,b)=>PROP_ORDEN.indexOf(b.etapa)-PROP_ORDEN.indexOf(a.etapa)||(a.direccion||'').localeCompare(b.direccion||''));
   const out=[head('Propiedades',ps.length+(todas?' en total':' en curso')+'. El trabajo de cada una está en Tareas.',h('div',{class:'seg'},...[['activas','En curso'],['todas','Todas']].map(([k,l])=>h('button',{'aria-pressed':ui.propFiltro===k||(k==='activas'&&!todas),onclick:()=>{ui.propFiltro=k;render();}},l))),
     h('button',{class:'btn primary',onclick:()=>openModalPropiedad()},svg(ICON.plus),'Nueva'))];
-  if(!ps.length){out.push(h('div',{class:'empty'},'Todavía no hay propiedades. Se crean solas cuando agendás una pretasación.'));return out;}
+  if(!ps.length){out.push(h('div',{class:'empty'},'Todavía no hay propiedades. Se crean solas cuando agendás una tasación.'));return out;}
   out.push(h('div',{class:'tbl'},h('table',{class:'t'},h('thead',null,h('tr',null,h('th',null,'Propiedad'),h('th',null,'Etapa'),h('th',{class:'hide-m'},'Lo que sigue'),h('th',{class:'n hide-m'},'Tasación'),h('th',{class:'n hide-m'},'Publicada'))),
     h('tbody',null,...ps.map(p=>{const own=get('personas',p.propietarioId);const i=PROP_ORDEN.indexOf(p.etapa);const nx=sig.get(p.id);
       return h('tr',{class:'click',tabindex:'0',onclick:()=>openDrawer('propiedad',p.id),onkeydown:e=>{if(e.key==='Enter')openDrawer('propiedad',p.id);}},
@@ -3098,7 +3102,7 @@ const FICHA=[
   {g:'Aptitudes',f:[['credito','Apto crédito','c'],['profesional','Apto profesional','c'],['temporario','Apto temporario','c']]},
   {g:'Publicación',f:[['aviso','Link del aviso','u'],['tour','Tour 360°','u'],['idCrm','ID en el CRM','t'],['info','Texto para consultas','a','El mensaje con los datos que se manda a cada interesado']]}
 ];
-const FECHAS_PROP=[['pretasacion','Pretasación'],['tasacion','Tasación'],['captacion','Captación'],['publicada','Publicación'],['reservada','Reserva'],['escriturada','Escritura']];
+const FECHAS_PROP=[['pretasacion','Tasación'],['tasacion','Presentación'],['captacion','Captación'],['publicada','Publicación'],['reservada','Reserva'],['escriturada','Escritura']];
 const siVal=v=>v===true||v==='Sí'||v==='si'||v==='Si';
 function fichaCampo(f,[k,l,t,ayuda]){
   const v=f.ficha[k];const set=x=>{f.ficha[k]=x;};
@@ -3738,10 +3742,10 @@ function numerosVenta(){
   const nuevos=all('oportunidades').filter(o=>o.tipo==='venta').map(o=>o.creado);
   const cnt=(arr,f)=>arr.filter(f).length;
   const out=[h('div',{class:'toolbar filtros'},...rangoCtl())];
-  out.push(h('div',{class:'stats'},statN('Vendedores nuevos',cnt(nuevos,en),'Entraron al embudo'),statN('Pretasaciones',cnt(H.pretasacion,en)),statN('Tasaciones',cnt(H.tasacion,en),ui.rango.k==='mes'?'Meta del mes: 8':null),
+  out.push(h('div',{class:'stats'},statN('Vendedores nuevos',cnt(nuevos,en),'Entraron al embudo'),statN('Tasaciones',cnt(H.pretasacion,en)),statN('Tasaciones presentadas',cnt(H.tasacion,en),ui.rango.k==='mes'?'Meta del mes: 8':null),
     statN('Captaciones',cnt(H.captacion,en),ui.rango.k==='mes'?'Meta del mes: 2':null),statN('Reservas',cnt(H.reservada,en)),statN('Escrituras',cnt(H.escriturada,en))));
   const ms=mesesEntre(a,b,[...nuevos,...Object.values(H).flat()]);const im=k=>f=>!!f&&f.startsWith(k);
-  out.push(secC('Por mes',null,tablaN(['Mes','Vendedores nuevos','Pretasaciones','Tasaciones','Captaciones','Reservas','Escrituras'],
+  out.push(secC('Por mes',null,tablaN(['Mes','Vendedores nuevos','Tasaciones','Presentadas','Captaciones','Reservas','Escrituras'],
     ms.map(k=>({c:[mesTxt(k),cnt(nuevos,im(k)),cnt(H.pretasacion,im(k)),cnt(H.tasacion,im(k)),cnt(H.captacion,im(k)),cnt(H.reservada,im(k)),cnt(H.escriturada,im(k))]})))));
   /* etiquetas */
   const ops=all('oportunidades').filter(o=>o.tipo==='venta');const tg=tagsUsadas('venta');
@@ -4092,7 +4096,7 @@ function barrerEsperas(){
 
 function openModalReglas(){
   const st={...reglas()};
-  const fijas=['Agendás una pretasación: el vendedor pasa a Pretasación y se cargan sus tareas.','Pretasación hecha: la propiedad pasa a Tasación.','Tasación presentada: el vendedor pasa a Seguimiento.',
+  const fijas=['Agendás una tasación: el vendedor pasa a Tasación y se cargan sus tareas.','Tasación hecha: la propiedad pasa a Presentar tasación.','Tasación presentada: el vendedor pasa a Seguimiento.',
     'Captada: la propiedad pasa a Captación y se cargan sus tareas.','Agendás una muestra: el comprador pasa a Muestra. Muestra hecha: pasa a Seguimiento.',
     '3 intentos sin respuesta: el vendedor pasa a la secuencia Silencio y el comprador a Reactivación.','Termina la secuencia: pasa a Base vigilada o a Reactivación.',
     'Responde desde Base vigilada: vuelve al embudo, en Seguimiento.','Termina la línea de valor de Reactivación: pasa a Pedidos de referidos.',
@@ -4193,7 +4197,7 @@ function gcDeseado(C){
   }
   for(const [f,l] of Object.entries(grupos))M.set('d:'+f,{summary:'Seguimientos ('+l.length+')',allDay:true,start:f,colorId:'7',description:l.join('\n')});
   for(const v of all('visitas')){
-    if(!v.fecha||v.fecha<t||['cancelada','hecha'].includes(v.estado)||v.origen==='agendador')continue;
+    if(!v.fecha||v.fecha<t||['cancelada','hecha'].includes(v.estado))continue;
     const pr=get('propiedades',v.propiedadId);const o=get('oportunidades',v.oportunidadId);const dir=(pr&&pr.direccion)||(o?dirDe(o):'');const p=get('personas',v.personaId)||{};
     const hora=/^\d{1,2}:\d{2}$/.test(v.hora||'')?v.hora.padStart(5,'0'):'';
     M.set('v:'+v.id,{summary:(V_TIPOS[v.tipo]||'Visita')+' · '+[dir,p.nombre].filter(Boolean).join(' · '),allDay:!hora,start:v.fecha,hora,min:v.tipo==='muestra'?45:60,location:dir,colorId:'10',aviso:true,
@@ -4332,7 +4336,7 @@ function drawerNueva(){
   const def={nombre:'',tel:'',personaId:null,propId:null,propTipo:'depto',fuente:f.tipo==='venta'?'base':'zonaprop',campanaId:'',refId:null,sigue:'visita',etapa:f.tipo==='venta'?'marketing':'nuevo',fecha:addDays(today(),1),vFecha:'',vHora:'',vEstado:'confirmada'};
   for(const k in def)if(f[k]===undefined)f[k]=def[k];
   if(f.personaId===null&&f.nombre&&!f._n){f.personaId='new:'+f.nombre;f._n=1;}
-  const venta=f.tipo==='venta';const ET=venta?ETAPAS_VENTA:ETAPAS_COMPRA;const vt=venta?'pretasación':'muestra';
+  const venta=f.tipo==='venta';const ET=venta?ETAPAS_VENTA:ETAPAS_COMPRA;const vt=venta?'tasación':'muestra';
   const per=f.personaId&&!esNuevo(f.personaId)?get('personas',f.personaId):null;
   const yaAbierta=per?activas().find(o=>o.personaId===per.id&&o.tipo===f.tipo):null;
   const camps=Object.fromEntries([['','Ninguna'],...all('campanas').map(k=>[k.id,k.nombre])]);
@@ -4355,7 +4359,7 @@ function drawerNueva(){
         F('Día',h('input',{id:'n-vf',type:'date',value:f.vFecha,oninput:e=>f.vFecha=e.target.value})),
         F('Hora',h('input',{id:'n-vh',type:'time',value:f.vHora,step:900,oninput:e=>f.vHora=e.target.value})),
         F('Estado',selectOf('n-ve',{confirmada:'Confirmada',a_confirmar:'A confirmar'},f.vEstado,v=>f.vEstado=v)),
-        h('div',{class:'full small muted'},venta?'Queda en Pretasación, con la visita en la agenda y en Google Calendar. La propiedad carga sus tareas.':'Queda en Muestra, con la visita en la agenda y en Google Calendar.'))
+        h('div',{class:'full small muted'},venta?'Queda en Tasación, con la visita en la agenda y en Google Calendar. La propiedad carga sus tareas.':'Queda en Muestra, con la visita en la agenda y en Google Calendar.'))
       :h('div',{class:'fields'},
         F('Etapa',selectOf('n-etapa',ET,f.etapa,v=>f.etapa=v)),
         F('Primer contacto',h('input',{id:'n-fecha',type:'date',value:f.fecha,oninput:e=>f.fecha=e.target.value})),
@@ -4366,7 +4370,7 @@ function drawerNueva(){
 function crearOp(){
   const f=drawer.form;const venta=f.tipo==='venta';const err=m=>{drawer.err=m;renderDrawer(true);};
   if(!f.personaId)return err('Elegí o agregá '+(venta?'al vendedor':'al comprador')+'.');
-  if(f.sigue==='visita'&&(!f.vFecha||!f.vHora))return err('Poné día y hora de la '+(venta?'pretasación':'muestra')+'.');
+  if(f.sigue==='visita'&&(!f.vFecha||!f.vHora))return err('Poné día y hora de la '+(venta?'tasación':'muestra')+'.');
   if(f.sigue==='visita'&&!venta&&!f.propId)return err('Elegí la propiedad de la muestra.');
   if(f.sigue==='mensajes'&&!f.fecha)return err('Poné la fecha del primer contacto.');
   if(f.fuente==='referido'&&!f.refId)return err('Elegí o agregá quién lo refirió.');
@@ -4396,7 +4400,7 @@ function crearOp(){
 function openModalPropiedad(){
   const st={dir:'',tipo:'depto',etapa:'pretasacion',owner:null,tel:'',vFecha:'',vHora:''};
   const visita=h('div',{class:'fields'});
-  const pintaVisita=()=>{const vt=st.etapa==='tasacion'?'tasación':'pretasación';
+  const pintaVisita=()=>{const vt=st.etapa==='tasacion'?'presentación de tasación':'tasación';
     visita.replaceChildren(...(['pretasacion','tasacion'].includes(st.etapa)?[
       F('Día de la '+vt,h('input',{id:'mp-vf',type:'date',value:st.vFecha,oninput:e=>st.vFecha=e.target.value})),
       F('Hora',h('input',{id:'mp-vh',type:'time',step:900,value:st.vHora,oninput:e=>st.vHora=e.target.value})),
@@ -5347,7 +5351,7 @@ hoyDia=function(D,seg,nV){
   if(D.confirmar.length)T.push({k:'conf',n:'Confirmar mañana',c:'conf',ic:ICON.conf,falta:D.confirmar.length,hecho:0,d:'Mandales la confirmación hoy',body:()=>h('div',{class:'cards'},...D.confirmar.map(cardConfirmar))});
   const rh=recHoy();
   T.push({k:'rec',n:'Recordatorios',c:'rec',ic:ICON.bell,falta:rh.length,hecho:recHechosHoy(),d:'Lo que te pediste recordar',body:panelRecordatorios});
-  for(const [k,n,dsc,ic] of [['venta','Vendedores','Marketing, pretasación y seguimiento',ICON.venta],['compra','Compradores','Consultas, visitas y ofertas',ICON.compra]]){
+  for(const [k,n,dsc,ic] of [['venta','Vendedores','Marketing, tasación y seguimiento',ICON.venta],['compra','Compradores','Consultas, visitas y ofertas',ICON.compra]]){
     const items=D.opsHoy.filter(o=>o.tipo===k);
     T.push({k:'seg-'+k,n,c:k,ic,falta:items.length,hecho:hechosSeg(k),d:dsc,body:()=>focoLista('hoy-'+k,items,o=>o.id,rowOp,cardOp)||h('div',{class:'empty'},'Nada para hoy.'),full:()=>{ui.tipo=k;go('seguimientos');},fullTxt:'Ver todos en Conversión'});
   }
@@ -5764,7 +5768,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.colPop){ui.colPo
    Lo secundario queda plegado. Lo raro (base relacional, eliminar) va en el menú "Más". */
 ICON.reg=ICON.reg||'<path d="M4 20h4L19 9l-4-4L4 16z"/>';ICON.down=ICON.down||'<path d="M6 9l6 6 6-6"/>';
 const ST_COL={nuevo:'#3b82c4',calificar:'#7a5af5',coordinar:'#c98a12',muestra:'#0f9488',seguimiento:'#4f6bd8',oferta:'#d9622b',reserva:'#1c8556',
-  marketing:'#c2508a',pretasacion:'#c98a12',pausa:'#8a94a0',ganada:'#1c8556',perdida:'#c53a3a'};
+  marketing:'#c2508a',pretasacion:'#c98a12',pausa:'#8a94a0',ganada:'#1c8556',perdida:'#c53a3a',
+  tasacion:'#d9622b',captacion:'#0f9488',publicada:'#3b82c4',reservada:'#1c8556',escriturada:'#2f6b3a'};
 const TAG_PAL=['#3b82c4','#7a5af5','#c98a12','#0f9488','#c2508a','#d9622b','#4f6bd8','#1c8556'];
 const tagCol=t=>{let n=0;for(const c of (t||''))n=(n*31+c.charCodeAt(0))>>>0;return TAG_PAL[n%TAG_PAL.length];};
 const stCol=k=>ST_COL[k]||TAG_PAL[[...(k||'')].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7)%TAG_PAL.length];
@@ -6315,4 +6320,41 @@ render();
 Store.start();
 </script>
 
+
+
+<script>
+/* v29 · Etapas con su recuadro de color en todas las vistas */
+(function(){
+  const MAP=new Map();
+  const add=(obj)=>{try{Object.entries(obj||{}).forEach(([k,l])=>{if(l&&!MAP.has(l))MAP.set(l,k);});}catch(e){}};
+  add(typeof ETAPAS_VENTA!=='undefined'?ETAPAS_VENTA:null);add(typeof ETAPAS_COMPRA!=='undefined'?ETAPAS_COMPRA:null);add(typeof ETAPAS_PROP!=='undefined'?ETAPAS_PROP:null);
+  ['Base vigilada','Vigilada','Reactivación'].forEach(l=>{if(!MAP.has(l))MAP.set(l,'pausa');});
+  const SKIP='.cell-ro,.vb-t,.tl-c,script,style,.btn,.stp-i,.tab,[role=tab],.dmini,.linkish,select,option,input,textarea,h1,h2,th,nav,.st-pill,.pill,.stp,.seg,.chip,.fsel,.toast,.tl-k,[contenteditable],.dp,.cl-t';
+  const col=k=>{try{return stCol(k);}catch(e){return '#4f6bd8';}};
+  function pintar(root){
+    if(!root)return;
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const v=n.nodeValue;if(!v||!v.trim()||v.length>140)return NodeFilter.FILTER_REJECT;
+      const el=n.parentElement;if(!el||el.closest(SKIP))return NodeFilter.FILTER_REJECT;const pv=n.previousSibling&&n.previousSibling.nodeType===1?n.previousSibling:null;if(pv&&pv.matches('.pill,.st-pill'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+    const L=[];let n;while((n=w.nextNode()))L.push(n);
+    for(const t of L){const parts=t.nodeValue.split(/( · )/);
+      if(!parts.some(x=>MAP.has(x.trim())))continue;
+      const frag=document.createDocumentFragment();
+      for(const x of parts){const k=MAP.get(x.trim());
+        if(k){const m=/^(\s*)(.*?)(\s*)$/.exec(x);if(m[1])frag.append(m[1]);
+          const sp=document.createElement('span');sp.className='st-pill st-auto';sp.style.setProperty('--c',col(k));sp.textContent=m[2];frag.append(sp);if(m[3])frag.append(m[3]);}
+        else frag.append(x);}
+      t.replaceWith(frag);}
+  }
+  function pintarSel(root){if(!root)return;
+    root.querySelectorAll('select').forEach(se=>{const op=se.options[se.selectedIndex];const k=op&&MAP.get((op.textContent||'').trim());
+      const kk=k&&(se.value===k||se.value==='__pausa'||Object.values(MAP).includes(se.value))?k:null;
+      if(kk){se.classList.add('st-sel');se.style.setProperty('--c',col(kk));}else if(se.classList.contains('st-sel')){se.classList.remove('st-sel');se.style.removeProperty('--c');}
+      if(!se._stw){se._stw=1;se.addEventListener('change',()=>requestAnimationFrame(()=>pintarSel(se.parentElement)));}});}
+  let raf=0,busy=false;
+  const run=()=>{raf=0;busy=true;try{['main','drawer','modal'].forEach(id=>{const r=document.getElementById(id);pintar(r);pintarSel(r);});}catch(e){console.warn(e);}finally{busy=false;}};
+  const mo=new MutationObserver(()=>{if(busy||raf)return;raf=requestAnimationFrame(run);});
+  const start=()=>{mo.observe(document.body,{childList:true,subtree:true,characterData:true});run();};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body></html>
