@@ -5357,6 +5357,10 @@ hoyDia=function(D,seg,nV){
   }
   T.push({k:'tar',n:'Tareas',c:'tar',ic:ICON.tareas,falta:D.tHoy.length,hecho:all('tareas').filter(x=>x.hecha===t).length,d:'Lo que sigue en cada propiedad y lo que tiene fecha de hoy',
     body:()=>D.tHoy.length?h('div',{class:'rows'},...D.tHoy.map(x=>rowTarea(x,true,D.sig.has(x.id)))):h('div',{class:'empty'},'Sin tareas para hoy.'),full:()=>go('tareas'),fullTxt:'Ver todas las tareas'});
+  try{const bqs=typeof allBq==='function'?allBq().filter(o=>!['ganada','perdida'].includes(o.estado)&&((o.busqueda||{}).cambiosSinVer>0||(o.estado!=='pausa'&&o.fecha&&o.fecha<=t))):[];
+    if(bqs.length)T.push({k:'bq',n:'Búsquedas',c:'compra',ic:ICON.compra,falta:bqs.length,hecho:0,d:'Cambios del cliente y próximos pasos de las búsquedas',
+      body:()=>h('div',{class:'hist'},...bqs.map(o=>{const n=(o.busqueda||{}).cambiosSinVer||0;return h('div',null,h('time',null,o.fecha?fmt(o.fecha):'—'),h('span',null,h('button',{class:'linkish',onclick:()=>openDrawer('oportunidad',o.id)},nombreDe(o.personaId)),' · '+(o.proximo||'Seguir la búsqueda')+' ',n?h('span',{class:'pill red'},n+' cambio'+(n>1?'s':'')+' sin ver'):null));})),
+      full:()=>{ui.tipo='busqueda';go('conversion');},fullTxt:'Ver todas las búsquedas'});}catch(e){console.warn(e);}
   const RS_=all('rondas').filter(r=>r.estado!=='pausada').sort((a,b)=>(a.orden||0)-(b.orden||0)).map(r=>{
     const hoyN=r.hoy&&r.hoy.dia===t?r.hoy.n:0;const resto=r.tipo==='lista'?Math.max(0,(r.total||0)-(r.hechos||0)):Infinity;
     const diaOk=(r.dias||[1,2,3,4,5]).includes(d.getDay());return {r,hoyN,falta:diaOk?Math.max(0,Math.min(r.cupo-hoyN,resto)):0};});
@@ -6501,7 +6505,7 @@ function openModalCargarOpciones(id){
 // Hoy: búsquedas con cambios del cliente o con el próximo paso vencido
 {const vH=viewHoy;viewHoy=function(){const out=vH.apply(this,arguments);
   try{const t=today();const xs=allBq().filter(o=>!['ganada','perdida'].includes(o.estado)&&(bqDe(o).cambiosSinVer>0||(o.estado!=='pausa'&&o.fecha&&o.fecha<=t)));
-    if(!xs.length)return out;
+    return out; /* las búsquedas ahora van en las categorías de Hoy */
     const box=h('section',{class:'box'},h('div',{class:'box-head'},h('h2',null,'Búsquedas · '+xs.length),h('button',{class:'btn sm ghost',onclick:()=>{ui.tipo='busqueda';view='conversion';render();}},'Ver todas')),
       h('div',{class:'hist'},...xs.map(o=>{const b=bqDe(o);return h('div',null,h('time',null,o.fecha?fmt(o.fecha):'—'),h('span',null,h('button',{class:'linkish',onclick:()=>openDrawer('oportunidad',o.id)},nombreDe(o.personaId)),' · '+(o.proximo||'Seguir la búsqueda')+' ',b.cambiosSinVer?h('span',{class:'pill red'},b.cambiosSinVer+' cambio'+(b.cambiosSinVer>1?'s':'')+' sin ver'):null));})));
     if(Array.isArray(out)){out.splice(Math.min(1,out.length),0,box);return out;}
