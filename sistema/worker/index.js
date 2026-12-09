@@ -18,6 +18,7 @@ import { armarPanel } from './panel.js';
 import { googleConectar, googleVuelta, googleHerramienta, secretoLeer } from './google.js';
 import { notionHerramienta } from './notion.js';
 import { entrada } from './entrada.js';
+import { busquedaGet, busquedaPost } from './busqueda.js';
 import { agendaCliente, agendaVisita, agendaConfirmar, agendaCancelar, agendaInfo } from './agenda.js';
 
 const json = (data, status = 200, extra = {}) =>
@@ -179,6 +180,25 @@ export default {
       try {
         const r = await panel(env, m[2], m[1] === 'compra' ? 'comprador' : 'propietario');
         return r ? json(r) : json({ ok: false, error: 'no-encontrado' }, 404);
+      } catch (e) {
+        console.error(e);
+        return json({ ok: false, error: 'base' }, 500);
+      }
+    }
+
+    // Búsquedas de compradores (página del cliente, vía el worker de malek.com.ar, con clave)
+    const mb = path.match(/^\/api\/busqueda\/([a-z0-9-]{2,40})\/?$/);
+    if (mb) {
+      if (!claveOk(request, env)) return json({ ok: false, error: 'clave' }, 401);
+      try {
+        if (request.method === 'GET') { const r = await busquedaGet(env, mb[1]); return json(r, r.ok ? 200 : 404); }
+        if (request.method !== 'POST') return json({ ok: false, error: 'metodo' }, 405);
+        const len = Number(request.headers.get('content-length') || 0);
+        if (len > 8000) return json({ ok: false, error: 'grande' }, 413);
+        let b; try { b = await request.json(); } catch { return json({ ok: false, error: 'json' }, 400); }
+        const r = await busquedaPost(env, mb[1], b || {}, request.headers.get('x-cliente-ip') || '');
+        const { status, ...resto } = r;
+        return json(resto, status || (r.ok ? 200 : 400));
       } catch (e) {
         console.error(e);
         return json({ ok: false, error: 'base' }, 500);

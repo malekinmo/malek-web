@@ -2,6 +2,7 @@
 // Sirve el sitio estático (dist/) y dos rutas dinámicas:
 //   /api/seguimiento/<slug>  → panel del propietario
 //   /api/compra/<slug>       → panel del comprador
+//   /api/busqueda/<slug>     → búsqueda del cliente (GET lee, POST guarda sus respuestas)
 // Los datos salen del Sistema Malek (worker malek-sistema), ya no de Notion.
 //
 // Configuración en Cloudflare (Settings → Variables and Secrets / Bindings):
@@ -48,6 +49,30 @@ export default {
           fases: FASES.filter((f) => d.etapas.some((e) => e.fase === f.id)),
           actualizado: new Date().toISOString(),
         });
+      } catch (e) {
+        console.error(e);
+        return json({ ok: false, error: 'sistema' }, 502);
+      }
+    }
+
+    // Búsquedas: la página del cliente lee y guarda en el Sistema
+    const mb = url.pathname.match(/^\/api\/busqueda\/([a-z0-9-]{2,40})\/?$/);
+    if (mb) {
+      if (!env.PANEL_KEY) return json({ ok: false, error: 'falta-clave' }, 503);
+      if (!['GET', 'POST'].includes(request.method)) return json({ ok: false, error: 'metodo' }, 405);
+      try {
+        const ruta = `/api/busqueda/${mb[1]}`;
+        const init = {
+          method: request.method,
+          headers: { 'x-panel-key': env.PANEL_KEY, 'content-type': 'application/json', 'x-cliente-ip': request.headers.get('cf-connecting-ip') || '' },
+          body: request.method === 'POST' ? (await request.text()).slice(0, 8000) : undefined,
+        };
+        const r = env.SISTEMA
+          ? await env.SISTEMA.fetch(new Request('https://sistema' + ruta, init))
+          : env.SISTEMA_URL ? await fetch(env.SISTEMA_URL.replace(/\/$/, '') + ruta, init) : null;
+        if (!r) return json({ ok: false, error: 'sin-sistema' }, 503);
+        const d = await r.json();
+        return json(d, r.status);
       } catch (e) {
         console.error(e);
         return json({ ok: false, error: 'sistema' }, 502);

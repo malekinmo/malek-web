@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu búsqueda · Malek Inmobiliaria</title>
+<style>
+/* VOICE: cercano y simple, como un mensaje de Jaco.
+   IDEA: una carpeta de opciones para revisar y marcar.
+   PICTURE: las fotos de cada departamento, en grilla.
+   COLOUR and TYPE: negro, blanco hueso y celeste de marca; todo en Gotham.
+   LAYOUT: cabecera negra corta, grilla de fichas, panel de detalle y visor de fotos. */
+@font-face{font-family:'Gotham';src:url('/fonts/GOTHAM-LIGHT.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:'Gotham';src:url('/fonts/GOTHAM-MEDIUM.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Gotham';src:url('/fonts/GOTHAM-BOLD.woff2') format('woff2');font-weight:700;font-display:swap}
+:root{--negro:#0A0A0A;--hueso:#F5F2EC;--celeste:#0097D9;--celeste-osc:#00618C;--gris:#8C8A85;--gris2:#C9C5BE;--borde:#DCD6CB;--tinte:#E8F4FA}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--hueso);color:var(--negro);font:300 16px/1.5 'Gotham','Montserrat',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+body.lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.top{background:var(--negro);color:var(--hueso)}
+.top .in{max-width:1180px;margin:0 auto;padding:18px max(4vw,16px) 30px}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.top .bar img{height:30px;width:auto;display:block}
+.top .bar a.wa{color:var(--hueso);text-decoration:none;font-size:14px;font-weight:500;border:1px solid #333;border-radius:99px;padding:8px 14px}
+.top .hola{color:var(--celeste);font-weight:500;margin:0 0 6px}
+.top h1{font-size:clamp(28px,4.6vw,42px)}
+.top .crit{color:var(--gris2);margin:12px 0 0;font-size:15px}
+
+
+.main{max-width:1180px;margin:0 auto;padding:22px max(4vw,16px) 130px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px}
+.tabs button{flex:none;min-height:40px;border-radius:99px;border:1px solid var(--gris2);background:transparent;padding:6px 16px;font-size:14px;font-weight:500}
+.tabs button[aria-pressed=true]{background:var(--negro);border-color:var(--negro);color:var(--hueso)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:#fff;border:1px solid var(--borde);border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;text-align:left;padding:0}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,10,10,.08)}
+.card.desc{opacity:.5}
+.ph{position:relative;aspect-ratio:4/3;background:#ddd}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:10px;top:10px;background:var(--negro);color:var(--hueso);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:500}
+.cnt{position:absolute;right:10px;bottom:10px;background:rgba(10,10,10,.7);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px}
+.est{position:absolute;right:10px;top:10px;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:500;display:none}
+[data-e=gusta] .est{display:block;background:var(--celeste);color:#fff}
+[data-e=visita] .est{display:block;background:#fff;color:var(--negro)}
+[data-e=descarto] .est{display:block;background:var(--gris);color:#fff}
+.inf{padding:14px 16px 16px;display:grid;gap:4px}
+.inf .usd{font-size:20px;font-weight:700}
+.inf .exp{font-size:13px;color:var(--gris)}
+.inf h3{font-size:16px;font-weight:500;margin-top:4px}
+.inf .mini{font-size:13px;color:var(--gris)}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr;gap:12px}
+ .card{flex-direction:row}
+ .ph{flex:0 0 40%;aspect-ratio:auto;min-height:128px}
+ .inf{padding:10px 12px}
+ .inf .usd{font-size:18px}
+ .inf h3{font-size:15px}
+ .tag{left:6px;top:6px;font-size:12px}
+ .est{left:6px;right:auto;top:auto;bottom:6px}
+ .cnt{display:none}
+}
+.vacio{display:none;padding:30px;text-align:center;color:var(--gris)}
+.pie{color:var(--gris);font-size:13px;margin:28px 0 0;max-width:70ch}
+
+
+.velo{position:fixed;inset:0;background:rgba(10,10,10,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.velo.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--hueso);z-index:21;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+.panel.on{transform:none}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--negro);color:var(--hueso)}
+.phead .t{font-weight:500;font-size:15px}
+.phead .nav{display:flex;gap:6px}
+.phead button{min-width:44px;height:44px;border-radius:10px;border:1px solid #333;background:transparent;color:var(--hueso);font-size:15px;padding:0 12px}
+.pbody{overflow-y:auto;flex:1;padding:18px clamp(16px,3vw,28px) 28px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border-radius:12px;overflow:hidden}
+.fgrid button{padding:0;border:0;aspect-ratio:4/3;background:#ddd;display:block}
+.fgrid button:first-child{grid-column:span 2;grid-row:span 2}
+.fgrid button{position:relative}
+.fgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.fgrid .mas{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(10,10,10,.55);color:#fff;font-weight:700;font-size:17px}
+@media(max-width:600px){.fgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.fgrid button:first-child{grid-column:span 4;grid-row:auto}}
+.dcab{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:20px 0 14px}
+.dcab h2{font-size:clamp(22px,3vw,28px)}
+.dcab .z{color:var(--gris);font-size:14px;margin-top:4px}
+.dcab .usd{font-size:26px;font-weight:700;white-space:nowrap}
+.dcab .exp{font-size:14px;color:var(--gris);white-space:nowrap}
+.datos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--borde);border:1px solid var(--borde);border-radius:12px;overflow:hidden}
+.datos div{background:#fff;padding:10px 12px}
+.datos small{display:block;color:var(--gris);font-size:13px}
+.datos span{font-weight:500;font-size:15px}
+@media(max-width:600px){.datos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.txt{margin:16px 0 0;max-width:68ch}
+.ojo{background:var(--tinte);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 0}
+.ojo b{font-weight:500}
+.acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.acc button{min-height:50px;border-radius:12px;border:1.5px solid var(--negro);background:#fff;font-weight:500;font-size:15px;padding:8px}
+[data-e=gusta] .b-gusta{background:var(--celeste);border-color:var(--celeste);color:#fff}
+[data-e=visita] .b-visita{background:var(--negro);color:var(--hueso)}
+[data-e=descarto] .b-descarto{background:var(--gris);border-color:var(--gris);color:#fff}
+@media(max-width:600px){.acc{grid-template-columns:1fr}}
+.mot{display:none;margin-top:12px;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--borde)}
+.mot.on{display:block}
+.mot p{margin:0 0 10px;font-weight:500}
+.mot .op{display:flex;flex-wrap:wrap;gap:8px}
+.mot .op button{min-height:40px;border-radius:99px;border:1px solid var(--gris2);background:#fff;padding:6px 14px;font-size:14px}
+.mot .op button[aria-pressed=true]{background:var(--negro);color:var(--hueso);border-color:var(--negro)}
+.mot textarea{width:100%;margin-top:10px;min-height:64px;border-radius:10px;border:1px solid var(--gris2);padding:10px;font:inherit;font-size:16px}
+.mot .listo{margin-top:10px;min-height:44px;border-radius:10px;border:0;background:var(--negro);color:var(--hueso);padding:8px 18px;font-weight:500}
+
+
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.95);z-index:30;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lbh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:var(--hueso);font-size:14px}
+.lbh button{height:44px;border-radius:10px;border:1px solid #333;background:transparent;color:var(--hueso);padding:0 14px}
+.lbs{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lbs::-webkit-scrollbar{display:none}
+.lbs div{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:0 10px 10px}
+.lbs img{max-width:100%;max-height:100%;object-fit:contain}
+.lbf{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px}
+.lbf.a{left:12px}.lbf.b{right:12px}
+@media(max-width:600px){.lbf{display:none}}
+
+
+.res{position:fixed;left:0;right:0;bottom:0;background:var(--negro);color:var(--hueso);padding:10px max(4vw,16px);z-index:10}
+.res .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.res .c{font-size:14px;color:var(--gris2)}
+.res .c b{color:var(--hueso);font-weight:700}
+.env{min-height:46px;border-radius:12px;border:0;background:var(--celeste);color:#fff;font-weight:500;padding:8px 18px;font-size:15px}
+.env:hover{background:var(--celeste-osc)}
+@media(max-width:600px){.env{width:100%}}
+
+.card.cerr{opacity:.55}
+.card.cerr h3,.card.cerr .usd{text-decoration:line-through}
+.cerr-tag{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--negro);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.vis-tag{display:inline-block;margin-top:4px;font-size:12px;font-weight:500;color:var(--celeste-osc)}
+.bloq{margin-top:16px;padding:16px;border-radius:12px;background:#fff;border:1px solid var(--borde)}
+.bloq p.q{margin:0 0 10px;font-weight:500}
+.bloq textarea{width:100%;min-height:72px;border-radius:10px;border:1px solid var(--gris2);padding:10px;font:inherit;font-size:16px;resize:vertical}
+.bloq .listo{margin-top:10px;min-height:44px;border-radius:10px;border:0;background:var(--negro);color:var(--hueso);padding:8px 18px;font-weight:500}
+.bloq .listo[disabled]{opacity:.5;cursor:default}
+.stars{display:flex;gap:6px;margin-bottom:12px}
+.stars button{width:46px;height:46px;border-radius:10px;border:1px solid var(--gris2);background:#fff;font-size:22px;line-height:1;color:var(--gris2);padding:0}
+.stars button[aria-pressed=true]{color:var(--celeste);border-color:var(--celeste)}
+.sino{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
+.sino button{min-height:42px;border-radius:99px;border:1px solid var(--gris2);background:#fff;padding:6px 18px;font-size:14px;font-weight:500}
+.sino button[aria-pressed=true]{background:var(--negro);color:var(--hueso);border-color:var(--negro)}
+.aviso-c{background:var(--negro);color:var(--hueso);border-radius:10px;padding:10px 14px;font-size:15px;margin:12px 0 0}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:var(--negro);color:var(--hueso);border-radius:99px;padding:10px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.err{background:#B3261E}
+.estado-carga{padding:60px 16px;text-align:center;color:var(--gris)}
+@media(max-width:600px){.cerr-tag{left:6px;bottom:6px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--negro);color:var(--hueso)}
+.top .in{max-width:1180px;margin:0 auto;padding:18px max(4vw,16px) 30px}
+.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.top .bar img{height:30px;width:auto;display:block}
+.top .bar a.wa{color:var(--hueso);text-decoration:none;font-size:14px;font-weight:500;border:1px solid #333;border-radius:99px;padding:8px 14px}
+.top .hola{color:var(--celeste);font-weight:500;margin:0 0 6px}
+.top h1{font-size:clamp(28px,4.6vw,42px)}
+.top .crit{color:var(--gris2);margin:12px 0 0;font-size:15px}
+</style>
+<header class="top">
+  <div class="in">
+    <div class="bar">
+      <a href="/"><img src="/images/logo-malek-white.png" alt="Malek Inmobiliaria"></a>
+      <a class="wa" id="wa" href="https://wa.me/5491122540182" target="_blank" rel="noopener">Escribime</a>
+    </div>
+    <p class="hola" id="hola"></p>
+    <h1>Tu selección de departamentos</h1>
+    <p class="crit" id="crit"></p>
+  </div>
+</header>
+<main class="main">
+  <div class="tabs" role="group" aria-label="Filtrar opciones">
+    <button type="button" data-f="todas" aria-pressed="true">Todas</button>
+    <button type="button" data-f="gusta" aria-pressed="false">Me gustan</button>
+    <button type="button" data-f="visita" aria-pressed="false">Para visitar</button>
+    <button type="button" data-f="visitadas" aria-pressed="false">Visitadas</button>
+    <button type="button" data-f="descarto" aria-pressed="false">Descartadas</button>
+  </div>
+  <div class="grid" id="grid"><p class="estado-carga">Cargando tu selección…</p></div>
+  <p class="vacio" id="vacio">No hay opciones en esta lista.</p>
+  <p class="pie">Los datos salen de los avisos publicados y pueden cambiar. Antes de cada visita confirmo precio, expensas y disponibilidad. Jacobo Malek · Corredor Público Inmobiliario · CPI 8865.</p>
+</main>
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-label="Detalle de la opción">
+  <div class="phead">
+    <span class="t" id="pt"></span>
+    <div class="nav">
+      <button type="button" id="pprev" aria-label="Opción anterior">‹</button>
+      <button type="button" id="pnext" aria-label="Opción siguiente">›</button>
+      <button type="button" id="pclose" aria-label="Cerrar">Cerrar</button>
+    </div>
+  </div>
+  <div class="pbody" id="pbody"></div>
+</aside>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotos">
+  <div class="lbh"><span id="lbn"></span><button type="button" id="lbc">Cerrar</button></div>
+  <div class="lbs" id="lbs"></div>
+  <button class="lbf a" type="button" id="lba" aria-label="Foto anterior">‹</button>
+  <button class="lbf b" type="button" id="lbb" aria-label="Foto siguiente">›</button>
+</div>
+<div class="res">
+  <div class="in">
+    <div class="c" id="cont">Tocá una opción para ver todas las fotos.</div>
+    <div class="c">Lo que marcás me llega al instante.</div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const Z='https://imgar.zonapropcdn.com/avisos/';
+const slug=(new URLSearchParams(location.search).get('c')||'').toLowerCase().replace(/[^a-z0-9-]/g,'');
+const API='/api/busqueda/'+slug;
+const MOT=['Precio','Expensas','Muy chico','Ubicación','Estado','No me gusta','Poca luz'];
+const ET={gusta:'Me gusta',visita:'Para visitar',descarto:'Descartada'};
+const CERR={reservada:'Reservada',vendida:'Vendida',quitada:'Ya no está'};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const grid=$('grid'),panel=$('panel'),velo=$('velo'),pbody=$('pbody'),lb=$('lb'),lbs=$('lbs');
+const nf=n=>Number(n).toLocaleString('es-AR');
+const usd=o=>o.usd==null||o.usd===''?'Consultar':'USD '+(typeof o.usd==='number'?nf(o.usd):esc(o.usd));
+const exp=o=>o.expensas==null||o.expensas===''?'':'Expensas '+(typeof o.expensas==='number'?'$ '+nf(o.expensas):esc(o.expensas));
+const fotos=o=>(o.fotos&&Array.isArray(o.fotos.ids))?o.fotos.ids:[];
+const img=(o,id,s)=>`${Z}${o.fotos.path}/${s}/${id}.jpg`;
+const cerrada=o=>['reservada','vendida','quitada'].includes(o.estadoAviso);
+
+let OPS=[],R={},filtro='todas',abierta=-1,nombre='';
+
+function toast(t,err){const el=$('toast');el.textContent=t;el.className='toast on'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='toast',2200);}
+
+async function guardar(id,cambios){
+  const antes=R[id]?{...R[id]}:null;
+  R[id]={...(R[id]||{}),...cambios};pintarGrid();
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({opcionId:id,...cambios})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.error||'error');
+    if(j.respuesta)R[id]=j.respuesta;
+    toast('Guardado');
+  }catch(e){
+    if(antes)R[id]=antes;else delete R[id];
+    toast(e.message==='muchos-pedidos'?'Esperá un minuto y probá de nuevo':'No se pudo guardar. Probá de nuevo.',true);
+  }
+  pintarGrid();if(abierta>=0&&OPS[abierta]&&String(OPS[abierta].id)===id)pintarPanel(true);
+}
+
+function lista(){
+  // las reservadas, vendidas o quitadas van al final
+  return OPS.map((o,i)=>({o,n:i+1})).sort((a,b)=>(cerrada(a.o)?1:0)-(cerrada(b.o)?1:0));
+}
+function pasa(o){
+  const s=R[String(o.id)]||{};
+  if(filtro==='todas')return true;
+  if(filtro==='visitadas')return !!o.visitada;
+  return s.estado===filtro;
+}
+function pintarGrid(){
+  const L=lista().filter(x=>pasa(x.o));
+  grid.innerHTML=L.map(({o,n})=>{const s=R[String(o.id)]||{},f=fotos(o),c=cerrada(o);
+    return `<button type="button" class="card${s.estado==='descarto'?' desc':''}${c?' cerr':''}" data-i="${n-1}" data-e="${s.estado||''}">
+      <div class="ph">${f[0]?`<img src="${img(o,f[0],'720x532')}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}
+        <span class="tag">Opción ${n}</span>${f.length?`<span class="cnt">${f.length} fotos</span>`:''}<span class="est">${s.estado?ET[s.estado]:''}</span>
+        ${c?`<span class="cerr-tag">${CERR[o.estadoAviso]}</span>`:''}</div>
+      <div class="inf"><div class="usd">${usd(o)}</div><div class="exp">${exp(o)}</div>
+        <h3>${esc(o.titulo)}</h3><div class="mini">${[o.m2Tot?o.m2Tot+' m²':'',o.antiguedad,o.ubicacion].filter(Boolean).map(esc).join(' · ')}</div>
+        ${o.visitada?`<span class="vis-tag">Visitada${o.fechaVisita?' el '+esc(fmtF(o.fechaVisita)):''}</span>`:''}</div>
+    </button>`}).join('');
+  $('vacio').style.display=L.length?'none':'block';
+  const c={gusta:0,visita:0,descarto:0};Object.values(R).forEach(s=>{if(c[s.estado]!=null)c[s.estado]++;});
+  $('cont').innerHTML=(c.gusta+c.visita+c.descarto)?`<b>${c.gusta}</b> me gustan · <b>${c.visita}</b> para visitar · <b>${c.descarto}</b> descartadas`:'Tocá una opción para ver todas las fotos.';
+}
+function fmtF(f){const m=String(f).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}`:f;}
+
+function pintarPanel(mantenerScroll){
+  const o=OPS[abierta],id=String(o.id),s=R[id]||{},f=fotos(o),n=abierta+1;
+  const y=pbody.scrollTop;
+  $('pt').textContent=`Opción ${n} de ${OPS.length}`;
+  pbody.dataset.e=s.estado||'';
+  const estrellas=[1,2,3,4,5].map(k=>`<button type="button" data-p="${k}" aria-label="${k} de 5" aria-pressed="${(s.puntaje||0)>=k}">★</button>`).join('');
+  pbody.innerHTML=`
+    ${f.length?`<div class="fgrid">${f.slice(0,5).map((fid,j)=>`<button type="button" data-j="${j}" aria-label="Ver foto ${j+1}"><img src="${img(o,fid,'720x532')}" alt="" referrerpolicy="no-referrer">${j===4&&f.length>5?`<span class="mas">+${f.length-5} fotos</span>`:''}</button>`).join('')}</div>`:''}
+    <div class="dcab"><div><h2>${esc(o.titulo)}</h2><div class="z">${esc(o.zona||'')}${f.length?' · '+f.length+' fotos':''}</div></div>
+      <div><div class="usd">${usd(o)}</div><div class="exp">${exp(o)}</div></div></div>
+    ${cerrada(o)?`<p class="aviso-c">${CERR[o.estadoAviso]}: esta opción ya no está disponible.</p>`:''}
+    <div class="datos">
+      <div><small>Superficie total</small><span>${o.m2Tot?esc(o.m2Tot)+' m²':'—'}</span></div>
+      <div><small>Cubierta</small><span>${o.m2Cub?esc(o.m2Cub)+' m²':'—'}</span></div>
+      <div><small>Antigüedad</small><span>${esc(o.antiguedad||'—')}</span></div>
+      <div><small>Ubicación</small><span>${esc(o.ubicacion||'—')}</span></div>
+    </div>
+    ${o.descripcion?`<p class="txt">${esc(o.descripcion)}</p>`:''}
+    ${o.aTenerEnCuenta?`<p class="ojo"><b>A tener en cuenta:</b> ${esc(o.aTenerEnCuenta)}</p>`:''}
+    ${o.visitada?`
+    <div class="bloq" id="post">
+      <p class="q">¿Cómo te fue en la visita${o.fechaVisita?' del '+esc(fmtF(o.fechaVisita)):''}?</p>
+      <div class="stars" role="group" aria-label="Puntaje">${estrellas}</div>
+      <textarea id="cpost" placeholder="Qué te gustó, qué no">${esc(s.comentarioPost||'')}</textarea>
+      <p class="q" style="margin-top:12px">¿Sigue en carrera?</p>
+      <div class="sino"><button type="button" data-s="si" aria-pressed="${s.sigue===true}">Sí, sigue</button><button type="button" data-s="no" aria-pressed="${s.sigue===false}">No, la dejo</button></div>
+      <button type="button" class="listo" data-g="post">Guardar</button>
+    </div>`:''}
+    <div class="acc">
+      <button type="button" class="b-gusta" data-a="gusta">Me gusta</button>
+      <button type="button" class="b-visita" data-a="visita">Quiero visitarla</button>
+      <button type="button" class="b-descarto" data-a="descarto">La descarto</button>
+    </div>
+    <div class="mot${s.estado==='descarto'?' on':''}">
+      <p>¿Por qué la descartás?</p>
+      <div class="op">${MOT.map(m=>`<button type="button" aria-pressed="${(s.motivos||[]).includes(m)}">${m}</button>`).join('')}</div>
+      <button type="button" class="listo" data-g="desc">Listo</button>
+    </div>
+    ${o.visitada?'':`<div class="bloq">
+      <p class="q">¿Algo que quieras contarme de esta opción?</p>
+      <textarea id="cpre" placeholder="Una duda, algo que te gustaría ver en la visita…">${esc(s.comentarioPre||'')}</textarea>
+      <button type="button" class="listo" data-g="pre">Guardar comentario</button>
+    </div>`}`;
+  pbody.scrollTop=mantenerScroll?y:0;
+}
+function abrir(i){abierta=i;pintarPanel();panel.classList.add('on');velo.classList.add('on');document.body.classList.add('lock');$('pclose').focus();}
+function cerrar(){panel.classList.remove('on');velo.classList.remove('on');document.body.classList.remove('lock');const c=grid.querySelector(`[data-i="${abierta}"]`);if(c)c.focus();}
+function mover(d){abierta=(abierta+d+OPS.length)%OPS.length;pintarPanel();}
+function lbOpen(j){const o=OPS[abierta];
+  lbs.innerHTML=fotos(o).map(fid=>`<div><img src="${img(o,fid,'1200x1200')}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`).join('');
+  lb.classList.add('on');requestAnimationFrame(()=>{lbs.scrollLeft=j*lbs.clientWidth;lbN();});$('lbc').focus();}
+function lbN(){const o=OPS[abierta];const j=Math.round(lbs.scrollLeft/Math.max(1,lbs.clientWidth));$('lbn').textContent=`Foto ${j+1} de ${fotos(o).length}`;}
+function lbGo(d){lbs.scrollBy({left:d*lbs.clientWidth,behavior:'smooth'});}
+
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)abrir(+c.dataset.i);});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));pintarGrid();});
+pbody.addEventListener('click',e=>{
+  const o=OPS[abierta],id=String(o.id),s=R[id]||{};
+  const f=e.target.closest('.fgrid button');if(f){lbOpen(+f.dataset.j);return;}
+  const a=e.target.closest('.acc button');
+  if(a){const v=a.dataset.a;
+    if(v==='descarto'){if(s.estado==='descarto'){guardar(id,{estado:null});}else pbody.querySelector('.mot').classList.toggle('on');return;}
+    guardar(id,{estado:s.estado===v?null:v});return;}
+  const m=e.target.closest('.mot .op button');if(m){m.setAttribute('aria-pressed',m.getAttribute('aria-pressed')==='true'?'false':'true');return;}
+  const st=e.target.closest('.stars button');if(st){const k=+st.dataset.p;pbody.querySelectorAll('.stars button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p<=k)));pbody.querySelector('.stars').dataset.v=k;return;}
+  const sn=e.target.closest('.sino button');if(sn){pbody.querySelectorAll('.sino button').forEach(b=>b.setAttribute('aria-pressed',String(b===sn)));pbody.querySelector('.sino').dataset.v=sn.dataset.s;return;}
+  const g=e.target.closest('[data-g]');if(!g)return;
+  if(g.dataset.g==='desc'){guardar(id,{estado:'descarto',motivos:[...pbody.querySelectorAll('.mot .op button[aria-pressed=true]')].map(b=>b.textContent)});return;}
+  if(g.dataset.g==='pre'){guardar(id,{comentarioPre:$('cpre').value.trim()});return;}
+  if(g.dataset.g==='post'){const ch={comentarioPost:$('cpost').value.trim()};
+    const pv=pbody.querySelector('.stars').dataset.v;if(pv)ch.puntaje=+pv;
+    const sv=pbody.querySelector('.sino').dataset.v;if(sv)ch.sigue=sv==='si';
+    guardar(id,ch);}
+});
+$('pclose').addEventListener('click',cerrar);velo.addEventListener('click',cerrar);
+$('pprev').addEventListener('click',()=>mover(-1));$('pnext').addEventListener('click',()=>mover(1));
+$('lbc').addEventListener('click',()=>lb.classList.remove('on'));
+$('lba').addEventListener('click',()=>lbGo(-1));$('lbb').addEventListener('click',()=>lbGo(1));
+let tq;lbs.addEventListener('scroll',()=>{clearTimeout(tq);tq=setTimeout(lbN,60);});
+document.addEventListener('keydown',e=>{
+  if(['TEXTAREA','INPUT'].includes(document.activeElement&&document.activeElement.tagName))return;
+  if(lb.classList.contains('on')){if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')lbGo(1);if(e.key==='ArrowLeft')lbGo(-1);return;}
+  if(panel.classList.contains('on')){if(e.key==='Escape')cerrar();if(e.key==='ArrowRight')mover(1);if(e.key==='ArrowLeft')mover(-1);}
+});
+
+async function cargar(){
+  if(!slug){grid.innerHTML='<p class="estado-carga">Falta el código de tu búsqueda en el link.</p>';return;}
+  try{
+    const r=await fetch(API,{headers:{accept:'application/json'}});
+    const j=await r.json();
+    if(!r.ok||!j.ok)throw new Error(j.error||'error');
+    OPS=j.opciones||[];R=j.respuestas||{};nombre=j.nombre||'';
+    $('hola').textContent=nombre?'Hola, '+nombre:'Hola';
+    $('crit').textContent=(j.criterios&&j.criterios.texto)||'';
+    const wa=$('wa');wa.href='https://wa.me/5491122540182?text='+encodeURIComponent('Hola Jaco'+(nombre?', soy '+nombre:'')+'. Te escribo por mi búsqueda.');
+    pintarGrid();
+  }catch(e){
+    grid.innerHTML='<p class="estado-carga">No encontramos esta búsqueda. Escribime y te paso el link de nuevo.</p>';
+  }
+}
+cargar();
+}
+</script>
+</body>
+</html>
