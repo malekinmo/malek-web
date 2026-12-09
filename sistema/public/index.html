@@ -6240,6 +6240,75 @@ async function redactarConContexto(o,ta,key,btn){
   catch(e){toast(e&&e.code==='not_granted'?'Falta permitir que el sistema use Claude':'No se pudo redactar. Probá de nuevo.');}
   finally{btn.disabled=false;btn.textContent=t0;}}
 
+/* v34 · desplegables y scroll estables entre redibujos
+   Cada cambio en la base redibuja la pantalla. Antes eso abría o cerraba los
+   desplegables y volvía el scroll arriba. Ahora se recuerda lo que tocó el usuario. */
+(function(){
+  const DS=new Map();            // desplegables que abrió o cerró el usuario: clave → abierto
+  const SCR=new Set();           // elementos con scroll propio que el usuario movió
+  let dKey=null;                 // ficha abierta (tipo:id)
+  const norm=t=>String(t||'').replace(/\d+/g,'').replace(/\s+/g,' ').trim().slice(0,80);
+  const scope=el=>{
+    if(el.closest('#drawer'))return 'd:'+(drawer?drawer.kind+':'+drawer.id:'');
+    if(el.closest('#modal'))return 'm:';
+    return 'v:'+(typeof view!=='undefined'?view:'')+':'+((typeof ui!=='undefined'&&(ui.hoyTab||''))+'/'+(typeof ui!=='undefined'&&(ui.convTab||'')));
+  };
+  const sumOf=d=>{const s=d.querySelector(':scope>summary');return s?norm(s.textContent):'';};
+  function claves(root){
+    const out=[];const n={};
+    root.querySelectorAll('details').forEach(d=>{const sc=scope(d);const t=sc+'|'+sumOf(d);n[t]=(n[t]||0)+1;out.push([d,t+'#'+n[t]]);});
+    return out;
+  }
+  function aplicarDetalles(root){
+    if(!root||!DS.size)return;
+    for(const [d,k] of claves(root)){if(DS.has(k)&&d.open!==DS.get(k))d.open=DS.get(k);}
+  }
+  // solo cuenta lo que toca el usuario (clic o teclado en el título del desplegable)
+  document.addEventListener('click',e=>{
+    const s=e.target&&e.target.closest&&e.target.closest('summary');if(!s)return;
+    const d=s.parentElement;if(!d||d.tagName!=='DETAILS')return;
+    setTimeout(()=>{const root=d.closest('#drawer,#modal,#main')||document.body;for(const [x,k] of claves(root))if(x===d){DS.set(k,d.open);break;}},0);
+  },true);
+  document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.nodeType===1)SCR.add(t);},true);
+  const ruta=(el,root)=>{const p=[];for(let x=el;x&&x!==root;x=x.parentElement){const par=x.parentElement;if(!par)return null;p.unshift(Array.prototype.indexOf.call(par.children,x)+(x.className&&typeof x.className==='string'?'.'+x.className.split(' ')[0]:''));}return p.join('>');};
+  function guardarScroll(root){
+    const out=[];if(!root)return out;
+    for(const el of SCR){if(!el.isConnected){SCR.delete(el);continue;}if(!root.contains(el)||el===root)continue;
+      if(el.scrollTop||el.scrollLeft){const r=ruta(el,root);if(r)out.push([r,el.scrollTop,el.scrollLeft]);}}
+    return out;
+  }
+  function volverScroll(root,lista){
+    if(!root)return;
+    for(const [r,t,l] of lista){
+      let x=root;for(const paso of r.split('>')){const i=parseInt(paso,10);x=x&&x.children[i];}
+      if(x){x.scrollTop=t;x.scrollLeft=l;SCR.add(x);}
+    }
+  }
+  // pantalla principal
+  const _render=render;
+  render=function(){
+    const main=document.getElementById('main');
+    const sc=guardarScroll(main);
+    const r=_render.apply(this,arguments);
+    try{volverScroll(main,sc);aplicarDetalles(main);}catch(e){}
+    return r;
+  };
+  // ficha lateral: un redibujo de la misma ficha no vuelve arriba
+  const _rd=renderDrawer;
+  renderDrawer=function(force){
+    const el=document.getElementById('drawer');
+    const k=drawer?drawer.kind+':'+(drawer.id||''):null;
+    const misma=!!k&&k===dKey;
+    const sc=misma?guardarScroll(el):[];
+    const ds=el.querySelector('.d-scroll');const dsTop=ds?ds.scrollTop:0;
+    const r=_rd.apply(this,arguments);
+    try{if(misma){volverScroll(el,sc);const ds2=el.querySelector('.d-scroll');if(ds2&&dsTop)ds2.scrollTop=dsTop;}aplicarDetalles(el);}catch(e){}
+    dKey=k;
+    return r;
+  };
+  const _cd=closeDrawer;
+  closeDrawer=function(){dKey=null;return _cd.apply(this,arguments);};
+})();
 /* ======================= ARRANQUE ======================= */
 {const v=location.hash.slice(1);if(VIEWS.some(x=>x[0]===v))view=v;}
 render();
