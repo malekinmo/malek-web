@@ -197,7 +197,7 @@ main{min-width:0;padding-block:36px 96px;padding-left:max(40px,env(safe-area-ins
 .fdate{flex:none;font-size:12.5px;font-weight:600;color:var(--ink-2);min-width:74px;text-align:right}
 .fdate.late{color:var(--red)}
 .fopen{position:relative;border-top:1px solid var(--line);background:var(--surface);box-shadow:inset 3px 0 0 var(--accent)}
-.fopen .card{border:0;border-radius:0;background:none;padding:18px 20px 18px 22px;max-width:760px;box-shadow:none}
+.fopen .card{border:0;border-radius:0;background:none;padding:18px 56px 18px 22px;max-width:none;box-shadow:none}
 .fclose{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--ink-3)}
 .fclose:hover{background:var(--sunk);color:var(--ink)}
 .fclose:focus-visible{outline:2px solid var(--accent)}
@@ -5361,6 +5361,14 @@ hoyDia=function(D,seg,nV){
     if(bqs.length)T.push({k:'bq',n:'Búsquedas',c:'compra',ic:ICON.compra,falta:bqs.length,hecho:0,d:'Cambios del cliente y próximos pasos de las búsquedas',
       body:()=>h('div',{class:'hist'},...bqs.map(o=>{const n=(o.busqueda||{}).cambiosSinVer||0;return h('div',null,h('time',null,o.fecha?fmt(o.fecha):'—'),h('span',null,h('button',{class:'linkish',onclick:()=>openDrawer('oportunidad',o.id)},nombreDe(o.personaId)),' · '+(o.proximo||'Seguir la búsqueda')+' ',n?h('span',{class:'pill red'},n+' cambio'+(n>1?'s':'')+' sin ver'):null));})),
       full:()=>{ui.tipo='busqueda';go('conversion');},fullTxt:'Ver todas las búsquedas'});}catch(e){console.warn(e);}
+  try{const wl=typeof waPendientes==='function'?waPendientes():[];
+    if(wl.length)T.push({k:'wa',n:'WhatsApp',c:'compra',ic:ICON.wa,falta:wl.length,hecho:0,d:'Te escribieron y falta responder',
+      body:()=>h('div',{class:'rows'},...wl.map(x=>{const w=(x.o||x.p).wa||{};const nom=x.p?x.p.nombre:nombreDe(x.o.personaId);
+        return h('div',{class:'row'},
+          h('div',{class:'grow click',style:'cursor:pointer',onclick:()=>x.o?openDrawer('oportunidad',x.o.id):openDrawer('persona',x.p.id)},
+            h('div',{class:'t'},nom,' ',w.grupo?pill(WA_GRUPO_PILL[w.grupo]||'',w.grupo):null,x.o?null:pill('','Sin oportunidad')),
+            h('div',{class:'s'},(w.dia&&w.dia!==t?fmt(w.dia)+' · ':'')+(w.texto||'—')+(w.n>1?' ('+w.n+' mensajes)':''))),
+          h('div',{class:'end'},h('button',{class:'btn ghost sm',onclick:()=>{waListo(x);render();}},'Ya respondí')));}))});}catch(e){console.warn(e);}
   const RS_=all('rondas').filter(r=>r.estado!=='pausada').sort((a,b)=>(a.orden||0)-(b.orden||0)).map(r=>{
     const hoyN=r.hoy&&r.hoy.dia===t?r.hoy.n:0;const resto=r.tipo==='lista'?Math.max(0,(r.total||0)-(r.hechos||0)):Infinity;
     const diaOk=(r.dias||[1,2,3,4,5]).includes(d.getDay());return {r,hoyN,falta:diaOk?Math.max(0,Math.min(r.cupo-hoyN,resto)):0};});
@@ -5450,6 +5458,11 @@ function avisos(){
   if(nuevos.length)A.push({k:'n:'+t+':'+nuevos.length,g:'dia',ic:ICON.personas,t:nuevos.length+(nuevos.length===1?' consulta nueva hoy':' consultas nuevas hoy'),s:nuevos.slice(0,4).map(o=>firstName(nombreDe(o.personaId))).join(', ')+(nuevos.length>4?'…':''),on:()=>openDrawer('oportunidad',nuevos[0].id)});
   const nV=D.opsVenc.length+D.tVenc.length;
   if(nV)A.push({k:'v:'+t+':'+nV,g:'dia',ic:ICON.clock,late:true,t:nV+(nV===1?' pendiente vencido':' pendientes vencidos'),s:'Seguimientos y tareas de días anteriores',on:()=>{ui.hoyTab='vencido';go('hoy');}});
+  try{const wl=typeof waPendientes==='function'?waPendientes():[];
+    if(wl.length)A.push({k:'wa:'+wl.map(x=>(x.p||{}).id||(x.o||{}).id).join(',')+':'+wl.map(x=>((x.o||x.p).wa||{}).n||0).join(','),g:'dia',ic:ICON.wa,
+      t:wl.length+(wl.length===1?' mensaje de WhatsApp para responder':' mensajes de WhatsApp para responder'),
+      s:wl.slice(0,4).map(x=>firstName(x.p?x.p.nombre:nombreDe(x.o.personaId))).join(', ')+(wl.length>4?'…':''),
+      on:()=>{ui.hoyTab='dia';ui.hoyK='wa';go('hoy');}});}catch(e){}
   if(gcCfg().on&&gcErr&&gcErr!=='server_unavailable'&&gcErr!=='upstream_error')A.push({k:'gc:'+gcErr,g:'dia',ic:ICON.alerta,late:true,t:'Google Calendar no se actualiza',s:GC_ERR[gcErr]||'Tocá para revisar',on:openModalCalendar});
   return A;
 }
