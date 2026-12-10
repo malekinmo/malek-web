@@ -4687,6 +4687,9 @@ viewTareas=function(){
 };}
 
 /* ---------- desplegables propios: reemplazan la lista nativa en pantallas con mouse ---------- */
+/* solo un scroll hecho por la persona (rueda, toque, teclado) cierra un desplegable abierto; los redibujos que reponen el scroll no */
+['wheel','touchmove'].forEach(ev=>addEventListener(ev,()=>{window.__uScrollT=Date.now();},{capture:true,passive:true}));
+addEventListener('keydown',e=>{if(['PageUp','PageDown','Home','End',' ','ArrowUp','ArrowDown'].includes(e.key)&&!(e.target&&e.target.closest&&e.target.closest('.dd,.dp')))window.__uScrollT=Date.now();},true);
 (function(){
   let menu=null,cur=null;
   const fino=()=>{try{return matchMedia('(hover:hover) and (pointer:fine)').matches;}catch(e){return false;}};
@@ -4696,7 +4699,7 @@ viewTareas=function(){
     const m=h('div',{class:'dd',role:'listbox'});menu=m;
     const items=[];
     const add=(o,pad)=>{const b=h('button',{type:'button',role:'option',class:'dd-i'+(o.selected?' on':'')+(o.disabled?' off':'')+(pad?' pad':''),'aria-selected':o.selected?'true':'false',disabled:o.disabled||null,
-      onclick:()=>{const v=o.value;cerrar();if(s.value!==v){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));}s.focus();}},h('span',null,o.textContent),o.selected?h('i',{class:'dd-ok'},'✓'):null);items.push(b);m.appendChild(b);};
+      onclick:()=>{const v=o.value;cerrar();const t=s.isConnected?s:((s.id&&document.getElementById(s.id))||s);if(t.value!==v){t.value=v;t.dispatchEvent(new Event('input',{bubbles:true}));t.dispatchEvent(new Event('change',{bubbles:true}));}t.focus();}},h('span',null,o.textContent),o.selected?h('i',{class:'dd-ok'},'✓'):null);items.push(b);m.appendChild(b);};
     [...s.children].forEach(c=>{if(c.tagName==='OPTGROUP'){m.appendChild(h('div',{class:'dd-g'},c.label));[...c.children].forEach(o=>add(o,true));}else add(c,false);});
     document.body.appendChild(m);
     const r=s.getBoundingClientRect();m.style.minWidth=Math.max(r.width,160)+'px';
@@ -4716,7 +4719,7 @@ viewTareas=function(){
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cerrar();return;}
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const l=[...menu.querySelectorAll('.dd-i:not(.off)')];let i=l.indexOf(document.activeElement);i=e.key==='ArrowDown'?Math.min(l.length-1,i+1):Math.max(0,i<0?0:i-1);l[i]&&l[i].focus();}
   },true);
-  addEventListener('resize',cerrar);document.addEventListener('scroll',e=>{if(menu&&!menu.contains(e.target))cerrar();},true);
+  addEventListener('resize',cerrar);document.addEventListener('scroll',e=>{if(menu&&!menu.contains(e.target)&&Date.now()-(window.__uScrollT||0)<400)cerrar();},true);
 })();
 
 /* v18 · guardado automático + deshacer (Ctrl+Z) */
@@ -4997,7 +5000,7 @@ function fechaContacto(o,res,base){const n=diasContacto(o,res);let f=habil(addDa
   const parse=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null;};
   const sumar=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x;};
   function cerrar(){if(pop){pop.remove();pop=null;}if(cur){cur.removeAttribute('aria-expanded');cur=null;}vista=null;}
-  function poner(v){const s=cur;if(!s)return;cerrar();if(s.value!==v){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));}try{s.focus();}catch(e){}}
+  function poner(v){const s=cur&&(cur.isConnected?cur:((cur.id&&document.getElementById(cur.id))||cur));if(!s)return;cerrar();if(s.value!==v){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));}try{s.focus();}catch(e){}}
   function pintar(){
     if(!pop||!cur)return;
     const sel=parse(cur.value),hoy=new Date(),h0=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate());
@@ -5058,7 +5061,7 @@ function fechaContacto(o,res,base){const n=diasContacto(o,res);let f=habil(addDa
     if(!pop){if(esFecha(s)&&fino()&&(e.key==='Enter'||(e.altKey&&e.key==='ArrowDown'))){e.preventDefault();abrir(s);}return;}
     if(e.key==='Escape'){e.preventDefault();e.stopPropagation();cerrar();}
   },true);
-  addEventListener('resize',cerrar);document.addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))cerrar();},true);
+  addEventListener('resize',cerrar);document.addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target)&&Date.now()-(window.__uScrollT||0)<400)cerrar();},true);
 })();
 
 /* ---------- teclado: flechas, atajos y ayuda ---------- */
