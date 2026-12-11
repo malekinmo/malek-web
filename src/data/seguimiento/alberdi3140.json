@@ -308,28 +308,28 @@
   },
   "informe": {
     "_nota": "Datos del informe semanal. Los completa n8n (o a mano) cada viernes. Fuente: Sheet maestro + Notion.",
-    "generado": "2026-12-04",
-    "actualizado": "4 de diciembre",
+    "generado": "2026-12-11",
+    "actualizado": "11 de diciembre",
     "estado": "Publicada",
     "fecha_publicacion": "2026-10-25",
     "dias_autorizacion": 120,
     "fin_autorizacion": "23 feb 2027",
-    "proximo_informe": "Viernes 11 dic",
+    "proximo_informe": "Viernes 18 dic",
     "destacado": {
-      "titulo": "5 consultas nuevas esta semana",
-      "detalle": "2 de Zonaprop y 3 de Mercado Libre"
+      "titulo": "Semana sin consultas nuevas",
+      "detalle": "3 interesados siguen evaluando después de visitar"
     },
     "proximo": {
       "titulo": "Coordinar nuevas visitas",
-      "detalle": "34 interesados para coordinar visita. 3 ya visitaron y siguen evaluando"
+      "detalle": "33 interesados para coordinar visita. 3 ya visitaron y siguen evaluando"
     },
     "semana": {
-      "rango": "27 nov al 3 dic",
+      "rango": "4 dic al 10 dic",
       "primera": false,
       "actual": {
         "exposicion": 0,
         "clics": 0,
-        "consultas": 5,
+        "consultas": 0,
         "visitas": 0,
         "descartaron": 2
       },
@@ -523,7 +523,7 @@
       {
         "nombre": "Fernando T.",
         "fuente": "MercadoLibre",
-        "etapa": "Nuevo",
+        "etapa": "Refuerzo",
         "visito": false,
         "fecha": "2026-11-29",
         "feedback": "",
