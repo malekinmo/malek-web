@@ -6450,7 +6450,7 @@ function drawerBusqueda(o){
   // opciones
   const setOp=(oid,cambios)=>{const cur=bqDe(get('oportunidades',o.id));bqGuardar(o.id,{opciones:cur.opciones.map(x=>String(x.id)===String(oid)?{...x,...cambios}:x)});};
   const filas=ops.map((x,i)=>{const id=String(x.id),r=b.respuestas[id]||{},nuevo=r.ts&&r.ts>visto;
-    const foto=x.fotos&&x.fotos.path&&x.fotos.ids&&x.fotos.ids[0]?`https://imgar.zonapropcdn.com/avisos/${x.fotos.path}/720x532/${x.fotos.ids[0]}.jpg`:'';
+    const foto=x.fotos&&x.fotos.urls&&x.fotos.urls[0]?x.fotos.urls[0]:x.fotos&&x.fotos.path&&x.fotos.ids&&x.fotos.ids[0]?`https://imgar.zonapropcdn.com/avisos/${x.fotos.path}/720x532/${x.fotos.ids[0]}.jpg`:'';
     const resp=[];
     if(r.estado)resp.push(pill(BQ_EST_CLS[r.estado],BQ_EST[r.estado]));
     if(r.motivos&&r.motivos.length)resp.push(h('span',{class:'small'},' Motivos: '+r.motivos.join(', ')));

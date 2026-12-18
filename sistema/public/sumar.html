@@ -146,7 +146,8 @@ function leerZonaprop(doc,html,url){
   const partes=limpio(loc).split(',').map(s=>s.trim()).filter(Boolean);
   a.zona=partes.length>1?`${partes[1]} · ${cuadra(partes[0])}`:limpio(loc);
   const d=doc.querySelector('#longDescription, [class*=longDescription], #reactDescription');
-  a.descripcion=d?limpio(d.innerText||d.textContent):'';
+  if(d)d.querySelectorAll('br').forEach(x=>x.replaceWith('\n'));
+  a.descripcion=d?limpio(d.textContent):'';
   const fotos=[];let path='';
   for(const m of html.matchAll(/avisos\/((?:\d+\/){5}\d+)\/\d+x\d+\/(\d+)\.jpg/g)){path=path||m[1];if(m[1]===path&&!fotos.includes(m[2]))fotos.push(m[2]);}
   if(fotos.length)a.fotos={path,ids:fotos};

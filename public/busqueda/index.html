@@ -235,8 +235,9 @@ const grid=$('grid'),panel=$('panel'),velo=$('velo'),pbody=$('pbody'),lb=$('lb')
 const nf=n=>Number(n).toLocaleString('es-AR');
 const usd=o=>o.usd==null||o.usd===''?'Consultar':'USD '+(typeof o.usd==='number'?nf(o.usd):esc(o.usd));
 const exp=o=>o.expensas==null||o.expensas===''?'':'Expensas '+(typeof o.expensas==='number'?'$ '+nf(o.expensas):esc(o.expensas));
-const fotos=o=>(o.fotos&&Array.isArray(o.fotos.ids))?o.fotos.ids:[];
-const img=(o,id,s)=>`${Z}${o.fotos.path}/${s}/${id}.jpg`;
+// fotos de Zonaprop ({path, ids}) o de otros portales ({urls}: la dirección completa de cada foto)
+const fotos=o=>!o.fotos?[]:Array.isArray(o.fotos.urls)?o.fotos.urls:Array.isArray(o.fotos.ids)?o.fotos.ids:[];
+const img=(o,id,s)=>o.fotos.urls?esc(id):`${Z}${o.fotos.path}/${s}/${id}.jpg`;
 const cerrada=o=>['reservada','vendida','quitada'].includes(o.estadoAviso);
 
 let OPS=[],R={},filtro='todas',abierta=-1,nombre='';
