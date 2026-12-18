@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Sumar aviso a una búsqueda · Malek</title>
+<style>
+:root{--ink:#1d1d1f;--gris:#6e6e73;--linea:#e3e3e8;--fondo:#f5f5f7;--acento:#0a5cff;--ok:#1f8a4c;--mal:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--fondo)}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--gris);margin:0 0 18px}
+.box{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:16px;margin-bottom:14px}
+.box h2{font-size:15px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--gris);margin-bottom:4px}
+input,select,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--linea);border-radius:8px;background:#fff;color:inherit}
+textarea{resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}
+.row{display:flex;gap:8px;align-items:center}
+.btn{font:inherit;font-weight:600;padding:9px 16px;border-radius:8px;border:1px solid var(--linea);background:#fff;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--acento);border-color:var(--acento);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.fotos{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.fotos img{height:84px;width:112px;object-fit:cover;border-radius:6px;flex:none;background:var(--linea)}
+.msg{font-size:14px;margin-top:10px}
+.msg.ok{color:var(--ok)}.msg.mal{color:var(--mal)}
+.marcador{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;cursor:grab}
+ol{margin:8px 0 0;padding-left:20px}
+small{color:var(--gris)}
+[hidden]{display:none!important}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Sumar aviso a una búsqueda</h1>
+  <p class="sub">Funciona con Zonaprop, Remax, Argenprop, Mercado Libre y otros portales.</p>
+
+  <div class="box" id="b-link">
+    <h2>Pegá el link del aviso</h2>
+    <div class="row">
+      <input id="link" type="url" placeholder="https://www.zonaprop.com.ar/... o https://www.remax.com.ar/...">
+      <button class="btn primary" id="leer">Traer datos</button>
+    </div>
+    <div class="msg" id="m-link"></div>
+  </div>
+
+  <div class="box" id="b-aviso" hidden>
+    <h2 id="a-tit">Aviso</h2>
+    <div class="fotos" id="a-fotos"></div>
+    <div class="grid">
+      <div class="full"><label for="f-titulo">Título que ve el cliente</label><input id="f-titulo"></div>
+      <div class="full"><label for="f-zona">Zona (sin dirección exacta)</label><input id="f-zona"></div>
+      <div><label for="f-usd">Precio USD</label><input id="f-usd" inputmode="numeric"></div>
+      <div><label for="f-expensas">Expensas $</label><input id="f-expensas" inputmode="numeric"></div>
+      <div><label for="f-m2Tot">m² totales</label><input id="f-m2Tot" inputmode="decimal"></div>
+      <div><label for="f-m2Cub">m² cubiertos</label><input id="f-m2Cub" inputmode="decimal"></div>
+      <div><label for="f-ambientes">Ambientes</label><input id="f-ambientes" inputmode="numeric"></div>
+      <div><label for="f-antiguedad">Antigüedad</label><input id="f-antiguedad"></div>
+      <div class="full"><label for="f-ubicacion">Ubicación (piso, frente o contrafrente)</label><input id="f-ubicacion"></div>
+      <div class="full"><label for="f-descripcion">Descripción</label><textarea id="f-descripcion" rows="5"></textarea></div>
+      <div class="full"><label for="f-aTenerEnCuenta">A tener en cuenta (lo ve el cliente)</label><input id="f-aTenerEnCuenta"></div>
+      <div class="full"><label for="f-notaPrivada">Nota privada (solo vos)</label><input id="f-notaPrivada"></div>
+    </div>
+  </div>
+
+  <div class="box" id="b-sumar" hidden>
+    <h2>¿A qué búsqueda?</h2>
+    <div class="row">
+      <select id="busq"><option value="">Cargando búsquedas…</option></select>
+      <button class="btn primary" id="sumar">Sumar</button>
+    </div>
+    <div class="msg" id="m-sumar"></div>
+  </div>
+
+  <div class="box" id="b-boton">
+    <h2>Botón "Sumar a Malek" para tu barra de favoritos</h2>
+    <p style="margin:0 0 10px">Es lo más rápido. Lee el aviso que tenés abierto, sin copiar links.</p>
+    <p style="margin:0 0 12px"><a class="marcador" id="marcador" href="#">Sumar a Malek</a></p>
+    <ol>
+      <li>Mostrá la barra de favoritos con Ctrl+Shift+B.</li>
+      <li>Arrastrá el botón negro hasta la barra.</li>
+      <li>Abrí un aviso en cualquier portal y tocá "Sumar a Malek".</li>
+    </ol>
+    <small>Se abre esta página con los datos cargados. Si el navegador bloquea la ventana, permití las ventanas emergentes de ese portal.</small>
+  </div>
+</main>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ORIGEN=location.origin;
+let AVISO=null;
+
+/* ---------- botón para la barra de favoritos ---------- */
+const BM="(()=>{const O='"+ORIGEN+"',d={tipo:'malek-aviso',url:location.href,html:document.documentElement.outerHTML};const w=window.open(O+'/sumar.html','malek-sumar');if(!w){alert('Permití las ventanas emergentes para sumar el aviso.');return}if(window.__malekSumar)removeEventListener('message',window.__malekSumar);window.__malekSumar=e=>{if(e.origin===O&&e.source===w&&e.data==='malek-listo')w.postMessage(d,O)};addEventListener('message',window.__malekSumar)})()";
+$('marcador').href='javascript:'+encodeURIComponent(BM);
+$('marcador').addEventListener('click',e=>{e.preventDefault();msg('m-link','Arrastrá el botón a la barra de favoritos. Desde acá no hace nada.','');});
+
+/* ---------- utilidades ---------- */
+function msg(id,t,cls){const m=$(id);m.textContent=t;m.className='msg'+(cls?' '+cls:'');}
+const num=s=>{if(s==null)return null;if(typeof s==='number')return s;let t=String(s).replace(/[^\d.,]/g,'');
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(t))t=t.replace(/\./g,'').replace(',','.');else t=t.replace(',','.');
+  const n=parseFloat(t);return Number.isFinite(n)?n:null;};
+const limpio=s=>String(s||'').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+const capital=s=>String(s||'').toLowerCase().replace(/(^|[\s(])([a-záéíóúñ])/g,(m,a,b)=>a+b.toUpperCase());
+function cuadra(calle){ // "Scalabrini Ortiz 1834" → "Scalabrini Ortiz al 1800"
+  const m=String(calle||'').trim().match(/^(.*?)\s+(?:al\s+)?(\d{1,5})$/i);
+  return m?`${m[1]} al ${Math.floor(+m[2]/100)*100}`:String(calle||'').trim();
+}
+function tituloDe(a){
+  const amb=a.ambientes;
+  const t=amb===1?'Monoambiente':amb?`${amb} ambientes`:(a.tipo||'Departamento');
+  return t+(a.m2Tot?`, ${String(a.m2Tot).replace('.',',')} m²`:'');
+}
+const ORD={primer:1,primero:1,segundo:2,tercer:3,tercero:3,cuarto:4,quinto:5,sexto:6,septimo:7,'séptimo':7,octavo:8,noveno:9,'décimo':10,decimo:10};
+function pisoDe(t){
+  if(/planta baja/i.test(t))return 'Planta baja';
+  const m=t.match(/(?:piso|planta)\s*(\d{1,2})\b|\b(\d{1,2})\s*(?:°|º|er|do|to|vo|no|mo)?\s*piso/i);if(m)return (m[1]||m[2])+'° piso';
+  const w=t.toLowerCase().match(/\b(primer|primero|segundo|tercer|tercero|cuarto|quinto|sexto|s[eé]ptimo|octavo|noveno|d[eé]cimo)\s+piso/);
+  return w&&ORD[w[1]]?ORD[w[1]]+'° piso':'';
+}
+
+/* ---------- lectores por portal ---------- */
+function leerZonaprop(doc,html,url){
+  const id=(url.match(/-(\d{6,})\.html/)||[])[1]||'';
+  const t=doc.body.textContent.replace(/\s+/g,' ');
+  const a={portal:'Zonaprop',id,url};
+  const p=t.match(/(?:Venta|Precio)\s*(?:USD|U\$S)\s*([\d.]+)/i)||t.match(/(?:USD|U\$S)\s*([\d.]{5,})/);
+  a.usd=p?num(p[1]):null;
+  const e=t.match(/Expensas\s*\$\s*([\d.]+)/i);a.expensas=e?num(e[1]):null;
+  const f=[...doc.querySelectorAll('#section-icon-features-property li, [class*=icon-feature] li')].map(x=>x.textContent.replace(/\s+/g,' ').trim());
+  const ft=f.join(' | ')||t;
+  const g=(re)=>{const m=ft.match(re);return m?num(m[1]):null;};
+  a.m2Tot=g(/([\d.,]+)\s*m²\s*tot/i);a.m2Cub=g(/([\d.,]+)\s*m²\s*cub/i);
+  a.ambientes=g(/(\d+)\s*amb/i);a.banos=g(/(\d+)\s*baño/i);a.dormitorios=g(/(\d+)\s*dorm/i);
+  const coch=g(/(\d+)\s*coch/i);if(coch)a.cochera=true;
+  const an=ft.match(/(\d+)\s*años/i);a.antiguedad=/a estrenar/i.test(ft)?'A estrenar':an?`${an[1]} años`:'';
+  const disp=f.find(x=>/frente|contrafrente|interno|lateral/i.test(x));
+  a.ubicacion=[pisoDe(t),disp||''].filter(Boolean).join(', ');
+  const loc=(doc.querySelector('.section-location-property, [class*=location-property], [class*=section-location]')||{}).textContent||'';
+  const partes=limpio(loc).split(',').map(s=>s.trim()).filter(Boolean);
+  a.zona=partes.length>1?`${partes[1]} · ${cuadra(partes[0])}`:limpio(loc);
+  const d=doc.querySelector('#longDescription, [class*=longDescription], #reactDescription');
+  if(d)d.querySelectorAll('br').forEach(x=>x.replaceWith('\n'));
+  a.descripcion=d?limpio(d.textContent):'';
+  const fotos=[];let path='';
+  for(const m of html.matchAll(/avisos\/((?:\d+\/){5}\d+)\/\d+x\d+\/(\d+)\.jpg/g)){path=path||m[1];if(m[1]===path&&!fotos.includes(m[2]))fotos.push(m[2]);}
+  if(fotos.length)a.fotos={path,ids:fotos};
+  const vistas=(html.match(/usersViews\s*=\s*(\d+)/)||[])[1];const pub=(html.match(/antiquity\s*=\s*'([^']+)'/)||[])[1];
+  a.notaPrivada=[pub,vistas?vistas+' visualizaciones':''].filter(Boolean).join(' · ');
+  return a;
+}
+
+function leerRemax(doc,html,url){
+  const st=doc.getElementById('ng-state');
+  let o=null;
+  if(st){try{const s=JSON.parse(st.textContent);(function b(x,d){if(o||d>9||!x||typeof x!=='object')return;if(Array.isArray(x.photos)&&x.price!==undefined&&x.slug){o=x;return;}for(const k in x)b(x[k],d+1);})(s,0);}catch(e){}}
+  if(!o)return leerGenerico(doc,html,url,'Remax');
+  const a={portal:'Remax',id:'rx-'+String(o.slug||o.id).replace(/[^\w-]/g,''),url};
+  a.usd=o.currency&&o.currency.value==='USD'?o.price:null;
+  if(a.usd==null&&o.price)a.aTenerEnCuenta=`Precio publicado: ${o.currency&&o.currency.value||''} ${o.price}`;
+  a.expensas=o.expensesPrice&&(!o.expensesCurrency||o.expensesCurrency.value==='ARS')?o.expensesPrice:null;
+  a.m2Tot=o.dimensionTotalBuilt||null;a.m2Cub=o.dimensionCovered||null;
+  a.ambientes=o.totalRooms||null;a.banos=o.bathrooms||null;a.dormitorios=o.bedrooms||null;
+  if(o.parkingSpaces>0)a.cochera=true;
+  const y=+o.yearBuilt;a.antiguedad=y>1800?(new Date().getFullYear()-y<=1?'A estrenar':`${new Date().getFullYear()-y} años`):'';
+  const barrio=o.geo&&o.geo.citie?capital(o.geo.citie):'';
+  a.zona=[barrio,cuadra(o.displayAddress||'')].filter(Boolean).join(' · ');
+  const det=[];if(o.aptCredit)det.push('Apto crédito');if(o.professionalUse)det.push('Apto profesional');
+  a.ubicacion=[pisoDe(String(o.description||'')),o.floors?`edificio de ${o.floors} pisos`:''].filter(Boolean).join(', ');
+  a.descripcion=limpio(String(o.description||'').replace(/Los metros aquí publicados[\s\S]*$/i,''));
+  if(det.length)a.aTenerEnCuenta=[a.aTenerEnCuenta,det.join(' · ')].filter(Boolean).join(' · ');
+  const urls=o.photos.slice().sort((p,q)=>(p.position||0)-(q.position||0)).map(p=>{
+    const r=String(p.rawValue||p.value||'').replace(/\.(jpe?g|webp|png)$/i,'');const i=r.lastIndexOf('/');
+    return i>0?`https://d1acdg20u0pmxj.cloudfront.net/${r.slice(0,i)}/1080xAUTO/${r.slice(i+1)}.jpg`:null;}).filter(Boolean);
+  if(urls.length)a.fotos={urls};
+  return a;
+}
+
+function leerGenerico(doc,html,url,portal){
+  const meta=n=>{const m=doc.querySelector(`meta[property="${n}"],meta[name="${n}"]`);return m?m.getAttribute('content')||'':'';};
+  const t=doc.body?doc.body.textContent.replace(/\s+/g,' '):'';
+  const a={portal:portal||new URL(url).hostname.replace(/^www\./,''),url};
+  a.id=(portal||'web').toLowerCase().slice(0,3)+'-'+((url.match(/(\d{6,})/)||[])[1]||Math.abs([...url].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,0)).toString(36));
+  const p=t.match(/(?:USD|U\$S|US\$)\s*([\d.]{4,})/i);a.usd=p?num(p[1]):null;
+  const e=t.match(/Expensas[^$\d]{0,15}\$\s*([\d.]+)/i);a.expensas=e?num(e[1]):null;
+  const m=t.match(/([\d.,]+)\s*m²\s*(?:tot|totales)/i)||t.match(/([\d.,]+)\s*m²/);a.m2Tot=m?num(m[1]):null;
+  const c=t.match(/([\d.,]+)\s*m²\s*cub/i);a.m2Cub=c?num(c[1]):null;
+  const am=t.match(/(\d+)\s*amb/i);a.ambientes=am?+am[1]:(/monoambiente/i.test(t)?1:null);
+  const an=t.match(/(\d+)\s*años/i);a.antiguedad=an?`${an[1]} años`:'';
+  a.descripcion=limpio(meta('og:description')||meta('description'));
+  a.zona='';a.ubicacion='';
+  const img=meta('og:image');if(/^https:\/\//.test(img))a.fotos={urls:[img]};
+  return a;
+}
+
+function leer(html,url){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const host=new URL(url).hostname;
+  const a=/zonaprop/.test(host)?leerZonaprop(doc,html,url):/remax/.test(host)?leerRemax(doc,html,url)
+    :leerGenerico(doc,html,url,/argenprop/.test(host)?'Argenprop':/mercadolibre/.test(host)?'Mercado Libre':'');
+  if(!a.id)throw new Error('No encontré el número del aviso.');
+  return a;
+}
+
+/* ---------- mostrar el aviso ---------- */
+const CAMPOS=['titulo','zona','usd','expensas','m2Tot','m2Cub','ambientes','antiguedad','ubicacion','descripcion','aTenerEnCuenta','notaPrivada'];
+function fotosDe(a){
+  if(!a.fotos)return[];
+  if(a.fotos.urls)return a.fotos.urls;
+  return a.fotos.ids.map(id=>`https://imgar.zonapropcdn.com/avisos/${a.fotos.path}/360x266/${id}.jpg`);
+}
+function mostrar(a){
+  AVISO=a;a.titulo=a.titulo||tituloDe(a);
+  $('a-tit').textContent=`${a.portal||'Aviso'} · ${fotosDe(a).length} fotos`;
+  $('a-fotos').innerHTML='';
+  for(const u of fotosDe(a).slice(0,12)){const i=document.createElement('img');i.src=u;i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';$('a-fotos').appendChild(i);}
+  for(const k of CAMPOS)$('f-'+k).value=a[k]==null?'':String(a[k]);
+  $('b-aviso').hidden=false;$('b-sumar').hidden=false;$('b-boton').hidden=true;
+  msg('m-link',a.usd?'':'No encontré el precio. Completalo a mano.',a.usd?'':'mal');
+  cargarBusquedas();
+}
+function opcionFinal(){
+  const o={id:AVISO.id,url:AVISO.url,portal:AVISO.portal,fotos:AVISO.fotos,banos:AVISO.banos,dormitorios:AVISO.dormitorios,cochera:AVISO.cochera};
+  for(const k of CAMPOS){const v=$('f-'+k).value.trim();if(v==='')continue;o[k]=['usd','expensas','ambientes'].includes(k)?num(v):['m2Tot','m2Cub'].includes(k)?num(v):v;}
+  return o;
+}
+
+/* ---------- API del sistema ---------- */
+async function api(ruta,body){
+  const r=await fetch('/api/'+ruta,{method:'POST',headers:{'content-type':'application/json'},credentials:'same-origin',body:JSON.stringify(body||{})});
+  let j=null;try{j=await r.json();}catch(e){}
+  if(!j)throw new Error(r.status===401||r.redirected?'Volvé a iniciar sesión en el sistema.':'El sistema no respondió.');
+  return j;
+}
+let BUSQ=null;
+async function cargarBusquedas(){
+  if(BUSQ)return;
+  try{
+    const j=await api('busquedas/lista');BUSQ=j.busquedas||[];
+    const s=$('busq');s.innerHTML='';
+    if(!BUSQ.length){s.innerHTML='<option value="">No hay búsquedas. Creá una en el sistema.</option>';return;}
+    const ult=localStorage.getItem('malek-ultima-busqueda');
+    for(const b of BUSQ){const o=document.createElement('option');o.value=b.id;o.textContent=`${b.nombre} · ${b.opciones} opciones${b.activa?'':' (cerrada)'}`;if(b.id===ult)o.selected=true;s.appendChild(o);}
+  }catch(e){BUSQ=null;msg('m-sumar',e.message,'mal');}
+}
+$('sumar').addEventListener('click',async()=>{
+  const id=$('busq').value;if(!id||!AVISO)return;
+  const o=opcionFinal();if(!o.titulo){msg('m-sumar','Falta el título.','mal');return;}
+  $('sumar').disabled=true;msg('m-sumar','Guardando…','');
+  try{
+    const j=await api('busquedas/sumar',{oportunidadId:id,opcion:o});
+    if(!j.ok)throw new Error(j.error==='opcion'?'Revisá los datos del aviso.':'No encontré esa búsqueda.');
+    localStorage.setItem('malek-ultima-busqueda',id);
+    const b=(BUSQ||[]).find(x=>x.id===id);if(b)b.opciones=j.total;
+    msg('m-sumar',`${j.nueva?'Sumado':'Actualizado'}. La búsqueda tiene ${j.total} opciones. Ya lo ve el cliente.`,'ok');
+  }catch(e){msg('m-sumar',e.message,'mal');}
+  $('sumar').disabled=false;
+});
+$('leer').addEventListener('click',async()=>{
+  const url=$('link').value.trim();if(!url)return;
+  $('leer').disabled=true;msg('m-link','Leyendo el aviso…','');
+  try{
+    const j=await api('busquedas/leer',{url});
+    if(!j.ok)throw new Error(j.error==='portal'?'Ese portal no está habilitado para pegar links. Usá el botón "Sumar a Malek".':j.error==='link'?'El link no es válido.':'El portal no dejó leer el aviso desde el sistema. Abrilo y tocá el botón "Sumar a Malek".');
+    mostrar(leer(j.html,j.url));
+  }catch(e){msg('m-link',e.message,'mal');}
+  $('leer').disabled=false;
+});
+
+/* ---------- datos que manda el botón ---------- */
+window.addEventListener('message',e=>{
+  const d=e.data;
+  if(!d||d.tipo!=='malek-aviso'||e.source!==window.opener||typeof d.html!=='string'||typeof d.url!=='string')return;
+  try{$('link').value=d.url;mostrar(leer(d.html,d.url));}catch(err){msg('m-link','No pude leer el aviso: '+err.message,'mal');}
+});
+if(window.opener){try{window.opener.postMessage('malek-listo','*');}catch(e){}}
+</script>
+</body>
+</html>

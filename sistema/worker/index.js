@@ -18,7 +18,7 @@ import { armarPanel } from './panel.js';
 import { googleConectar, googleVuelta, googleHerramienta, secretoLeer } from './google.js';
 import { notionHerramienta } from './notion.js';
 import { entrada } from './entrada.js';
-import { busquedaGet, busquedaPost } from './busqueda.js';
+import { busquedaGet, busquedaPost, busquedasLista, busquedaSumar, leerAviso } from './busqueda.js';
 import { agendaCliente, agendaVisita, agendaConfirmar, agendaCancelar, agendaInfo } from './agenda.js';
 
 const json = (data, status = 200, extra = {}) =>
@@ -266,6 +266,9 @@ export default {
         const w = path.match(/^\/api\/db\/(set|update|delete)$/);
         if (w) { const r = await dbWrite(env, w[1], body); return json(r, r.ok ? 200 : 404); }
         if (path === '/api/importar') return json(await importar(env, body));
+        if (path === '/api/busquedas/lista') return json(await busquedasLista(env));
+        if (path === '/api/busquedas/sumar') { const r = await busquedaSumar(env, body); return json(r, r.ok ? 200 : 400); }
+        if (path === '/api/busquedas/leer') { const r = await leerAviso(env, body); return json(r, r.ok ? 200 : 502); }
         if (path === '/api/yo') return json({ ok: true, email: u.email });
         if (path === '/api/google/estado') return json({ ok: true, conectado: !!(await secretoLeer(env, 'google_refresh')), configurado: !!env.GOOGLE_CLIENT_ID, notion: !!env.NOTION_TOKEN });
         if (path === '/api/mcp') {
