@@ -1,7 +1,7 @@
 /* v36 · Búsquedas: ficha compacta. Para llevar a idx.html:
    1) bqEstilos() va antes de drawerBusqueda.
    2) El bloque "opciones" reemplaza al anterior dentro de drawerBusqueda (desde "// opciones" hasta antes de historialEd).
-   3) "Qué busca" pasa de div a details plegado con resumen. */
+   3) "Qué busca" pasa de div a details plegado con resumen y suma el campo alquilerM2. */
 /* v36 · ficha de búsqueda compacta: tabla de opciones desplegables, filtros y visitas coordinadas */
 function bqEstilos(){
   if(document.getElementById('bq-css'))return;
@@ -25,6 +25,7 @@ function bqEstilos(){
 .bq-tit b,.bq-tit span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bq-usd{font-weight:700;font-size:13.5px;white-space:nowrap}
 .bq-est,.bq-vis{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.bq-vis .pill,.bq-est .pill{white-space:normal;line-height:1.3;padding:3px 9px}
 .bq-com{font-size:13px}
 .bq-det{padding:12px 14px 16px 50px;display:grid;gap:12px;background:var(--accent-soft)}
 .bq-resp{display:grid;gap:4px;padding:10px 12px;border-radius:10px;background:var(--surface)}
@@ -50,17 +51,25 @@ function bqEstilos(){
   ops.forEach(x=>{const p=pasaF(x);for(const k in cuenta)if(p[k])cuenta[k]++;});
   const FILTROS=[['todas','Activas'],['visita','Quiere visitar'],['coordinadas','Visitas coordinadas'],['gusta','Le gustan'],['visitadas','Visitadas'],['descarto','Descartadas']];
   const fmtD=f=>{const m=String(f||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]:'';};
-  const filas=ops.map((x,i)=>[x,i]).filter(([x])=>pasaF(x)[fil]).map(([x,i])=>{const id=String(x.id),r=b.respuestas[id]||{},nuevo=r.ts&&r.ts>visto;
+  // favoritas en el orden del cliente
+  const favs=ops.filter(x=>(b.respuestas[String(x.id)]||{}).estado==='gusta').map(x=>String(x.id));
+  const rk=(b.ranking||[]).map(String);favs.sort((p,q)=>{const a1=rk.indexOf(p),b1=rk.indexOf(q);return (a1<0?1e3:a1)-(b1<0?1e3:b1);});
+  const fv=x=>x.visitaFecha?x.visitaFecha+(x.visitaHora?' '+x.visitaHora:''):'';
+  const rentaDe=x=>{const alq=Number(x.alquilerEstimado)||(Number(c.alquilerM2)&&Number(x.m2Tot)?Number(c.alquilerM2)*Number(x.m2Tot):0);return alq&&typeof x.usd==='number'?(alq*12/x.usd*100).toFixed(1).replace('.',',')+'%':'';};
+  const orden=ops.map((x,i)=>[x,i]);if(fil==='gusta')orden.sort((p,q)=>favs.indexOf(String(p[0].id))-favs.indexOf(String(q[0].id)));
+  const filas=orden.filter(([x])=>pasaF(x)[fil]).map(([x,i])=>{const id=String(x.id),r=b.respuestas[id]||{},nuevo=r.ts&&r.ts>visto;
     const foto=x.fotos&&x.fotos.urls&&x.fotos.urls[0]?x.fotos.urls[0]:x.fotos&&x.fotos.path&&x.fotos.ids&&x.fotos.ids[0]?`https://imgar.zonapropcdn.com/avisos/${x.fotos.path}/360x266/${x.fotos.ids[0]}.jpg`:'';
     const cerr=['reservada','vendida','quitada'].includes(x.estadoAviso);
-    const visita=x.visitada?pill('green','Visitada '+fmtD(x.fechaVisita)):x.visitaFecha?pill('blue','Visita '+fmtD(x.visitaFecha)+(x.visitaHora?' '+x.visitaHora:'')):null;
+    const conf=x.visitaFecha&&r.confirmaFecha===fv(x)?r.confirmaVisita:null;
+    const visita=x.visitada?pill('green','Visitada '+fmtD(x.fechaVisita)):x.visitaFecha?pill(conf==='si'?'green':conf==='cambiar'?'amber':'blue','Visita '+fmtD(x.visitaFecha)+(x.visitaHora?' '+x.visitaHora:'')+(conf==='si'?' ✓':conf==='cambiar'?' · cambio':'')):null;
     const resumen=h('summary',{class:'bq-fila'+(nuevo?' nuevo':'')+(cerr?' cerr':'')},
       h('span',{class:'bq-n'},String(i+1)),
       foto?h('img',{src:foto,alt:'',loading:'lazy',referrerpolicy:'no-referrer'}):h('span',{class:'bq-sinfoto'}),
-      h('span',{class:'bq-tit'},h('b',null,x.titulo||'Sin título'),h('span',{class:'small muted'},[x.zona,x.portal].filter(Boolean).join(' · '))),
+      h('span',{class:'bq-tit'},h('b',null,x.titulo||'Sin título'),h('span',{class:'small muted'},[x.zona,x.portal,rentaDe(x)?'renta '+rentaDe(x):''].filter(Boolean).join(' · '))),
       h('span',{class:'bq-usd'},x.usd!=null&&x.usd!==''?'USD '+Number(x.usd).toLocaleString('es-AR'):'—'),
       h('span',{class:'bq-m2 small'},x.m2Tot?x.m2Tot+' m²':'—'),
-      h('span',{class:'bq-est'},r.estado?pill(BQ_EST_CLS[r.estado],BQ_EST[r.estado]):h('span',{class:'small muted'},'Sin marcar'),
+      h('span',{class:'bq-est'},r.estado==='gusta'?pill('blue','Le gusta · #'+(favs.indexOf(id)+1)):r.estado?pill(BQ_EST_CLS[r.estado],BQ_EST[r.estado]):h('span',{class:'small muted'},'Sin marcar'),
+        r.pedidoVisita&&!x.visitaFecha?pill('amber','Pidió visita'):null,
         r.comentarioPre||r.comentarioPost?h('span',{class:'bq-com',title:'Tiene comentario'},'💬'):null,
         r.puntaje?h('span',{class:'small'},' '+r.puntaje+'★'):null),
       h('span',{class:'bq-vis'},visita,cerr?pill('',BQ_AVISO[x.estadoAviso]):null,nuevo?pill('red','Nuevo'):null));
@@ -69,6 +78,9 @@ function bqEstilos(){
     if(r.comentarioPre)resp.push(h('div',{class:'small'},h('b',null,'Comentó: '),'“'+r.comentarioPre+'”'));
     if(r.puntaje)resp.push(h('div',{class:'small'},h('b',null,'Visita: '),'★'.repeat(r.puntaje)+'☆'.repeat(5-r.puntaje)+(r.sigue===true?' · sigue en carrera':r.sigue===false?' · la deja':'')));
     if(r.comentarioPost)resp.push(h('div',{class:'small'},h('b',null,'Después de la visita: '),'“'+r.comentarioPost+'”'));
+    if(r.pedidoVisita)resp.push(h('div',{class:'small'},h('b',null,'Cuándo puede visitar: '),r.pedidoVisita));
+    if(conf==='si')resp.push(h('div',{class:'small'},h('b',null,'Confirmó la visita '),fmtD(x.visitaFecha)+(x.visitaHora?' '+x.visitaHora:'')));
+    if(conf==='cambiar')resp.push(h('div',{class:'small'},h('b',null,'Pide cambiar la visita'),r.cambioVisita?': '+r.cambioVisita:''));
     const cuerpo=h('div',{class:'bq-det'},
       resp.length?h('div',{class:'bq-resp'},...resp):null,
       h('div',{class:'fields'},
@@ -79,6 +91,7 @@ function bqEstilos(){
         F('Visitada',h('div',{class:'row',style:'gap:8px;align-items:center;justify-content:flex-start;min-height:40px'},
           h('input',{type:'checkbox',id:'bq-vi-'+id,style:'width:18px;height:18px;flex:none',checked:!!x.visitada,onchange:e=>{setOp(id,{visitada:e.target.checked,fechaVisita:e.target.checked?(x.fechaVisita||x.visitaFecha||today()):null});renderDrawer(true);}}),
           x.visitada?h('input',{type:'date',id:'bq-vf-'+id,value:x.fechaVisita||'',onchange:e=>setOp(id,{fechaVisita:e.target.value||null})}):null)),
+        F('Alquiler estimado (USD/mes)',h('input',{type:'number',id:'bq-al-'+id,min:0,value:x.alquilerEstimado??'',placeholder:c.alquilerM2&&x.m2Tot?'Ref. '+Math.round(c.alquilerM2*x.m2Tot):'Para calcular la renta',onchange:e=>{setOp(id,{alquilerEstimado:e.target.value===''?null:Number(e.target.value)});renderDrawer(true);}})),
         F('Mi comentario para el cliente',h('textarea',{id:'bq-cj-'+id,rows:2,placeholder:'Lo que te parece de esta opción. Lo ve el cliente.',onchange:e=>setOp(id,{comentarioJaco:e.target.value.trim()})},x.comentarioJaco||''),'full'),
         F('Nota privada (no la ve el cliente)',h('textarea',{id:'bq-np-'+id,rows:2,onchange:e=>setOp(id,{notaPrivada:e.target.value})},x.notaPrivada||''),'full')),
       h('div',{class:'row',style:'gap:8px;justify-content:space-between;flex-wrap:wrap'},

@@ -7,7 +7,7 @@ import { todos, poner, registrar, hoyBA } from './entrada.js';
 const ESTADOS = ['gusta', 'visita', 'descarto'];
 const VISIBLES = ['id', 'titulo', 'zona', 'usd', 'expensas', 'm2Tot', 'm2Cub', 'antiguedad', 'ubicacion', 'descripcion',
   'aTenerEnCuenta', 'fotos', 'estadoAviso', 'visitada', 'fechaVisita', 'ambientes', 'dormitorios', 'banos', 'cochera',
-  'visitaFecha', 'visitaHora', 'comentarioJaco'];
+  'visitaFecha', 'visitaHora', 'comentarioJaco', 'alquilerEstimado'];
 const sinId = ({ id, ...resto }) => resto;
 const texto = (v, max) => String(v == null ? '' : v).replace(/\s+$/g, '').slice(0, max);
 
@@ -43,6 +43,7 @@ function publica(o, persona) {
     criterios: b.criterios || {},
     opciones,
     respuestas,
+    ranking: (b.ranking || []).map(String).filter((k) => ids.has(k)),
     actualizado: o.actualizado || null,
   };
 }
@@ -59,6 +60,14 @@ export async function busquedaPost(env, slug, b, ip) {
   const o = await buscar(env, slug);
   if (!o) return { ok: false, error: 'no-encontrada', status: 404 };
   const bq = o.busqueda;
+  // orden de favoritas del cliente: lista de ids, la primera es la que más le gusta
+  if (Array.isArray(b.ranking) && !b.opcionId) {
+    const validas = new Set((bq.opciones || []).filter((x) => !x.oculta).map((x) => String(x.id)));
+    const ranking = [...new Set(b.ranking.map(String))].filter((k) => validas.has(k)).slice(0, 40);
+    if (JSON.stringify(ranking) === JSON.stringify(bq.ranking || [])) return { ok: true, sinCambios: true, ranking };
+    await guardarCambio(env, o, { ...bq, ranking }, 'ordenó sus favoritas', '');
+    return { ok: true, ranking };
+  }
   const id = String(b.opcionId || '');
   const op = (bq.opciones || []).find((x) => String(x.id) === id && !x.oculta);
   if (!op) return { ok: false, error: 'opcion', status: 400 };
@@ -99,21 +108,40 @@ export async function busquedaPost(env, slug, b, ip) {
     if (s !== (prev.sigue ?? null)) cambios.push(s === true ? 'dijo que sigue en carrera' : s === false ? 'sacó de carrera' : 'quitó si sigue en carrera');
     r.sigue = s;
   }
+  if ('pedidoVisita' in b) {
+    r.pedidoVisita = texto(b.pedidoVisita, 300);
+    if (r.pedidoVisita !== (prev.pedidoVisita || '')) cambios.push(r.pedidoVisita ? 'pidió visita (' + r.pedidoVisita + ') para' : 'borró su pedido de visita de');
+  }
+  if ('confirmaVisita' in b) {
+    if (!op.visitaFecha) return { ok: false, error: 'sin-visita', status: 400 };
+    const c = b.confirmaVisita == null || b.confirmaVisita === '' ? null : String(b.confirmaVisita);
+    if (c !== null && !['si', 'cambiar'].includes(c)) return { ok: false, error: 'confirma', status: 400 };
+    const nota = texto(b.cambioVisita, 300);
+    if (c !== (prev.confirmaVisita ?? null) || prev.confirmaFecha !== op.visitaFecha || nota !== (prev.cambioVisita || ''))
+      cambios.push(c === 'si' ? 'confirmó la visita a' : c === 'cambiar' ? 'pidió cambiar la visita' + (nota ? ' (' + nota + ')' : '') + ' a' : 'quitó su confirmación de visita a');
+    r.confirmaVisita = c;
+    r.confirmaFecha = c ? op.visitaFecha + (op.visitaHora ? ' ' + op.visitaHora : '') : null;
+    r.cambioVisita = c === 'cambiar' ? nota : '';
+  }
   if (!cambios.length) return { ok: true, sinCambios: true, respuesta: prev };
 
   r.ts = new Date().toISOString();
+  await guardarCambio(env, o, { ...bq, respuestas: { ...(bq.respuestas || {}), [id]: r } }, cambios.join(', '), op.titulo || op.zona || 'una opción');
+  return { ok: true, respuesta: r };
+}
+
+// guarda la búsqueda, pasa el próximo contacto a hoy y anota el cambio en el registro
+async function guardarCambio(env, o, bq, que, titulo) {
   const hoy = hoyBA();
-  const nueva = {
+  const prevTs = new Date().toISOString();
+  await poner(env, 'oportunidades', o.id, {
     ...sinId(o),
-    busqueda: { ...bq, respuestas: { ...(bq.respuestas || {}), [id]: r }, cambiosSinVer: (bq.cambiosSinVer || 0) + 1 },
+    busqueda: { ...bq, cambiosSinVer: (o.busqueda.cambiosSinVer || 0) + 1, ultimoCambioTs: prevTs },
     fecha: hoy, proximo: 'Revisar cambios en la búsqueda', esperaTercero: false, actualizado: hoy,
-  };
-  await poner(env, 'oportunidades', o.id, nueva);
+  });
   const per = o.personaId ? await env.DB.prepare("SELECT data FROM docs WHERE col='personas' AND id=? AND del=0").bind(o.personaId).first() : null;
   const nom = per ? String(JSON.parse(per.data).nombre || '').trim().split(/\s+/)[0] : 'El cliente';
-  const titulo = op.titulo || op.zona || 'una opción';
-  await registrar(env, 'busqueda', `${nom || 'El cliente'} ${cambios.join(', ')}: ${titulo}`, { oportunidadId: o.id, personaId: o.personaId || null });
-  return { ok: true, respuesta: r };
+  await registrar(env, 'busqueda', `${nom || 'El cliente'} ${que}${titulo ? ': ' + titulo : ''}`, { oportunidadId: o.id, personaId: o.personaId || null });
 }
 
 // ---------- Sumar avisos desde el botón "Sumar a Malek" (sistema.malek.com.ar/sumar.html) ----------

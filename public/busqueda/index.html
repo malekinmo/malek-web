@@ -250,6 +250,46 @@ body.lock{overflow:hidden}
 .toast.on{opacity:1;transform:translateX(-50%)}
 .toast.err{background:#B3261E}
 .estado-carga{padding:60px 16px;text-align:center;color:var(--gris)}
+/* ranking de favoritas */
+.rk-ayuda{margin:0 0 12px;color:var(--gris);font-size:14px}
+.rk{background:var(--blanco);border:1px solid var(--borde);border-radius:16px;overflow:hidden}
+.rk-f{display:grid;grid-template-columns:56px 96px minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--borde)}
+.rk-f:last-child{border-bottom:0}
+.rk-p{font-size:30px;font-weight:700;color:var(--celeste);text-align:center;line-height:1}
+.rk-f:first-child .rk-p{color:var(--negro)}
+.rk-f .f{width:96px;height:68px;border-radius:10px;overflow:hidden;background:var(--borde)}
+.rk-f .f img{width:100%;height:100%;object-fit:cover;display:block}
+.rk-f .t{border:0;background:none;text-align:left;padding:0}
+.rk-f .t b{display:block;font-weight:500;font-size:15px}
+.rk-f .t small{display:block;color:var(--gris);font-size:13px}
+.rk-f .p{font-weight:700;white-space:nowrap}
+.rk-b{display:flex;gap:6px}
+.rk-b button{width:40px;height:40px;border-radius:10px;border:1px solid var(--gris2);background:var(--blanco);font-size:16px}
+.rk-b button:disabled{opacity:.3;cursor:default}
+@media(max-width:600px){.rk-f{grid-template-columns:40px 64px minmax(0,1fr) auto;padding:10px}.rk-f .f{width:64px;height:52px}.rk-f .p{display:none}.rk-p{font-size:24px}}
+.top-rk{position:absolute;right:10px;bottom:10px;background:var(--negro);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+/* renta */
+.renta{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:500;color:var(--negro);margin-top:4px}
+.renta b{display:inline!important;font-size:inherit!important;color:var(--celeste-osc);font-weight:700}
+.rent-box{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--borde);border:1px solid var(--borde);border-radius:14px;overflow:hidden;margin-top:12px}
+.rent-box div{background:var(--tinte);padding:10px 12px}
+.rent-box small{display:block;color:var(--celeste-osc);font-size:12.5px}
+.rent-box span{font-weight:700;font-size:17px}
+.rent-nota{color:var(--gris);font-size:12.5px;margin:6px 0 0}
+@media(max-width:600px){.rent-box{grid-template-columns:1fr 1fr}}
+/* visitas: pedir y confirmar */
+.chips-op{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.chips-op button{min-height:38px;border-radius:99px;border:1px solid var(--gris2);background:var(--blanco);padding:4px 14px;font-size:14px}
+.chips-op button[aria-pressed=true]{background:var(--negro);color:var(--hueso);border-color:var(--negro)}
+.opc{color:var(--gris);font-weight:300;font-size:14px}
+.vis-box .acc-v{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.vis-box .acc-v button{margin-left:0}
+.vis-box .acc-v button.si{background:var(--celeste);border-color:var(--celeste);color:#fff}
+.vis-box .ok{color:var(--celeste);font-weight:700}
+.camb{margin-top:10px;display:none}.camb.on{display:block}
+.camb textarea{width:100%;min-height:60px;border-radius:10px;border:1px solid #444;background:#151515;color:var(--hueso);padding:8px 10px;font:inherit;font-size:15px}
+.camb .listo{background:var(--celeste)}
+.vconf{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--celeste-osc)}
 </style>
 </head>
 <body>
@@ -340,8 +380,26 @@ const fmtF=f=>{const d=fecha(f);return d?`${d.getDate()}/${d.getMonth()+1}`:esc(
 const fmtLargo=f=>{const d=fecha(f);return d?`${DIAS[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]}`:'';};
 const fmtCorto=f=>{const d=fecha(f);return d?`${DIAS[d.getDay()].slice(0,3)} ${d.getDate()}/${d.getMonth()+1}`:'';};
 const visitaPend=o=>!!o.visitaFecha&&!o.visitada;
+const fechaVisita=o=>o.visitaFecha+(o.visitaHora?' '+o.visitaHora:'');
+const confirmada=(o,s)=>s&&s.confirmaVisita==='si'&&s.confirmaFecha===fechaVisita(o);
+const pideCambio=(o,s)=>s&&s.confirmaVisita==='cambiar'&&s.confirmaFecha===fechaVisita(o);
+// renta: alquiler estimado de la opción, o el alquiler de referencia por m² de la búsqueda
+function renta(o){
+  const precio=typeof o.usd==='number'?o.usd:null;
+  const alq=Number(o.alquilerEstimado)||(Number(CRIT.alquilerM2)&&Number(o.m2Tot)?Math.round(Number(CRIT.alquilerM2)*Number(o.m2Tot)):0);
+  if(!precio||!alq)return null;
+  return {alq,pct:alq*12/precio*100,m2:o.m2Tot?Math.round(precio/Number(o.m2Tot)):null};
+}
+const pct=n=>n.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
+// favoritas en el orden que eligió el cliente; las nuevas van al final
+function favoritas(){
+  const gus=OPS.map((o,i)=>({o,n:i+1})).filter(({o})=>(R[String(o.id)]||{}).estado==='gusta');
+  const pos=id=>{const k=RANK.indexOf(String(id));return k<0?1e3:k;};
+  return gus.sort((a,b)=>pos(a.o.id)-pos(b.o.id)||a.n-b.n);
+}
+const puesto=id=>{const k=favoritas().findIndex(x=>String(x.o.id)===String(id));return k<0?0:k+1;};
 
-let OPS=[],R={},filtro='todas',abierta=-1,nombre='',NUEVAS=new Set();
+let OPS=[],R={},RANK=[],CRIT={},filtro='todas',abierta=-1,nombre='',NUEVAS=new Set();
 let vista='grid';try{vista=localStorage.getItem('malek-bq-vista')==='lista'?'lista':'grid';}catch(e){}
 
 function toast(t,err){const el=$('toast');el.textContent=t;el.className='toast on'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='toast',2200);}
@@ -374,9 +432,10 @@ function pasa(o,f){
   if(f==='visita')return s.estado==='visita'||visitaPend(o);
   return s.estado===f;
 }
+function lineaRenta(o){const r=renta(o);return r?`<span class="renta">Renta est. <b>${pct(r.pct)}</b>${r.m2?' · USD '+nf(r.m2)+'/m²':''}</span>`:'';}
 function chipVisita(o){
   if(o.visitada)return `<span class="chip-v ok">Visitada${o.fechaVisita?' el '+fmtF(o.fechaVisita):''}</span>`;
-  if(o.visitaFecha)return `<span class="chip-v">Visita ${esc(fmtCorto(o.visitaFecha))}${o.visitaHora?' · '+esc(o.visitaHora)+' h':''}</span>`;
+  if(o.visitaFecha){const s=R[String(o.id)]||{};return `<span class="chip-v${confirmada(o,s)?' ok':''}">Visita ${esc(fmtCorto(o.visitaFecha))}${o.visitaHora?' · '+esc(o.visitaHora)+' h':''}${confirmada(o,s)?' · confirmada':pideCambio(o,s)?' · pediste cambiarla':''}</span>`;}
   return '';
 }
 function pintarTabs(){
@@ -390,10 +449,10 @@ function pintarGrid(L){
       <div class="ph">${f[0]?`<img src="${img(o,f[0],'720x532')}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}
         <span class="tag">Opción ${n}</span>${NUEVAS.has(String(o.id))?'<span class="nueva">Nueva</span>':''}
         ${f.length?`<span class="cnt">${f.length} fotos</span>`:''}<span class="est">${s.estado?ET[s.estado]:''}</span>
-        ${c?`<span class="cerr-tag">${CERR[o.estadoAviso]}</span>`:''}</div>
+        ${c?`<span class="cerr-tag">${CERR[o.estadoAviso]}</span>`:''}${s.estado==='gusta'&&!c?`<span class="top-rk">Tu #${puesto(o.id)}</span>`:''}</div>
       <div class="inf"><div class="usd">${usd(o)}</div><div class="exp">${exp(o)}</div>
         <h3>${esc(o.titulo)}</h3><div class="mini">${[o.zona,o.antiguedad].filter(Boolean).map(esc).join(' · ')}</div>
-        ${chipVisita(o)}</div>
+        ${lineaRenta(o)}${chipVisita(o)}</div>
     </button>`}).join('')}</div>`;
 }
 function pintarLista(L){
@@ -403,10 +462,10 @@ function pintarLista(L){
       <span class="n">${n}</span>
       <span class="f">${f[0]?`<img src="${img(o,f[0],'360x266')}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>
       <span class="t"><b>${esc(o.titulo)}</b><small>${esc(o.zona||'')}</small></span>
-      <span class="p"><b>${usd(o)}</b><small>${exp(o)}</small></span>
+      <span class="p"><b>${usd(o)}</b><small>${exp(o)}</small>${lineaRenta(o)}</span>
       <span class="m">${o.m2Tot?esc(o.m2Tot)+' m²':'—'}</span>
       <span class="m ant">${esc(o.antiguedad||'—')}</span>
-      <span class="e">${s.estado?`<span class="pill ${s.estado}">${ET[s.estado]}</span>`:''}${NUEVAS.has(String(o.id))?'<span class="pill nueva">Nueva</span>':''}
+      <span class="e">${s.estado?`<span class="pill ${s.estado}">${s.estado==='gusta'?'Tu #'+puesto(o.id):ET[s.estado]}</span>`:''}${NUEVAS.has(String(o.id))?'<span class="pill nueva">Nueva</span>':''}
         ${c?`<span class="pill">${CERR[o.estadoAviso]}</span>`:''}${chipVisita(o)}</span>
     </button>`}).join('')}</div>`;
 }
@@ -420,14 +479,33 @@ function pintarVisitas(){
       <div class="vfecha"><small>${DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MESES[d.getMonth()].slice(0,3)}</small></div>
       <div class="vinfo"><span class="h">${o.visitaHora?esc(o.visitaHora)+' h':'Horario a confirmar'}</span>
         <h3>Opción ${n} · ${esc(o.titulo)}</h3><span class="z">${esc(o.zona||'')}</span>
-        <div class="vacc"><button type="button" class="p" data-ver="${n-1}">Ver opción</button><button type="button" data-ics="${n-1}">Agendar</button></div></div>
+        ${confirmada(o,R[String(o.id)])?'<span class="vconf">Confirmaste esta visita</span>':pideCambio(o,R[String(o.id)])?'<span class="vconf">Pediste cambiarla</span>':''}
+        <div class="vacc"><button type="button" class="p" data-ver="${n-1}">${confirmada(o,R[String(o.id)])?'Ver opción':'Ver y confirmar'}</button><button type="button" data-ics="${n-1}">Agendar</button></div></div>
     </div>`;}).join('');
   return V.length;
+}
+function pintarRanking(F){
+  return `<p class="rk-ayuda">Ordená tus favoritas con las flechas. La número 1 es la que más te gusta.</p>
+  <div class="rk">${F.map(({o,n},k)=>{const f=fotos(o);
+    return `<div class="rk-f"><span class="rk-p">${k+1}</span>
+      <span class="f">${f[0]?`<img src="${img(o,f[0],'360x266')}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>
+      <button type="button" class="t" data-i="${n-1}"><b>${esc(o.titulo)}</b><small>Opción ${n} · ${esc(o.zona||'')}</small>${lineaRenta(o)}</button>
+      <span class="p">${usd(o)}</span>
+      <span class="rk-b"><button type="button" data-rk="${k}" data-d="-1" aria-label="Subir" ${k===0?'disabled':''}>↑</button><button type="button" data-rk="${k}" data-d="1" aria-label="Bajar" ${k===F.length-1?'disabled':''}>↓</button></span>
+    </div>`;}).join('')}</div>`;
+}
+async function moverRank(k,d){
+  const ids=favoritas().map(x=>String(x.o.id));const j=k+d;if(j<0||j>=ids.length)return;
+  [ids[k],ids[j]]=[ids[j],ids[k]];const antes=RANK;RANK=ids;pintar();
+  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ranking:ids})});
+    const x=await r.json().catch(()=>({}));if(!r.ok||!x.ok)throw new Error(x.error||'error');toast('Orden guardado');}
+  catch(e){RANK=antes;pintar();toast('No se pudo guardar el orden. Probá de nuevo.',true);}
 }
 function pintar(){
   const L=lista().filter(x=>pasa(x.o));
   pintarTabs();
-  cont.innerHTML=L.length?(vista==='lista'?pintarLista(L):pintarGrid(L)):'';
+  const F=filtro==='gusta'?favoritas().filter(x=>!cerrada(x.o)):[];
+  cont.innerHTML=F.length?pintarRanking(F):L.length?(vista==='lista'?pintarLista(L):pintarGrid(L)):'';
   $('vacio').style.display=L.length?'none':'block';
   const nv=pintarVisitas();
   const c={gusta:0,visita:0,descarto:0};Object.values(R).forEach(s=>{if(c[s.estado]!=null)c[s.estado]++;});
@@ -472,14 +550,21 @@ function pintarPanel(mantenerScroll){
   const larga=(o.descripcion||'').length>420;
   const d=o.visitaFecha?fecha(o.visitaFecha):null;
   pbody.innerHTML=`
-    ${visitaPend(o)&&d?`<div class="vis-box"><div class="vfecha"><small>${DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MESES[d.getMonth()].slice(0,3)}</small></div>
-      <div><p><b>Visita coordinada</b></p><p class="s">${esc(fmtLargo(o.visitaFecha))}${o.visitaHora?', '+esc(o.visitaHora)+' h':''}</p></div>
-      <button type="button" data-ics="${abierta}">Agendar</button></div>`:''}
+    ${visitaPend(o)&&d?`<div class="vis-box" style="flex-wrap:wrap"><div class="vfecha"><small>${DIAS[d.getDay()].slice(0,3)}</small><b>${d.getDate()}</b><small>${MESES[d.getMonth()].slice(0,3)}</small></div>
+      <div><p><b>Visita coordinada</b></p><p class="s">${esc(fmtLargo(o.visitaFecha))}${o.visitaHora?', '+esc(o.visitaHora)+' h':''}</p>
+        ${confirmada(o,s)?'<p class="ok">Confirmada. ¡Nos vemos!</p>':pideCambio(o,s)?`<p class="s">Pediste cambiarla${s.cambioVisita?': '+esc(s.cambioVisita):''}. Te escribo para coordinar.</p>`:''}</div>
+      <div class="acc-v">${confirmada(o,s)?'':'<button type="button" class="si" data-cv="si">Confirmo</button>'}
+        <button type="button" data-cv="cambiar">${pideCambio(o,s)?'Cambiar el pedido':'Necesito cambiarla'}</button><button type="button" data-ics="${abierta}">Agendar</button></div>
+      <div class="camb" style="flex-basis:100%"><textarea id="ccambio" placeholder="¿Qué día y horario te queda mejor?">${esc(s.cambioVisita||'')}</textarea>
+        <button type="button" class="listo" data-g="cambio">Enviar pedido</button></div></div>`:''}
     ${f.length?`<div class="fgrid">${f.slice(0,5).map((fid,j)=>`<button type="button" data-j="${j}" aria-label="Ver foto ${j+1}"><img src="${img(o,fid,'720x532')}" alt="" referrerpolicy="no-referrer">${j===4&&f.length>5?`<span class="mas">+${f.length-5} fotos</span>`:''}</button>`).join('')}</div>`:''}
     <div class="dcab"><div><h2>${esc(o.titulo)}</h2><div class="z">${esc(o.zona||'')}${f.length?' · '+f.length+' fotos':''}</div></div>
       <div><div class="usd">${usd(o)}</div><div class="exp">${exp(o)}</div></div></div>
     ${cerrada(o)?`<p class="aviso-c">${CERR[o.estadoAviso]}: esta opción ya no está disponible.</p>`:''}
     <div class="datos">${datos.join('')}</div>
+    ${(()=>{const r=renta(o);return r?`<div class="rent-box"><div><small>Alquiler estimado</small><span>USD ${nf(r.alq)}/mes</span></div>
+      <div><small>Renta bruta anual</small><span>${pct(r.pct)}</span></div><div><small>Precio por m²</small><span>${r.m2?'USD '+nf(r.m2):'—'}</span></div></div>
+      <p class="rent-nota">Estimado con alquileres publicados en la zona para unidades de tamaño parecido. No descuenta gastos, impuestos ni meses sin alquilar.</p>`:'';})()}
     ${o.comentarioJaco?`<div class="mio"><span class="av">J</span><div><small>Lo que pienso de esta opción</small><p>${esc(o.comentarioJaco)}</p></div></div>`:''}
     ${o.descripcion?`<p class="txt${larga?' corto':''}" id="desc">${esc(o.descripcion)}</p>${larga?'<button type="button" class="mas-txt" data-mas="1">Leer todo</button>':''}`:''}
     ${o.aTenerEnCuenta?`<p class="ojo"><b>A tener en cuenta:</b> ${esc(o.aTenerEnCuenta)}</p>`:''}
@@ -497,6 +582,12 @@ function pintarPanel(mantenerScroll){
       <button type="button" class="b-visita" data-a="visita">Quiero visitarla</button>
       <button type="button" class="b-descarto" data-a="descarto">La descarto</button>
     </div>
+    ${s.estado==='visita'&&!o.visitaFecha&&!o.visitada?`<div class="bloq">
+      <p class="q">¿Cuándo te queda bien? <span class="opc">Opcional</span></p>
+      <div class="chips-op">${['Días de semana','Fin de semana','Por la mañana','Por la tarde','Después de las 18 h'].map(x=>`<button type="button" data-pv="${x}" aria-pressed="${(s.pedidoVisita||'').includes(x)}">${x}</button>`).join('')}</div>
+      <textarea id="cpv" placeholder="Por ejemplo: martes o jueves después de las 17">${esc((s.pedidoVisita||'').split(' · ').filter(x=>!['Días de semana','Fin de semana','Por la mañana','Por la tarde','Después de las 18 h'].includes(x)).join(' · '))}</textarea>
+      <button type="button" class="listo" data-g="pv">${s.pedidoVisita?'Actualizar':'Enviar'}</button>
+    </div>`:''}
     <div class="mot${s.estado==='descarto'?' on':''}">
       <p>¿Por qué la descartás?</p>
       <div class="op">${MOT.map(m=>`<button type="button" aria-pressed="${(s.motivos||[]).includes(m)}">${m}</button>`).join('')}</div>
@@ -523,7 +614,8 @@ function lbOpen(j){const o=OPS[abierta];
 function lbN(){const o=OPS[abierta];const j=Math.round(lbs.scrollLeft/Math.max(1,lbs.clientWidth));$('lbn').textContent=`Foto ${j+1} de ${fotos(o).length}`;}
 function lbGo(d){lbs.scrollBy({left:d*lbs.clientWidth,behavior:'smooth'});}
 
-cont.addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)abrir(+c.dataset.i);});
+cont.addEventListener('click',e=>{const m=e.target.closest('[data-rk]');if(m){moverRank(+m.dataset.rk,+m.dataset.d);return;}
+  const c=e.target.closest('[data-i]');if(c)abrir(+c.dataset.i);});
 $('vlist').addEventListener('click',e=>{const v=e.target.closest('[data-ver]');if(v){abrir(+v.dataset.ver);return;}
   const k=e.target.closest('[data-ics]');if(k){const i=+k.dataset.ics;ics(OPS[i],i+1);}});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.f;pintar();});
@@ -533,6 +625,8 @@ pbody.addEventListener('click',e=>{
   const o=OPS[abierta],id=String(o.id),s=R[id]||{};
   const f=e.target.closest('.fgrid button');if(f){lbOpen(+f.dataset.j);return;}
   const k=e.target.closest('[data-ics]');if(k){ics(o,abierta+1);return;}
+  const cv=e.target.closest('[data-cv]');if(cv){if(cv.dataset.cv==='si'){guardar(id,{confirmaVisita:'si'});}else{const c=pbody.querySelector('.camb');c.classList.toggle('on');if(c.classList.contains('on'))$('ccambio').focus();}return;}
+  const pv=e.target.closest('[data-pv]');if(pv){pv.setAttribute('aria-pressed',pv.getAttribute('aria-pressed')==='true'?'false':'true');return;}
   if(e.target.closest('[data-mas]')){$('desc').classList.remove('corto');e.target.remove();return;}
   const a=e.target.closest('.acc button');
   if(a){const v=a.dataset.a;
@@ -544,6 +638,9 @@ pbody.addEventListener('click',e=>{
   const g=e.target.closest('[data-g]');if(!g)return;
   if(g.dataset.g==='desc'){guardar(id,{estado:'descarto',motivos:[...pbody.querySelectorAll('.mot .op button[aria-pressed=true]')].map(b=>b.textContent)});return;}
   if(g.dataset.g==='pre'){guardar(id,{comentarioPre:$('cpre').value.trim()});return;}
+  if(g.dataset.g==='cambio'){guardar(id,{confirmaVisita:'cambiar',cambioVisita:$('ccambio').value.trim()});return;}
+  if(g.dataset.g==='pv'){const t=[...pbody.querySelectorAll('[data-pv][aria-pressed=true]')].map(b=>b.dataset.pv);const x=$('cpv').value.trim();if(x)t.push(x);
+    guardar(id,{pedidoVisita:t.join(' · ')});return;}
   if(g.dataset.g==='post'){const ch={comentarioPost:$('cpost').value.trim()};
     const pv=pbody.querySelector('.stars').dataset.v;if(pv)ch.puntaje=+pv;
     const sv=pbody.querySelector('.sino').dataset.v;if(sv)ch.sigue=sv==='si';
@@ -583,7 +680,7 @@ async function cargar(){
     const r=await fetch(API,{headers:{accept:'application/json'}});
     const j=await r.json();
     if(!r.ok||!j.ok)throw new Error(j.error||'error');
-    OPS=j.opciones||[];R=j.respuestas||{};nombre=j.nombre||'';
+    OPS=j.opciones||[];R=j.respuestas||{};RANK=(j.ranking||[]).map(String);nombre=j.nombre||'';CRIT=j.criterios||{};
     $('hola').innerHTML=`<span class="br">Hola${nombre?', '+esc(nombre):''}</span>`;
     const c=j.criterios||{};
     $('crit').textContent=c.texto||'';
