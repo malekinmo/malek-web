@@ -289,6 +289,32 @@ body.lock{overflow:hidden}
 .camb{margin-top:10px;display:none}.camb.on{display:block}
 .camb textarea{width:100%;min-height:60px;border-radius:10px;border:1px solid #444;background:#151515;color:var(--hueso);padding:8px 10px;font:inherit;font-size:15px}
 .camb .listo{background:var(--celeste)}
+.rk-sep{padding:8px 14px;background:var(--hueso);color:var(--gris);font-size:12.5px;font-weight:500;border-bottom:1px solid var(--borde)}
+.rk-v{display:inline-block;margin-top:3px;font-size:12px;font-weight:700;color:var(--celeste-osc)}
+/* tabla comparativa */
+.cmp-sel{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.cmp-sel small{color:var(--gris);font-size:13px;margin-right:4px}
+.cmp-sel button{min-height:36px;border-radius:99px;border:1px solid var(--gris2);background:var(--blanco);padding:4px 12px;font-size:13.5px}
+.cmp-sel button[aria-pressed=true]{background:var(--celeste);border-color:var(--celeste);color:#fff}
+.cmp-wrap{overflow-x:auto;background:var(--blanco);border:1px solid var(--borde);border-radius:16px;-webkit-overflow-scrolling:touch}
+.cmp{border-collapse:separate;border-spacing:0;min-width:100%;font-size:14px}
+.cmp{table-layout:fixed}
+.cmp th,.cmp td{padding:10px 14px;border-bottom:1px solid var(--borde);text-align:left;vertical-align:top;width:220px;min-width:220px;max-width:220px}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp th[scope=row]{position:sticky;left:0;z-index:1;background:var(--hueso);width:130px;min-width:130px;max-width:130px;font-weight:500;color:var(--gris);font-size:13px;border-right:1px solid var(--borde)}
+.cmp thead th{background:var(--blanco)}
+.cmp thead th:first-child{position:sticky;left:0;z-index:2;background:var(--hueso);border-right:1px solid var(--borde)}
+.cmp .cf{display:block;width:100%;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--borde);border:0;padding:0;margin-bottom:8px}
+.cmp .cf img{width:100%;height:100%;object-fit:cover;display:block}
+.cmp .cn{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12.5px;color:var(--celeste-osc);font-weight:700}
+.cmp .cn button{border:0;background:none;color:var(--gris);font-size:18px;line-height:1;padding:2px 4px}
+.cmp .ct{display:block;font-weight:500;font-size:14.5px;line-height:1.3;margin-top:4px;color:var(--negro);text-align:left;border:0;background:none;padding:0}
+.cmp td.mejor{color:var(--celeste-osc);font-weight:700}
+.cmp td.mejor::after{content:' ●';font-size:9px;vertical-align:middle}
+.cmp-nota{color:var(--gris);font-size:12.5px;margin:8px 0 0}
+.b-cmp{width:100%;margin-top:10px;min-height:44px;border-radius:12px;border:1px dashed var(--gris2);background:transparent;font-size:14.5px}
+.b-cmp[aria-pressed=true]{border-style:solid;border-color:var(--celeste);color:var(--celeste-osc);background:var(--tinte)}
+@media(max-width:600px){.cmp th,.cmp td{width:160px;min-width:160px;max-width:160px;padding:8px 10px}.cmp th[scope=row],.cmp thead th:first-child{width:96px;min-width:96px;max-width:96px}}
 .vconf{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--celeste-osc)}
 </style>
 </head>
@@ -361,7 +387,7 @@ const WA='5491122540182';
 const MOT=['Precio','Expensas','Muy chico','Ubicación','Estado','No me gusta','Poca luz'];
 const ET={gusta:'Me gusta',visita:'Para visitar',descarto:'Descartada'};
 const CERR={reservada:'Reservada',vendida:'Vendida',quitada:'Ya no está'};
-const TABS=[['todas','Todas'],['gusta','Me gustan'],['visita','Para visitar'],['visitadas','Visitadas'],['descarto','Descartadas']];
+const TABS=[['todas','Todas'],['gusta','Me gustan'],['visita','Para visitar'],['visitadas','Visitadas'],['descarto','Descartadas'],['comparar','Tabla comparativa']];
 const DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -391,15 +417,28 @@ function renta(o){
   return {alq,pct:alq*12/precio*100,m2:o.m2Tot?Math.round(precio/Number(o.m2Tot)):null};
 }
 const pct=n=>n.toLocaleString('es-AR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';
-// favoritas en el orden que eligió el cliente; las nuevas van al final
+// "Quiero visitarla" también es "me gusta", y le gusta más que las que no quiere visitar
+const leGusta=o=>{const e=(R[String(o.id)]||{}).estado;return e==='gusta'||e==='visita';};
+const grupo=o=>(R[String(o.id)]||{}).estado==='visita'?0:1;
+// favoritas en el orden que eligió el cliente: primero las que quiere visitar; las nuevas van al final de su grupo
 function favoritas(){
-  const gus=OPS.map((o,i)=>({o,n:i+1})).filter(({o})=>(R[String(o.id)]||{}).estado==='gusta');
+  const gus=OPS.map((o,i)=>({o,n:i+1})).filter(({o})=>leGusta(o));
   const pos=id=>{const k=RANK.indexOf(String(id));return k<0?1e3:k;};
-  return gus.sort((a,b)=>pos(a.o.id)-pos(b.o.id)||a.n-b.n);
+  return gus.sort((a,b)=>grupo(a.o)-grupo(b.o)||pos(a.o.id)-pos(b.o.id)||a.n-b.n);
 }
 const puesto=id=>{const k=favoritas().findIndex(x=>String(x.o.id)===String(id));return k<0?0:k+1;};
 
-let OPS=[],R={},RANK=[],CRIT={},filtro='todas',abierta=-1,nombre='',NUEVAS=new Set();
+let OPS=[],R={},RANK=[],CRIT={},filtro='todas',abierta=-1,nombre='',NUEVAS=new Set(),CMP=null;
+// tabla comparativa: las opciones elegidas se guardan en este dispositivo
+const CMPK=()=>'malek-bq-cmp-'+slug;
+function cmpIds(){
+  if(!CMP){try{const v=JSON.parse(localStorage.getItem(CMPK())||'null');if(Array.isArray(v))CMP=v.map(String);}catch(e){}}
+  const ok=new Set(OPS.filter(o=>(R[String(o.id)]||{}).estado!=='descarto').map(o=>String(o.id)));
+  // sin elección guardada arranca con sus favoritas; si tiene menos de 2, con todas
+  if(!CMP){const f=favoritas().filter(x=>!cerrada(x.o)).map(x=>String(x.o.id));CMP=f.length>=2?f:OPS.filter(o=>!cerrada(o)).map(o=>String(o.id));}
+  return CMP.filter(i=>ok.has(i));
+}
+function cmpToggle(id){const L=cmpIds();CMP=L.includes(id)?L.filter(x=>x!==id):[...L,id];try{localStorage.setItem(CMPK(),JSON.stringify(CMP));}catch(e){}}
 let vista='grid';try{vista=localStorage.getItem('malek-bq-vista')==='lista'?'lista':'grid';}catch(e){}
 
 function toast(t,err){const el=$('toast');el.textContent=t;el.className='toast on'+(err?' err':'');clearTimeout(toast.t);toast.t=setTimeout(()=>el.className='toast',2200);}
@@ -430,6 +469,8 @@ function pasa(o,f){
   if(f==='todas')return s.estado!=='descarto';
   if(f==='visitadas')return !!o.visitada;
   if(f==='visita')return s.estado==='visita'||visitaPend(o);
+  if(f==='gusta')return leGusta(o);
+  if(f==='comparar')return cmpIds().includes(String(o.id));
   return s.estado===f;
 }
 function lineaRenta(o){const r=renta(o);return r?`<span class="renta">Renta est. <b>${pct(r.pct)}</b>${r.m2?' · USD '+nf(r.m2)+'/m²':''}</span>`:'';}
@@ -449,7 +490,7 @@ function pintarGrid(L){
       <div class="ph">${f[0]?`<img src="${img(o,f[0],'720x532')}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}
         <span class="tag">Opción ${n}</span>${NUEVAS.has(String(o.id))?'<span class="nueva">Nueva</span>':''}
         ${f.length?`<span class="cnt">${f.length} fotos</span>`:''}<span class="est">${s.estado?ET[s.estado]:''}</span>
-        ${c?`<span class="cerr-tag">${CERR[o.estadoAviso]}</span>`:''}${s.estado==='gusta'&&!c?`<span class="top-rk">Tu #${puesto(o.id)}</span>`:''}</div>
+        ${c?`<span class="cerr-tag">${CERR[o.estadoAviso]}</span>`:''}${leGusta(o)&&!c?`<span class="top-rk">Tu #${puesto(o.id)}</span>`:''}</div>
       <div class="inf"><div class="usd">${usd(o)}</div><div class="exp">${exp(o)}</div>
         <h3>${esc(o.titulo)}</h3><div class="mini">${[o.zona,o.antiguedad].filter(Boolean).map(esc).join(' · ')}</div>
         ${lineaRenta(o)}${chipVisita(o)}</div>
@@ -465,7 +506,7 @@ function pintarLista(L){
       <span class="p"><b>${usd(o)}</b><small>${exp(o)}</small>${lineaRenta(o)}</span>
       <span class="m">${o.m2Tot?esc(o.m2Tot)+' m²':'—'}</span>
       <span class="m ant">${esc(o.antiguedad||'—')}</span>
-      <span class="e">${s.estado?`<span class="pill ${s.estado}">${s.estado==='gusta'?'Tu #'+puesto(o.id):ET[s.estado]}</span>`:''}${NUEVAS.has(String(o.id))?'<span class="pill nueva">Nueva</span>':''}
+      <span class="e">${s.estado?`<span class="pill ${s.estado}">${s.estado==='gusta'?'Tu #'+puesto(o.id):s.estado==='visita'?'Visitar · #'+puesto(o.id):ET[s.estado]}</span>`:''}${NUEVAS.has(String(o.id))?'<span class="pill nueva">Nueva</span>':''}
         ${c?`<span class="pill">${CERR[o.estadoAviso]}</span>`:''}${chipVisita(o)}</span>
     </button>`}).join('')}</div>`;
 }
@@ -485,17 +526,20 @@ function pintarVisitas(){
   return V.length;
 }
 function pintarRanking(F){
-  return `<p class="rk-ayuda">Ordená tus favoritas con las flechas. La número 1 es la que más te gusta.</p>
-  <div class="rk">${F.map(({o,n},k)=>{const f=fotos(o);
-    return `<div class="rk-f"><span class="rk-p">${k+1}</span>
+  const hayV=F.some(x=>grupo(x.o)===0),hayG=F.some(x=>grupo(x.o)===1);
+  return `<p class="rk-ayuda">Ordená tus favoritas con las flechas. La número 1 es la que más te gusta.${hayV?' Las que querés visitar van primero.':''}</p>
+  <div class="rk">${F.map(({o,n},k)=>{const f=fotos(o),g=grupo(o);
+    const sep=hayV&&hayG&&(k===0||grupo(F[k-1].o)!==g)?`<div class="rk-sep">${g===0?'Querés visitarlas':'Te gustan'}</div>`:'';
+    const sube=k>0&&grupo(F[k-1].o)===g,baja=k<F.length-1&&grupo(F[k+1].o)===g;
+    return `${sep}<div class="rk-f"><span class="rk-p">${k+1}</span>
       <span class="f">${f[0]?`<img src="${img(o,f[0],'360x266')}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span>
-      <button type="button" class="t" data-i="${n-1}"><b>${esc(o.titulo)}</b><small>Opción ${n} · ${esc(o.zona||'')}</small>${lineaRenta(o)}</button>
+      <button type="button" class="t" data-i="${n-1}"><b>${esc(o.titulo)}</b><small>Opción ${n} · ${esc(o.zona||'')}</small>${g===0?'<span class="rk-v">Querés visitarla</span><br>':''}${lineaRenta(o)}</button>
       <span class="p">${usd(o)}</span>
-      <span class="rk-b"><button type="button" data-rk="${k}" data-d="-1" aria-label="Subir" ${k===0?'disabled':''}>↑</button><button type="button" data-rk="${k}" data-d="1" aria-label="Bajar" ${k===F.length-1?'disabled':''}>↓</button></span>
+      <span class="rk-b"><button type="button" data-rk="${k}" data-d="-1" aria-label="Subir" ${sube?'':'disabled'}>↑</button><button type="button" data-rk="${k}" data-d="1" aria-label="Bajar" ${baja?'':'disabled'}>↓</button></span>
     </div>`;}).join('')}</div>`;
 }
 async function moverRank(k,d){
-  const ids=favoritas().map(x=>String(x.o.id));const j=k+d;if(j<0||j>=ids.length)return;
+  const F=favoritas(),ids=F.map(x=>String(x.o.id));const j=k+d;if(j<0||j>=ids.length||grupo(F[j].o)!==grupo(F[k].o))return;
   [ids[k],ids[j]]=[ids[j],ids[k]];const antes=RANK;RANK=ids;pintar();
   try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ranking:ids})});
     const x=await r.json().catch(()=>({}));if(!r.ok||!x.ok)throw new Error(x.error||'error');toast('Orden guardado');}
@@ -505,10 +549,13 @@ function pintar(){
   const L=lista().filter(x=>pasa(x.o));
   pintarTabs();
   const F=filtro==='gusta'?favoritas().filter(x=>!cerrada(x.o)):[];
-  cont.innerHTML=F.length?pintarRanking(F):L.length?(vista==='lista'?pintarLista(L):pintarGrid(L)):'';
-  $('vacio').style.display=L.length?'none':'block';
+  const cmp=filtro==='comparar';
+  document.querySelector('.vista').style.visibility=cmp?'hidden':'';
+  cont.innerHTML=cmp?pintarComparar():F.length?pintarRanking(F):L.length?(vista==='lista'?pintarLista(L):pintarGrid(L)):'';
+  $('vacio').style.display=L.length||cmp?'none':'block';
   const nv=pintarVisitas();
   const c={gusta:0,visita:0,descarto:0};Object.values(R).forEach(s=>{if(c[s.estado]!=null)c[s.estado]++;});
+  c.gusta=OPS.filter(leGusta).length;
   const activas=OPS.filter(o=>!cerrada(o)).length,vis=OPS.filter(o=>o.visitada).length;
   $('stats').hidden=!OPS.length;
   $('stats').innerHTML=`<div><b>${activas}</b><small>opciones disponibles</small></div><div class="c"><b>${c.gusta}</b><small>te gustan</small></div>
@@ -516,6 +563,49 @@ function pintar(){
   $('cuantas').textContent=L.length+(L.length===1?' opción':' opciones');
   const pv=OPS.filter(o=>pasa(o,'visita')).length;
   $('cont').innerHTML=(c.gusta+pv+c.descarto)?`<b>${c.gusta}</b> me gustan · <b>${pv}</b> para visitar · <b>${c.descarto}</b> descartadas`:'Tocá una opción para ver todas las fotos.';
+}
+
+// tabla comparativa: una columna por opción, se desplaza de costado
+function pintarComparar(){
+  const ids=cmpIds(),D=OPS.map((o,i)=>({o,n:i+1})).filter(({o})=>(R[String(o.id)]||{}).estado!=='descarto');
+  const sel=`<div class="cmp-sel" role="group" aria-label="Opciones en la tabla"><small>Elegí qué opciones comparar:</small>${D.map(({o,n})=>`<button type="button" data-cmp="${esc(o.id)}" aria-pressed="${ids.includes(String(o.id))}">Opción ${n}</button>`).join('')}</div>`;
+  // en el orden de su ranking, después el resto
+  const fav=favoritas().map(x=>String(x.o.id));const pos=id=>{const k=fav.indexOf(id);return k<0?1e3:k;};
+  const C=D.filter(({o})=>ids.includes(String(o.id))).sort((a,b)=>pos(String(a.o.id))-pos(String(b.o.id))||a.n-b.n);
+  if(C.length<2)return sel+'<p class="vacio" style="display:block">Elegí al menos 2 opciones para compararlas.</p>';
+  const num=v=>typeof v==='number'?v:Number(String(v==null?'':v).replace(/[^\d.,]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'))||null;
+  const anios=v=>{const t=String(v==null?'':v).toLowerCase();if(/estrenar|nuevo/.test(t))return 0;const m=t.match(/\d+/);return m?+m[0]:null;};
+  // fila: valores y, si corresponde, cuál es el mejor (menor o mayor)
+  const fila=(lab,fn,val,mejor)=>{
+    const txt=C.map(x=>fn(x.o));if(txt.every(t=>!t))return '';
+    const vs=C.map(x=>val?val(x.o):null);const ok=vs.filter(v=>v!=null);
+    const top=mejor&&ok.length>=2&&Math.min(...ok)!==Math.max(...ok)?(mejor==='min'?Math.min(...ok):Math.max(...ok)):null;
+    return `<tr><th scope="row">${lab}</th>${C.map((x,k)=>`<td${top!=null&&vs[k]===top?' class="mejor"':''}>${txt[k]||'—'}</td>`).join('')}</tr>`;};
+  const m2u=o=>{const p=num(o.usd),m=num(o.m2Tot);return p&&m?Math.round(p/m):null;};
+  const est=o=>{const s=R[String(o.id)]||{},p=puesto(o.id);return cerrada(o)?CERR[o.estadoAviso]:s.estado==='visita'?'Querés visitarla · #'+p:s.estado==='gusta'?'Te gusta · #'+p:'Sin marcar';};
+  const head=`<tr><th></th>${C.map(({o,n})=>{const f=fotos(o);return `<th scope="col">
+    <button type="button" class="cf" data-i="${n-1}" aria-label="Ver opción ${n}">${f[0]?`<img src="${img(o,f[0],'360x266')}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</button>
+    <span class="cn">Opción ${n}<button type="button" data-cmp="${esc(o.id)}" aria-label="Quitar de la tabla">×</button></span>
+    <button type="button" class="ct" data-i="${n-1}">${esc(o.titulo)}</button></th>`;}).join('')}</tr>`;
+  const body=[
+    fila('Tu marca',est),
+    fila('Precio',o=>usd(o),o=>num(o.usd),'min'),
+    fila('Precio por m²',o=>m2u(o)?'USD '+nf(m2u(o)):'',m2u,'min'),
+    fila('Expensas',o=>o.expensas==null||o.expensas===''?'':typeof o.expensas==='number'?'$ '+nf(o.expensas):esc(o.expensas),o=>num(o.expensas),'min'),
+    fila('Superficie total',o=>o.m2Tot?esc(o.m2Tot)+' m²':'',o=>num(o.m2Tot),'max'),
+    fila('Cubierta',o=>o.m2Cub?esc(o.m2Cub)+' m²':'',o=>num(o.m2Cub),'max'),
+    fila('Ambientes',o=>o.ambientes?esc(o.ambientes):'',o=>num(o.ambientes),'max'),
+    fila('Dormitorios',o=>o.dormitorios?esc(o.dormitorios):'',o=>num(o.dormitorios),'max'),
+    fila('Baños',o=>o.banos?esc(o.banos):'',o=>num(o.banos),'max'),
+    fila('Antigüedad',o=>esc(o.antiguedad||''),o=>anios(o.antiguedad),'min'),
+    C.some(x=>x.o.cochera)?fila('Cochera',o=>o.cochera?'Sí':'No'):'',
+    fila('Renta estimada',o=>{const r=renta(o);return r?pct(r.pct):'';},o=>{const r=renta(o);return r?r.pct:null;},'max'),
+    fila('Zona',o=>esc(o.zona||'')),
+    fila('Visita',o=>o.visitada?'Visitada'+(o.fechaVisita?' el '+fmtF(o.fechaVisita):''):o.visitaFecha?esc(fmtCorto(o.visitaFecha))+(o.visitaHora?' · '+esc(o.visitaHora)+' h':''):''),
+    fila('Lo que pienso',o=>o.comentarioJaco?esc(o.comentarioJaco):''),
+  ].join('');
+  return sel+`<div class="cmp-wrap"><table class="cmp"><thead>${head}</thead><tbody>${body}</tbody></table></div>
+    <p class="cmp-nota">● El mejor valor de cada fila. Deslizá de costado para ver todas.</p>`;
 }
 
 // archivo de calendario para la visita
@@ -582,6 +672,7 @@ function pintarPanel(mantenerScroll){
       <button type="button" class="b-visita" data-a="visita">Quiero visitarla</button>
       <button type="button" class="b-descarto" data-a="descarto">La descarto</button>
     </div>
+    ${s.estado==='descarto'?'':`<button type="button" class="b-cmp" data-cmpp="1" aria-pressed="${cmpIds().includes(id)}">${cmpIds().includes(id)?'Está en tu tabla comparativa · Quitar':'Sumar a la tabla comparativa'}</button>`}
     ${s.estado==='visita'&&!o.visitaFecha&&!o.visitada?`<div class="bloq">
       <p class="q">¿Cuándo te queda bien? <span class="opc">Opcional</span></p>
       <div class="chips-op">${['Días de semana','Fin de semana','Por la mañana','Por la tarde','Después de las 18 h'].map(x=>`<button type="button" data-pv="${x}" aria-pressed="${(s.pedidoVisita||'').includes(x)}">${x}</button>`).join('')}</div>
@@ -615,6 +706,7 @@ function lbN(){const o=OPS[abierta];const j=Math.round(lbs.scrollLeft/Math.max(1
 function lbGo(d){lbs.scrollBy({left:d*lbs.clientWidth,behavior:'smooth'});}
 
 cont.addEventListener('click',e=>{const m=e.target.closest('[data-rk]');if(m){moverRank(+m.dataset.rk,+m.dataset.d);return;}
+  const q=e.target.closest('[data-cmp]');if(q){cmpToggle(q.dataset.cmp);pintar();return;}
   const c=e.target.closest('[data-i]');if(c)abrir(+c.dataset.i);});
 $('vlist').addEventListener('click',e=>{const v=e.target.closest('[data-ver]');if(v){abrir(+v.dataset.ver);return;}
   const k=e.target.closest('[data-ics]');if(k){const i=+k.dataset.ics;ics(OPS[i],i+1);}});
@@ -625,6 +717,7 @@ pbody.addEventListener('click',e=>{
   const o=OPS[abierta],id=String(o.id),s=R[id]||{};
   const f=e.target.closest('.fgrid button');if(f){lbOpen(+f.dataset.j);return;}
   const k=e.target.closest('[data-ics]');if(k){ics(o,abierta+1);return;}
+  if(e.target.closest('[data-cmpp]')){cmpToggle(id);pintar();pintarPanel(true);toast(cmpIds().includes(id)?'Sumada a la tabla comparativa':'Quitada de la tabla comparativa');return;}
   const cv=e.target.closest('[data-cv]');if(cv){if(cv.dataset.cv==='si'){guardar(id,{confirmaVisita:'si'});}else{const c=pbody.querySelector('.camb');c.classList.toggle('on');if(c.classList.contains('on'))$('ccambio').focus();}return;}
   const pv=e.target.closest('[data-pv]');if(pv){pv.setAttribute('aria-pressed',pv.getAttribute('aria-pressed')==='true'?'false':'true');return;}
   if(e.target.closest('[data-mas]')){$('desc').classList.remove('corto');e.target.remove();return;}

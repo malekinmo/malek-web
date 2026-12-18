@@ -47,13 +47,15 @@ function bqEstilos(){
   const fil=drawer.bqFiltro||'todas';
   const cuenta={todas:0,visita:0,coordinadas:0,gusta:0,visitadas:0,descarto:0};
   const pasaF=(x)=>{const r=b.respuestas[String(x.id)]||{};
-    return {todas:r.estado!=='descarto',visita:r.estado==='visita',coordinadas:!!x.visitaFecha&&!x.visitada,gusta:r.estado==='gusta',visitadas:!!x.visitada,descarto:r.estado==='descarto'};};
+    return {todas:r.estado!=='descarto',visita:r.estado==='visita',coordinadas:!!x.visitaFecha&&!x.visitada,gusta:r.estado==='gusta'||r.estado==='visita',visitadas:!!x.visitada,descarto:r.estado==='descarto'};};
   ops.forEach(x=>{const p=pasaF(x);for(const k in cuenta)if(p[k])cuenta[k]++;});
   const FILTROS=[['todas','Activas'],['visita','Quiere visitar'],['coordinadas','Visitas coordinadas'],['gusta','Le gustan'],['visitadas','Visitadas'],['descarto','Descartadas']];
   const fmtD=f=>{const m=String(f||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]:'';};
-  // favoritas en el orden del cliente
-  const favs=ops.filter(x=>(b.respuestas[String(x.id)]||{}).estado==='gusta').map(x=>String(x.id));
-  const rk=(b.ranking||[]).map(String);favs.sort((p,q)=>{const a1=rk.indexOf(p),b1=rk.indexOf(q);return (a1<0?1e3:a1)-(b1<0?1e3:b1);});
+  // favoritas en el orden del cliente: "quiere visitar" también le gusta y va primero
+  const estDe=x=>(b.respuestas[String(x.id)]||{}).estado;
+  const favs=ops.filter(x=>estDe(x)==='gusta'||estDe(x)==='visita').map(x=>String(x.id));
+  const grupo=id=>(b.respuestas[id]||{}).estado==='visita'?0:1;
+  const rk=(b.ranking||[]).map(String);favs.sort((p,q)=>{const a1=rk.indexOf(p),b1=rk.indexOf(q);return grupo(p)-grupo(q)||(a1<0?1e3:a1)-(b1<0?1e3:b1);});
   const fv=x=>x.visitaFecha?x.visitaFecha+(x.visitaHora?' '+x.visitaHora:''):'';
   const rentaDe=x=>{const alq=Number(x.alquilerEstimado)||(Number(c.alquilerM2)&&Number(x.m2Tot)?Number(c.alquilerM2)*Number(x.m2Tot):0);return alq&&typeof x.usd==='number'?(alq*12/x.usd*100).toFixed(1).replace('.',',')+'%':'';};
   const orden=ops.map((x,i)=>[x,i]);if(fil==='gusta')orden.sort((p,q)=>favs.indexOf(String(p[0].id))-favs.indexOf(String(q[0].id)));
@@ -68,7 +70,7 @@ function bqEstilos(){
       h('span',{class:'bq-tit'},h('b',null,x.titulo||'Sin título'),h('span',{class:'small muted'},[x.zona,x.portal,rentaDe(x)?'renta '+rentaDe(x):''].filter(Boolean).join(' · '))),
       h('span',{class:'bq-usd'},x.usd!=null&&x.usd!==''?'USD '+Number(x.usd).toLocaleString('es-AR'):'—'),
       h('span',{class:'bq-m2 small'},x.m2Tot?x.m2Tot+' m²':'—'),
-      h('span',{class:'bq-est'},r.estado==='gusta'?pill('blue','Le gusta · #'+(favs.indexOf(id)+1)):r.estado?pill(BQ_EST_CLS[r.estado],BQ_EST[r.estado]):h('span',{class:'small muted'},'Sin marcar'),
+      h('span',{class:'bq-est'},r.estado==='gusta'?pill('blue','Le gusta · #'+(favs.indexOf(id)+1)):r.estado==='visita'?pill(BQ_EST_CLS.visita,BQ_EST.visita+' · #'+(favs.indexOf(id)+1)):r.estado?pill(BQ_EST_CLS[r.estado],BQ_EST[r.estado]):h('span',{class:'small muted'},'Sin marcar'),
         r.pedidoVisita&&!x.visitaFecha?pill('amber','Pidió visita'):null,
         r.comentarioPre||r.comentarioPost?h('span',{class:'bq-com',title:'Tiene comentario'},'💬'):null,
         r.puntaje?h('span',{class:'small'},' '+r.puntaje+'★'):null),
