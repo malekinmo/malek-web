@@ -114,3 +114,93 @@ export async function busquedaPost(env, slug, b, ip) {
   await registrar(env, 'busqueda', `${nom || 'El cliente'} ${cambios.join(', ')}: ${titulo}`, { oportunidadId: o.id, personaId: o.personaId || null });
   return { ok: true, respuesta: r };
 }
+
+// ---------- Sumar avisos desde el botón "Sumar a Malek" (sistema.malek.com.ar/sumar.html) ----------
+// Rutas con sesión de Cloudflare Access:
+//   POST /api/busquedas/lista  → búsquedas para elegir
+//   POST /api/busquedas/sumar  → { oportunidadId, opcion } suma o actualiza una opción por su id
+//   POST /api/busquedas/leer   → { url } trae el HTML del aviso, para cuando se pega el link
+
+export async function busquedasLista(env) {
+  const ops = (await todos(env, 'oportunidades')).filter((o) => o.tipo === 'busqueda' && o.busqueda && !o.borrada);
+  const per = new Map((await todos(env, 'personas')).map((p) => [p.id, p]));
+  const lista = ops.map((o) => ({
+    id: o.id,
+    nombre: String((per.get(o.personaId) || {}).nombre || o.busqueda.slug || 'Sin nombre').trim(),
+    slug: o.busqueda.slug || '',
+    opciones: (o.busqueda.opciones || []).length,
+    activa: !['ganada', 'perdida', 'pausa'].includes(o.estado),
+    actualizado: o.actualizado || '',
+  }));
+  lista.sort((a, b) => (b.activa - a.activa) || String(b.actualizado).localeCompare(String(a.actualizado)));
+  return { ok: true, busquedas: lista };
+}
+
+const CAMPOS = ['titulo', 'zona', 'usd', 'expensas', 'm2Tot', 'm2Cub', 'antiguedad', 'ubicacion', 'descripcion', 'aTenerEnCuenta',
+  'fotos', 'ambientes', 'dormitorios', 'banos', 'cochera', 'url', 'portal', 'notaPrivada'];
+
+function limpiarOpcion(x) {
+  const id = texto(x.id, 80).replace(/[^\w-]/g, '');
+  if (!id) return null;
+  const o = { id };
+  for (const k of CAMPOS) {
+    const v = x[k];
+    if (v === undefined || v === null || v === '') continue;
+    if (k === 'fotos') {
+      if (v && Array.isArray(v.ids) && typeof v.path === 'string') o.fotos = { path: texto(v.path, 80), ids: v.ids.slice(0, 60).map((s) => texto(s, 40)) };
+      else if (v && Array.isArray(v.urls)) o.fotos = { urls: v.urls.filter((u) => /^https:\/\//.test(String(u))).slice(0, 60).map((u) => texto(u, 400)) };
+      continue;
+    }
+    if (k === 'cochera') { o.cochera = !!v; continue; }
+    if (['usd', 'expensas', 'm2Tot', 'm2Cub', 'ambientes', 'dormitorios', 'banos'].includes(k)) {
+      const n = Number(v);
+      if (Number.isFinite(n)) o[k] = n; else o[k] = texto(v, 40);
+      continue;
+    }
+    if (k === 'url' && !/^https:\/\//.test(String(v))) continue;
+    o[k] = texto(v, k === 'descripcion' ? 2500 : 300);
+  }
+  if (!o.titulo) return null;
+  return o;
+}
+
+export async function busquedaSumar(env, b) {
+  const ops = await todos(env, 'oportunidades');
+  const o = ops.find((x) => x.id === String(b.oportunidadId || '') && x.tipo === 'busqueda' && x.busqueda && !x.borrada);
+  if (!o) return { ok: false, error: 'busqueda' };
+  const x = limpiarOpcion(b.opcion || {});
+  if (!x) return { ok: false, error: 'opcion' };
+  const bq = o.busqueda;
+  const lista = (bq.opciones || []).slice();
+  const i = lista.findIndex((y) => String(y.id) === x.id);
+  let nueva;
+  if (i >= 0) {
+    const v = lista[i];
+    lista[i] = { ...v, ...x, visitada: v.visitada, fechaVisita: v.fechaVisita, notaPrivada: v.notaPrivada || x.notaPrivada || '', estadoAviso: v.estadoAviso || 'activa' };
+    nueva = false;
+  } else {
+    lista.push({ estadoAviso: 'activa', visitada: false, fechaVisita: null, notaPrivada: '', ...x });
+    nueva = true;
+  }
+  await poner(env, 'oportunidades', o.id, { ...sinId(o), busqueda: { ...bq, opciones: lista }, actualizado: hoyBA() });
+  await registrar(env, 'nota', `Búsqueda: ${nueva ? 'sumé' : 'actualicé'} la opción ${x.titulo}${x.portal ? ' (' + x.portal + ')' : ''}`, { oportunidadId: o.id, personaId: o.personaId || null });
+  return { ok: true, nueva, total: lista.length, slug: bq.slug || '' };
+}
+
+const PORTALES = /(^|\.)(zonaprop\.com\.ar|remax\.com\.ar|argenprop\.com|mercadolibre\.com\.ar|properati\.com\.ar)$/;
+
+export async function leerAviso(env, b) {
+  let u;
+  try { u = new URL(String(b.url || '')); } catch { return { ok: false, error: 'link' }; }
+  if (u.protocol !== 'https:' || !PORTALES.test(u.hostname)) return { ok: false, error: 'portal' };
+  let r;
+  try {
+    r = await fetch(u.toString(), { redirect: 'follow', headers: {
+      'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+      'accept': 'text/html', 'accept-language': 'es-AR,es;q=0.9' } });
+  } catch { return { ok: false, error: 'bloqueado' }; }
+  if (!r.ok) return { ok: false, error: 'bloqueado', status: r.status };
+  const html = await r.text();
+  if (html.length < 5000) return { ok: false, error: 'bloqueado' };
+  return { ok: true, url: r.url || u.toString(), html: html.slice(0, 4e6) };
+}
