@@ -6,7 +6,8 @@ import { todos, poner, registrar, hoyBA } from './entrada.js';
 
 const ESTADOS = ['gusta', 'visita', 'descarto'];
 const VISIBLES = ['id', 'titulo', 'zona', 'usd', 'expensas', 'm2Tot', 'm2Cub', 'antiguedad', 'ubicacion', 'descripcion',
-  'aTenerEnCuenta', 'fotos', 'estadoAviso', 'visitada', 'fechaVisita', 'ambientes', 'dormitorios', 'banos', 'cochera'];
+  'aTenerEnCuenta', 'fotos', 'estadoAviso', 'visitada', 'fechaVisita', 'ambientes', 'dormitorios', 'banos', 'cochera',
+  'visitaFecha', 'visitaHora', 'comentarioJaco'];
 const sinId = ({ id, ...resto }) => resto;
 const texto = (v, max) => String(v == null ? '' : v).replace(/\s+$/g, '').slice(0, max);
 
