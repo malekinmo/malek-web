@@ -265,7 +265,8 @@ function lista(){
 }
 function pasa(o){
   const s=R[String(o.id)]||{};
-  if(filtro==='todas')return true;
+  // la vista principal no muestra las descartadas: quedan en su pestaña
+  if(filtro==='todas')return s.estado!=='descarto';
   if(filtro==='visitadas')return !!o.visitada;
   return s.estado===filtro;
 }
@@ -333,7 +334,12 @@ function pintarPanel(mantenerScroll){
 }
 function abrir(i){abierta=i;pintarPanel();panel.classList.add('on');velo.classList.add('on');document.body.classList.add('lock');$('pclose').focus();}
 function cerrar(){panel.classList.remove('on');velo.classList.remove('on');document.body.classList.remove('lock');const c=grid.querySelector(`[data-i="${abierta}"]`);if(c)c.focus();}
-function mover(d){abierta=(abierta+d+OPS.length)%OPS.length;pintarPanel();}
+function mover(d){
+  // pasa por las opciones de la pestaña activa, en el orden de la grilla
+  const L=lista().filter(x=>pasa(x.o)).map(x=>x.n-1);
+  if(!L.length){abierta=(abierta+d+OPS.length)%OPS.length;pintarPanel();return;}
+  const k=L.indexOf(abierta);
+  abierta=k<0?L[d>0?0:L.length-1]:L[(k+d+L.length)%L.length];pintarPanel();}
 function lbOpen(j){const o=OPS[abierta];
   lbs.innerHTML=fotos(o).map(fid=>`<div><img src="${img(o,fid,'1200x1200')}" alt="" loading="lazy" referrerpolicy="no-referrer"></div>`).join('');
   lb.classList.add('on');requestAnimationFrame(()=>{lbs.scrollLeft=j*lbs.clientWidth;lbN();});$('lbc').focus();}
