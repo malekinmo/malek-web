@@ -3878,9 +3878,9 @@ async function importarLeadMeta(row){
 async function syncLeadsMeta(manual){
   if(syncMeta.corriendo)return;
   const cfg=get('config','leadsMeta')||{};
-  if(!manual&&cfg.ultima&&Date.now()-Date.parse(cfg.ultima)<5*60*1000)return;
+  if(!manual&&cfg.ultima&&Date.now()-Date.parse(cfg.ultima)<14*60*1000)return;
   let mcp=null;try{mcp=window.claude&&window.claude.use?await window.claude.use('mcp'):null;}catch(e){}
-  if(!mcp)return;
+  if(!mcp){syncMeta.err='sin_mcp';return;}
   syncMeta.corriendo=true;
   const desde=(cfg.desde||'2026-11-01').slice(0,10);
   try{
@@ -3889,10 +3889,10 @@ async function syncLeadsMeta(manual){
       sort:[{property:'Fecha de creación',direction:'ascending'}],limit:100}});
     const rows=(pay&&pay.results)||[];let nuevos=0,maxF=desde;
     for(const row of rows){const f=(row['Fecha de creación']||'').slice(0,10);if(f>maxF)maxF=f;if(await importarLeadMeta(row)==='nuevo')nuevos++;}
-    await Store.put('config','leadsMeta',{...cfg,desde:maxF,ultima:new Date().toISOString()});
+    await Store.put('config','leadsMeta',{...cfg,desde:maxF,ultima:new Date().toISOString()});syncMeta.err=null;
     if(nuevos)toast(nuevos+(nuevos===1?' lead nuevo de Meta':' leads nuevos de Meta'));
     else if(manual)toast('Sin leads nuevos de Meta');
-  }catch(e){if(manual)toast('No se pudieron leer los leads de Meta.');}
+  }catch(e){syncMeta.err=true;if(manual)toast('No se pudieron leer los leads de Meta.');}
   syncMeta.corriendo=false;render();
 }
 {const s0=syncNotion;syncNotion=async function(manual){await s0(manual);await syncLeadsMeta(manual);};}
@@ -3912,7 +3912,7 @@ function waAplicar(row,proc){
   const url=row.url;const key=nid(url);if(!key)return null;
   const entr=Number(row['Entrantes']||0),mios=Number(row['Míos']||0);
   const firma=entr+'/'+mios;if(proc[key]===firma)return null;
-  const ant=(proc[key]||'0/0').split('/').map(Number);proc[key]=firma;
+  const prev=proc[key];const ant=(prev||'0/0').split('/').map(Number);proc[key]=firma;
   const dia=(row['Día']||'').trim()||today();
   const tel=(row['Teléfono']||'').trim();const tk=telKey(tel);if(tk.length<8)return null;
   const ultE=row['Último entrante']||'',ultM=row['Último mío']||'';
@@ -3923,7 +3923,7 @@ function waAplicar(row,proc){
   let per=all('personas').find(p=>telKey(p.tel)===tk);
   if(!per){
     if(!entr)return null;
-    if((row['Anuncio']||'').trim())return null; // lo crea Leads Meta
+    if((row['Anuncio']||'').trim()){if(prev===undefined)delete proc[key];else proc[key]=prev;return null;} // lo crea Leads Meta; se vuelve a leer cuando ya exista el vendedor
     const pid=uid('p');
     Store.put('personas',pid,{nombre:nombre&&!/^\d+$/.test(nombre)?nombre:('WhatsApp '+tel.slice(-8)),tel,tel2:'',email:'',vinculo:'frio',tipo:'transaccional',frecuencia:null,
       ultimo:dia,proxManual:today(),notas:'Llegó por WhatsApp. '+SIN_CLASIF+'.',creado:dia,wa:{dia,texto,grupo,n:entr,pend:true,notion:url}});
@@ -3947,27 +3947,50 @@ function waAplicar(row,proc){
 async function syncWhatsApp(manual){
   if(syncWA.corriendo)return;
   const cfg=get('config','whatsapp')||{};
-  if(!manual&&cfg.ultima&&Date.now()-Date.parse(cfg.ultima)<3*60*1000)return;
+  if(!manual&&cfg.ultima&&Date.now()-Date.parse(cfg.ultima)<14*60*1000)return;
   let mcp=null;try{mcp=window.claude&&window.claude.use?await window.claude.use('mcp'):null;}catch(e){}
-  if(!mcp)return;
+  if(!mcp){syncWA.err='sin_mcp';return;}
   syncWA.corriendo=true;
-  const desde=addDays(today(),-2);
+  /* lee desde la última lectura buena (un día antes, por las dudas); como mínimo, los últimos 2 días */
+  const d2=addDays(today(),-2);const ult=cfg.ultima?ymd(new Date(cfg.ultima)):null;
+  const desde=ult&&ult<d2?addDays(ult,-1):d2;
   try{
-    const pay=await notionTool(mcp,'notion-query-data-sources',{data:{mode:'rows',data_source_url:NOTION_WA,
-      filter:{type:'group',operator:'and',filters:[{type:'property',property:'Fecha de creación',propertyType:'created_time',operator:'date_is_on_or_after',value:{type:'exact',value:desde}}]},
-      sort:[{property:'Fecha de creación',direction:'ascending'}],limit:100}});
-    const rows=(pay&&pay.results)||[];
+    const rows=[];let cursor=null;
+    for(let i=0;i<20;i++){
+      const data={mode:'rows',data_source_url:NOTION_WA,
+        filter:{type:'group',operator:'and',filters:[{type:'property',property:'Fecha de creación',propertyType:'created_time',operator:'date_is_on_or_after',value:{type:'exact',value:desde}}]},
+        sort:[{property:'Fecha de creación',direction:'ascending'}],limit:100};
+      if(cursor)data.start_cursor=cursor;
+      let pay=await notionTool(mcp,'notion-query-data-sources',{data});
+      if(typeof pay==='string'){try{pay=JSON.parse(pay);}catch(e){pay=null;}}
+      rows.push(...((pay&&pay.results)||[]));
+      cursor=pay&&pay.has_more&&pay.next_cursor?pay.next_cursor:null;if(!cursor)break;
+    }
     const proc={...(cfg.proc||{})};let pend=0,nuevas=0;
     for(const row of rows){const r=waAplicar(row,proc);if(r==='pend')pend++;if(r==='nueva'){nuevas++;pend++;}}
     const vivos=new Set(rows.map(r=>nid(r.url)));Object.keys(proc).forEach(k=>{if(!vivos.has(k))delete proc[k];});
-    await Store.put('config','whatsapp',{...cfg,proc,ultima:new Date().toISOString()});
+    await Store.put('config','whatsapp',{...cfg,proc,ultima:new Date().toISOString()});syncWA.err=null;
     if(pend)toast(pend+(pend===1?' mensaje nuevo de WhatsApp para responder':' mensajes nuevos de WhatsApp para responder'));
     else if(manual)toast('Sin mensajes nuevos de WhatsApp');
-  }catch(e){if(manual)toast('No se pudieron leer los mensajes de WhatsApp.');}
+  }catch(e){syncWA.err=true;if(manual)toast('No se pudieron leer los mensajes de WhatsApp.');}
   syncWA.corriendo=false;render();
 }
 {const s1=syncNotion;syncNotion=async function(manual){await s1(manual);await syncWhatsApp(manual);};}
-setInterval(()=>{if(!document.hidden)syncWhatsApp(false);},3*60*1000);
+/* Con el sistema abierto, lee leads de Meta y mensajes cada 15 minutos */
+setInterval(async()=>{if(document.hidden)return;try{await syncLeadsMeta(false);await syncWhatsApp(false);}catch(e){}},15*60*1000);
+
+/* Aviso de la última lectura de WhatsApp y leads de Meta */
+function lecturaAviso(){
+  const m=(get('config','leadsMeta')||{}).ultima,w=(get('config','whatsapp')||{}).ultima;
+  const ult=[m,w].filter(Boolean).sort()[0]||null;
+  const hora=x=>{const d=new Date(x);return rel(ymd(d)).toLowerCase()+' a las '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});};
+  const err=syncMeta.err||syncWA.err;
+  const vieja=!ult||Date.now()-Date.parse(ult)>24*3600*1000;
+  const txt=(err==='sin_mcp'?'Sin conexión con Notion en esta vista. ':err?'No se pudo leer Notion la última vez. ':'')+'WhatsApp y leads de Meta: '+(ult?'leído '+hora(ult):'todavía no se leyó Notion')+'.';
+  return {txt,alerta:!!err||vieja};
+}
+{const b0=barraNotion;barraNotion=function(){const el=b0.apply(this,arguments);try{const a=lecturaAviso();el.appendChild(h('span',{class:'small'+(a.alerta?'':' muted'),style:a.alerta?'color:#b42318;font-weight:600':null},a.txt));}catch(e){}return el;};}
+{const hd1=hoyDia;hoyDia=function(D,seg,nV){const r=hd1(D,seg,nV);try{const a=lecturaAviso();if(a.alerta&&Array.isArray(r))r.unshift(h('div',{class:'small',style:'color:#b42318;font-weight:600;margin:0 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap'},a.txt,h('button',{class:'btn ghost sm',onclick:()=>syncNotion(true)},'Leer ahora')));}catch(e){}return r;};}
 
 /* Hoy: bloque "Te escribieron por WhatsApp" */
 function waPendientes(){
