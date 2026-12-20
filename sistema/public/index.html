@@ -3849,31 +3849,68 @@ function etiqClasif(o,zona,caso){
   if(!(zona&&caso))tg.push(SIN_CLASIF);
   return tg;
 }
+/* Los leads de Meta entran a la bandeja de WhatsApp ("leads"), no a Conversión.
+   Desde la bandeja se abre la oportunidad (y se agenda la persona) o se descarta. */
+COLS.push('leads');S.leads=new Map();
+{const st=document.createElement('style');st.textContent=`
+.lead-row{flex-wrap:wrap;row-gap:8px}
+.lead-row .grow{flex:1 1 300px;min-width:0;max-width:100%}
+.lead-row .grow .s{white-space:normal;overflow-wrap:anywhere}
+.lead-row .end select{min-height:32px;border:1px solid var(--line-2);border-radius:var(--r-s);padding:4px 8px;background:var(--surface);font-weight:600;font-size:13px;max-width:180px;flex:none}
+.lead-row .end select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+@media (max-width:700px){.lead-row{flex-direction:column;align-items:stretch}.lead-row .grow{flex:none}.lead-row .end{justify-content:flex-start!important;width:100%;box-sizing:border-box}.lead-row .end>*{min-width:0}.lead-row .end select{flex:1 1 40%;max-width:none}}`;document.head.appendChild(st);}
+const LEAD_DESCARTE={zona:'Fuera de zona',alquiler:'Quiere alquilar',no_responde:'No responde',otro:'Otro motivo'};
+const leadPorTel=tk=>tk&&tk.length>=8?all('leads').find(l=>telKey(l.tel)===tk&&l.estado!=='abierto'):null;
 async function importarLeadMeta(row){
   const url=row.url;const key=nid(url);if(!key)return null;
   if(all('oportunidades').some(o=>nid(o.notion)===key||(o.notionOtras||[]).some(u=>nid(u)===key)))return 'ya';
+  if(all('leads').some(l=>(l.notion||[]).some(u=>nid(u)===key)))return 'ya';
   const nombre=(row['Nombre']||'').trim()||'Sin nombre';
   const tel=(row['Teléfono']||'').trim();
   const anuncio=(row['Anuncio']||'').trim();const anuncioId=(row['Anuncio ID']||'').trim();
   const red=(row['Red']||'').trim();const mensaje=(row['Mensaje']||'').trim();const linkAd=(row['Link anuncio']||'').trim();
   const iso=row['Fecha de creación']||row.createdTime||'';const creado=iso?ymd(new Date(iso)):today();
   const tk=telKey(tel);
-  let per=tk.length>=8?all('personas').find(p=>telKey(p.tel)===tk):null;
+  const per=tk.length>=8?all('personas').find(p=>telKey(p.tel)===tk):null;
   const abierta=per?all('oportunidades').find(o=>o.personaId===per.id&&o.tipo==='venta'&&!['ganada','perdida'].includes(o.estado)):null;
   if(abierta){
     Store.patch('oportunidades',abierta.id,{notionOtras:[...(abierta.notionOtras||[]),url],actualizado:today()});
     log('nota','Volvió a escribir desde un anuncio'+(anuncio?' · '+anuncio:''),{oportunidadId:abierta.id,personaId:per.id,fuente:'ads'});
     return 'repetido';
   }
-  if(!per){const pid=uid('p');per={id:pid};
-    await Store.put('personas',pid,{nombre,tel,tel2:'',email:'',vinculo:'frio',tipo:'transaccional',frecuencia:90,ultimo:creado,notas:'',creado,notion:url});}
-  const oid=uid('o');const tmp={tipo:'venta',etapa:'marketing',estado:'activa',motivo:'no_se',traba:'no_se'};const s=seq(tmp);
-  await Store.put('oportunidades',oid,{personaId:per.id,tipo:'venta',etapa:'marketing',motivo:'no_se',traba:'no_se',fuente:'ads',campanaId:campanaPara(anuncio,creado),referidoPor:null,
-    propiedadTxt:'',proximo:(s&&RUTAS[s]?RUTAS[s].pasos[0].t:'Primer mensaje'),fecha:today(),paso:0,estado:'activa',busq:{},
-    zona:'',caso:'',etiquetas:[SIN_CLASIF],anuncio,anuncioId,anuncioLink:linkAd,red,mensajeInicial:mensaje,
-    notas:'',creado,actualizado:today(),notion:url});
-  log('alta','Nuevo vendedor · Publicidad (Meta)'+(anuncio?' · '+anuncio:''),{oportunidadId:oid,personaId:per.id,fuente:'ads',canal:'ads'});
+  const ya=leadPorTel(tk);
+  if(ya){
+    const patch={notion:[...(ya.notion||[]),url],anuncio:anuncio||ya.anuncio,anuncioId:anuncioId||ya.anuncioId,anuncioLink:linkAd||ya.anuncioLink,red:red||ya.red};
+    if(ya.estado==='descartado')Object.assign(patch,{estado:'nuevo',motivo:null,wa:{...(ya.wa||{}),dia:creado,texto:mensaje||(ya.wa||{}).texto,pend:true}});
+    Store.patch('leads',ya.id,patch);
+    return 'repetido';
+  }
+  await Store.put('leads',uid('l'),{nombre,tel,personaId:per?per.id:null,anuncio,anuncioId,anuncioLink:linkAd,red,mensaje,creado,
+    notion:[url],estado:'nuevo',zona:'',caso:'',wa:{dia:creado,texto:mensaje,grupo:'',n:1,pend:true}});
   return 'nuevo';
+}
+async function leadAbrir(l){
+  l=get('leads',l.id)||l;const tk=telKey(l.tel);
+  let per=(l.personaId&&get('personas',l.personaId))||(tk.length>=8?all('personas').find(p=>telKey(p.tel)===tk):null);
+  if(!per){const pid=uid('p');per={id:pid};
+    await Store.put('personas',pid,{nombre:l.nombre,tel:l.tel,tel2:'',email:'',vinculo:'frio',tipo:'transaccional',frecuencia:90,ultimo:(l.wa||{}).dia||l.creado||today(),notas:'',creado:today(),notion:(l.notion||[])[0]||''});}
+  const abierta=all('oportunidades').find(o=>o.personaId===per.id&&o.tipo==='venta'&&!['ganada','perdida'].includes(o.estado));
+  if(abierta){
+    Store.patch('leads',l.id,{estado:'abierto',oportunidadId:abierta.id,personaId:per.id,decidido:today()});
+    toast('Ya tenía un vendedor abierto');openDrawer('oportunidad',abierta.id);return;
+  }
+  const oid=uid('o');const tmp={tipo:'venta',etapa:'marketing',estado:'activa',motivo:'no_se',traba:'no_se'};const sq=seq(tmp);
+  await Store.put('oportunidades',oid,{personaId:per.id,tipo:'venta',etapa:'marketing',motivo:'no_se',traba:'no_se',fuente:'ads',campanaId:campanaPara(l.anuncio,l.creado||today()),referidoPor:null,
+    propiedadTxt:'',proximo:(sq&&RUTAS[sq]?RUTAS[sq].pasos[0].t:'Primer mensaje'),fecha:today(),paso:0,estado:'activa',busq:{},
+    zona:l.zona||'',caso:l.caso||'',etiquetas:etiqClasif({},l.zona,l.caso),anuncio:l.anuncio||'',anuncioId:l.anuncioId||'',anuncioLink:l.anuncioLink||'',red:l.red||'',mensajeInicial:l.mensaje||'',
+    notas:'',creado:l.creado||today(),actualizado:today(),notion:(l.notion||[])[0]||'',notionOtras:(l.notion||[]).slice(1),wa:l.wa?{...l.wa}:undefined});
+  Store.patch('leads',l.id,{estado:'abierto',oportunidadId:oid,personaId:per.id,decidido:today()});
+  log('alta','Nuevo vendedor · Publicidad (Meta)'+(l.anuncio?' · '+l.anuncio:''),{oportunidadId:oid,personaId:per.id,fuente:'ads',canal:'ads'});
+  toast('Oportunidad abierta');openDrawer('oportunidad',oid);
+}
+function leadDescartar(l,motivo){
+  Store.patch('leads',l.id,{estado:'descartado',motivo,decidido:today(),wa:{...(l.wa||{}),pend:false}});
+  toast('Lead descartado · '+(LEAD_DESCARTE[motivo]||motivo));
 }
 async function syncLeadsMeta(manual){
   if(syncMeta.corriendo)return;
@@ -3890,7 +3927,7 @@ async function syncLeadsMeta(manual){
     const rows=(pay&&pay.results)||[];let nuevos=0,maxF=desde;
     for(const row of rows){const f=(row['Fecha de creación']||'').slice(0,10);if(f>maxF)maxF=f;if(await importarLeadMeta(row)==='nuevo')nuevos++;}
     await Store.put('config','leadsMeta',{...cfg,desde:maxF,ultima:new Date().toISOString()});syncMeta.err=null;
-    if(nuevos)toast(nuevos+(nuevos===1?' lead nuevo de Meta':' leads nuevos de Meta'));
+    if(nuevos)toast(nuevos+(nuevos===1?' lead nuevo de Meta en WhatsApp':' leads nuevos de Meta en WhatsApp'));
     else if(manual)toast('Sin leads nuevos de Meta');
   }catch(e){syncMeta.err=true;if(manual)toast('No se pudieron leer los leads de Meta.');}
   syncMeta.corriendo=false;render();
@@ -3923,6 +3960,12 @@ function waAplicar(row,proc){
   let per=all('personas').find(p=>telKey(p.tel)===tk);
   if(!per){
     if(!entr)return null;
+    const ld=leadPorTel(tk);
+    if(ld){
+      const w0=ld.wa||{};const reabre=ld.estado==='descartado'&&nuevosEntr&&pendiente&&dia>(ld.decidido||'');
+      Store.patch('leads',ld.id,{wa:{...w0,dia,texto:texto||w0.texto,grupo,n:entr,pend:ld.estado==='descartado'&&!reabre?false:pendiente,notion:url},...(reabre?{estado:'nuevo',motivo:null}:{})});
+      return nuevosEntr&&pendiente&&(ld.estado!=='descartado'||reabre)?'pend':'ok';
+    }
     if((row['Anuncio']||'').trim()){if(prev===undefined)delete proc[key];else proc[key]=prev;return null;} // lo crea Leads Meta; se vuelve a leer cuando ya exista el vendedor
     const pid=uid('p');
     Store.put('personas',pid,{nombre:nombre&&!/^\d+$/.test(nombre)?nombre:('WhatsApp '+tel.slice(-8)),tel,tel2:'',email:'',vinculo:'frio',tipo:'transaccional',frecuencia:null,
@@ -3997,21 +4040,46 @@ function waPendientes(){
   const t=today();const out=[];const vistas=new Set();
   activas().forEach(o=>{if(o.wa&&o.wa.pend&&(!o.fecha||o.fecha<=t)){out.push({o,p:get('personas',o.personaId)});vistas.add(o.personaId);}});
   all('personas').forEach(p=>{if(!vistas.has(p.id)&&p.wa&&p.wa.pend&&(!p.proxManual||p.proxManual<=t))out.push({o:null,p});});
-  return out.sort((a,b)=>((b.o||b.p).wa.dia||'').localeCompare((a.o||a.p).wa.dia||''));
+  all('leads').forEach(l=>{if(l.estado==='nuevo')out.push({o:null,p:null,l});});
+  const wd=x=>((x.l||x.o||x.p).wa||{}).dia||'';
+  return out.sort((a,b)=>(!!b.l-!!a.l)||wd(b).localeCompare(wd(a)));
 }
 function waListo(x){
+  if(x.l){Store.patch('leads',x.l.id,{wa:{...(x.l.wa||{}),pend:false}});toast('Marcado como respondido');return;}
   if(x.o)Store.patch('oportunidades',x.o.id,{wa:{...x.o.wa,pend:false}});
   if(x.p)Store.patch('personas',x.p.id,{wa:{...(x.p.wa||{}),pend:false},proxManual:null});
   toast('Marcado como respondido');
 }
+/* una fila de la bandeja de WhatsApp (persona, oportunidad o lead de Meta) */
+function waFila(x,t,after){
+  t=t||today();
+  if(x.l){const l=x.l;const w=l.wa||{};
+    const set=(k,v)=>Store.patch('leads',l.id,{[k]:v});
+    const sel=(id,opts,val,on,ph)=>h('select',{id,class:'sm','aria-label':ph,onchange:e=>{on(e.target.value);after&&after();}},...Object.entries({'':ph,...opts}).map(([k,v])=>h('option',{value:k,selected:String(k)===String(val||'')},v)));
+    const n=waNumber(l.tel);
+    return h('div',{class:'row lead-row'},
+      h('div',{class:'grow'},
+        h('div',{class:'t'},n?h('a',{href:'https://wa.me/'+n,target:'_blank',rel:'noopener',class:'linkish'},l.nombre||l.tel):(l.nombre||l.tel),' ',pill('blue','Anuncio'),' ',w.grupo?pill(WA_GRUPO_PILL[w.grupo]||'',w.grupo):null,w.pend?null:pill('','Espero respuesta')),
+        h('div',{class:'s'},(w.dia&&w.dia!==t?fmt(w.dia)+' · ':'')+(w.texto||l.mensaje||'—')+(w.n>1?' ('+w.n+' mensajes)':'')),
+        h('div',{class:'s muted'},'Anuncio: '+(l.anuncio||'—')+(l.red?' · '+l.red:'')+(l.zona?' · '+ZONAS[l.zona]:'')+(l.caso?' · '+CASOS[l.caso]:''),
+          l.anuncioLink?h('span',null,' · ',h('a',{href:l.anuncioLink,target:'_blank',rel:'noopener',class:'linkish'},'ver anuncio')):null)),
+      h('div',{class:'end',style:'display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-end'},
+        sel('ld-zona-'+l.id,ZONAS,l.zona,v=>set('zona',v),'Zona'),
+        sel('ld-caso-'+l.id,CASOS,l.caso,v=>set('caso',v),'Tipo de caso'),
+        h('button',{class:'btn sm',onclick:async()=>{await leadAbrir(l);after&&after();}},'Abrir oportunidad'),
+        sel('ld-desc-'+l.id,LEAD_DESCARTE,'',v=>{if(v)leadDescartar(l,v);},'Descartar…'),
+        w.pend?h('button',{class:'btn ghost sm',onclick:()=>{waListo(x);after&&after();}},'Ya respondí'):null));
+  }
+  const w=(x.o||x.p).wa||{};const nom=x.p?x.p.nombre:nombreDe(x.o.personaId);
+  return h('div',{class:'row'},
+    h('div',{class:'grow click',style:'cursor:pointer',onclick:()=>x.o?openDrawer('oportunidad',x.o.id):openDrawer('persona',x.p.id)},
+      h('div',{class:'t'},nom,' ',w.grupo?pill(WA_GRUPO_PILL[w.grupo]||'',w.grupo):null,x.o?null:pill('','Sin oportunidad')),
+      h('div',{class:'s'},(w.dia&&w.dia!==t?fmt(w.dia)+' · ':'')+(w.texto||'—')+(w.n>1?' ('+w.n+' mensajes)':''))),
+    h('div',{class:'end'},h('button',{class:'btn ghost sm',onclick:()=>{waListo(x);after&&after();}},'Ya respondí')));
+}
 function waBloque(){
   const L=waPendientes();if(!L.length)return null;
-  return section('Te escribieron por WhatsApp',L.length,h('div',{class:'rows'},...L.map(x=>{const w=(x.o||x.p).wa||{};const nom=x.p?x.p.nombre:nombreDe(x.o.personaId);
-    return h('div',{class:'row'},
-      h('div',{class:'grow click',style:'cursor:pointer',onclick:()=>x.o?openDrawer('oportunidad',x.o.id):openDrawer('persona',x.p.id)},
-        h('div',{class:'t'},nom,' ',w.grupo?pill(WA_GRUPO_PILL[w.grupo]||'',w.grupo):null,x.o?null:pill('','Sin oportunidad')),
-        h('div',{class:'s'},(w.dia&&w.dia!==today()?fmt(w.dia)+' · ':'')+(w.texto||'—')+(w.n>1?' ('+w.n+' mensajes)':''))),
-      h('div',{class:'end'},h('button',{class:'btn ghost sm',onclick:()=>waListo(x)},'Ya respondí')));})));
+  return section('Te escribieron por WhatsApp',L.length,h('div',{class:'rows'},...L.map(x=>waFila(x,today()))));
 }
 {const hd0=hoyDia;hoyDia=function(D,seg,nV){const r=hd0(D,seg,nV);try{const b=waBloque();if(b&&Array.isArray(r))r.splice(Math.max(0,r.length-1),0,b);}catch(e){}return r;};}
 
@@ -5388,13 +5456,8 @@ hoyDia=function(D,seg,nV){
       body:()=>h('div',{class:'hist'},...bqs.map(o=>{const n=(o.busqueda||{}).cambiosSinVer||0;return h('div',null,h('time',null,o.fecha?fmt(o.fecha):'—'),h('span',null,h('button',{class:'linkish',onclick:()=>openDrawer('oportunidad',o.id)},nombreDe(o.personaId)),' · '+(o.proximo||'Seguir la búsqueda')+' ',n?h('span',{class:'pill red'},n+' cambio'+(n>1?'s':'')+' sin ver'):null));})),
       full:()=>{ui.tipo='busqueda';go('conversion');},fullTxt:'Ver todas las búsquedas'});}catch(e){console.warn(e);}
   try{const wl=typeof waPendientes==='function'?waPendientes():[];
-    if(wl.length)T.push({k:'wa',n:'WhatsApp',c:'compra',ic:ICON.wa,falta:wl.length,hecho:0,d:'Te escribieron y falta responder',
-      body:()=>h('div',{class:'rows'},...wl.map(x=>{const w=(x.o||x.p).wa||{};const nom=x.p?x.p.nombre:nombreDe(x.o.personaId);
-        return h('div',{class:'row'},
-          h('div',{class:'grow click',style:'cursor:pointer',onclick:()=>x.o?openDrawer('oportunidad',x.o.id):openDrawer('persona',x.p.id)},
-            h('div',{class:'t'},nom,' ',w.grupo?pill(WA_GRUPO_PILL[w.grupo]||'',w.grupo):null,x.o?null:pill('','Sin oportunidad')),
-            h('div',{class:'s'},(w.dia&&w.dia!==t?fmt(w.dia)+' · ':'')+(w.texto||'—')+(w.n>1?' ('+w.n+' mensajes)':''))),
-          h('div',{class:'end'},h('button',{class:'btn ghost sm',onclick:()=>{waListo(x);render();}},'Ya respondí')));}))});}catch(e){console.warn(e);}
+    if(wl.length)T.push({k:'wa',n:'WhatsApp',c:'compra',ic:ICON.wa,falta:wl.length,hecho:0,d:'Te escribieron y falta responder. Los leads de anuncios esperan que decidas si abrís la oportunidad',
+      body:()=>h('div',{class:'rows'},...wl.map(x=>waFila(x,t,render)))});}catch(e){console.warn(e);}
   const RS_=all('rondas').filter(r=>r.estado!=='pausada').sort((a,b)=>(a.orden||0)-(b.orden||0)).map(r=>{
     const hoyN=r.hoy&&r.hoy.dia===t?r.hoy.n:0;const resto=r.tipo==='lista'?Math.max(0,(r.total||0)-(r.hechos||0)):Infinity;
     const diaOk=(r.dias||[1,2,3,4,5]).includes(d.getDay());return {r,hoyN,falta:diaOk?Math.max(0,Math.min(r.cupo-hoyN,resto)):0};});
