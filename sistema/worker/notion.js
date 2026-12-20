@@ -77,12 +77,13 @@ async function filas(env, data) {
   const body = { page_size: Math.min(data.limit || 100, 100) };
   const f = filtro(data.filter);
   if (f) body.filter = f;
+  if (data.start_cursor) body.start_cursor = String(data.start_cursor);
   if (data.sort && data.sort[0]) {
     const s = data.sort[0];
     body.sorts = [/creaci[oó]n|created/i.test(s.property) ? { timestamp: 'created_time', direction: s.direction || 'ascending' } : { property: s.property, direction: s.direction || 'ascending' }];
   }
   const r = await n(env, 'POST', `/data_sources/${ds}/query`, body);
-  return { results: (r.results || []).map(fila), has_more: !!r.has_more };
+  return { results: (r.results || []).map(fila), has_more: !!r.has_more, next_cursor: r.next_cursor || null };
 }
 
 // SQL: solo las dos consultas de la numeración de compradores
