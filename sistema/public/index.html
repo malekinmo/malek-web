@@ -3945,6 +3945,7 @@ async function syncLeadsMeta(manual){
 const NOTION_WA='collection://430babd6-e026-8176-abf6-000b4761f7d5';
 const WA_GRUPO_PILL={'Tasar o vender':'green','Visita':'blue','Precio':'red','Más adelante':'amber','Baja':'','Saludo':'','Otro':''};
 let syncWA={corriendo:false};
+const waNomKey=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z\s]/g,' ').replace(/\s+/g,' ').trim();
 function waAplicar(row,proc){
   const url=row.url;const key=nid(url);if(!key)return null;
   const entr=Number(row['Entrantes']||0),mios=Number(row['Míos']||0);
@@ -3958,6 +3959,13 @@ function waAplicar(row,proc){
   const texto=(row['Último texto']||'').trim();const grupo=(row['Grupo']||'').trim();
   const nombre=(row['Nombre']||'').trim();
   let per=all('personas').find(p=>telKey(p.tel)===tk);
+  if(!per&&entr){ /* ficha vieja sin teléfono con el mismo nombre y apellido: se le carga el número en vez de crear otra */
+    const nn=waNomKey(nombre);
+    if(nn.split(' ').length>=2){
+      const c=all('personas').filter(p=>telKey(p.tel).length<8&&waNomKey(p.nombre)===nn);
+      if(c.length===1){per=c[0];Store.patch('personas',per.id,{tel});log('whatsapp','Teléfono cargado desde WhatsApp: '+tel,{personaId:per.id,canal:'whatsapp'});}
+    }
+  }
   if(!per){
     if(!entr)return null;
     const ld=leadPorTel(tk);
