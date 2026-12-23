@@ -931,6 +931,19 @@ input[type=time]::-webkit-calendar-picker-indicator{background-image:var(--rel)}
 .pchip:hover{background:var(--sunk)}
 .pchip.on{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--accent-ink)}
 .pchip[hidden]{display:none}
+.pp-t{display:flex;flex-wrap:wrap;gap:6px}
+.pp-tag{display:inline-flex;align-items:center;gap:4px;background:var(--accent-strong);color:var(--accent-ink);border-radius:999px;padding:3px 4px 3px 11px;font-size:12.5px;font-weight:600}
+.pp-tag button{border:0;background:transparent;color:inherit;font:inherit;font-size:15px;line-height:1;width:22px;height:22px;border-radius:999px;cursor:pointer;padding:0}
+.pp-tag button:hover{background:rgba(255,255,255,.2)}
+.pp-l{display:flex;flex-direction:column;gap:2px;max-height:230px;overflow-y:auto;border:1px solid var(--line-2);border-radius:8px;padding:4px;background:var(--surface)}
+.pp-l[hidden],.pp-o[hidden],.pp-g[hidden],.pp-v[hidden]{display:none}
+.pp-o{display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:8px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:13px;text-align:left;padding:7px 8px;border-radius:6px;cursor:pointer}
+.pp-o:hover,.pp-o:focus-visible{background:var(--sunk);outline:none}
+.pp-o.on .pp-n{font-weight:700}
+.pp-x{color:var(--accent-strong);font-weight:700}
+.pp-c{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.pp-g{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:8px 8px 2px}
+.pp-v{font-size:12.5px;color:var(--ink-3);padding:8px}
 
 /* v24 · Hoy en pestañas, reuniones y avisos */
 :root{--c-reu:var(--accent);--c-rec:var(--amber);--c-venta:var(--accent-strong);--c-compra:var(--green);--c-tar:var(--ink-2);--c-ronda:#7a5af5;--c-alerta:var(--red);--c-conf:var(--amber)}
@@ -1572,6 +1585,10 @@ async function copyText(text,ta){try{await navigator.clipboard.writeText(text);r
 const COLS=['personas','oportunidades','propiedades','tareas','registro','visitas','campanas','rondas','config'];
 const S=Object.fromEntries(COLS.map(c=>[c,new Map()]));
 const ready={};let db=null;let offline=false;
+/* v37 · lo que se ve de la configuración: sin el turno de la pestaña (lease) ni la lista de eventos de Google Calendar.
+   Si solo cambia eso, la pantalla no se redibuja. */
+function cfgVista(m){const out=[];for(const [id,d] of m){if(id==='lease')continue;if(id==='gcal'&&d){const {ev,ultimo,...r}=d;out.push([id,r]);continue;}out.push([id,d]);}
+  out.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);return JSON.stringify(out);}
 const Store={
   async start(){
     db=window.claude&&window.claude.use?await window.claude.use('db'):null;
@@ -1579,11 +1596,11 @@ const Store={
     const timer=setTimeout(()=>{if(!COLS.every(c=>ready[c])){offline=true;render();}},10000);
     for(const c of COLS){
       const q=c==='registro'?db.collection(c).orderBy('ts','desc').limit(1000):db.collection(c).limit(1000);
-      q.onSnapshot(s=>{S[c].clear();s.docs.forEach(d=>S[c].set(d.id,{id:d.id,...d.data()}));ready[c]=true;if(COLS.every(x=>ready[x])){clearTimeout(timer);offline=false;}schedule();},
+      q.onSnapshot(s=>{const antes=c==='config'&&ready[c]?cfgVista(S[c]):null;const off0=offline;S[c].clear();s.docs.forEach(d=>S[c].set(d.id,{id:d.id,...d.data()}));ready[c]=true;if(COLS.every(x=>ready[x])){clearTimeout(timer);offline=false;}if(antes!==null&&off0===offline&&antes===cfgVista(S[c]))return;schedule();},
         ()=>{ready[c]=true;offline=true;schedule();});
     }
   },
-  local(c,id,data){S[c].set(id,{id,...data});schedule();},
+  local(c,id,data){const antes=c==='config'&&(id==='lease'||id==='gcal')?cfgVista(S[c]):null;S[c].set(id,{id,...data});if(antes!==null&&antes===cfgVista(S[c]))return;schedule();},
   async put(c,id,data){const clean={...data};delete clean.id;this.local(c,id,clean);if(!db)return;try{await db.collection(c).doc(id).set(clean);}catch(e){toast('No se pudo guardar. Revisá la conexión.');}},
   async patch(c,id,data){const cur=S[c].get(id)||{};const next={...cur,...data};delete next.id;this.local(c,id,next);if(!db)return;try{await db.collection(c).doc(id).update(data);}catch(e){toast('No se pudo guardar. Revisá la conexión.');}},
   async del(c,id){S[c].delete(id);schedule();if(!db)return;try{await db.collection(c).doc(id).delete();}catch(e){}}
@@ -5011,6 +5028,48 @@ function miniFsel(l){const sp=l.querySelector('span');if(!sp)return;const nom=sp
 document.addEventListener('mousedown',e=>{if(!ui.fpOpen)return;if(e.target.closest&&(e.target.closest('.fpw')||e.target.closest('.dd')))return;ui.fpOpen=false;const p=document.querySelector('.fpop');if(p)p.remove();const b=document.querySelector('.fbtn');if(b)b.setAttribute('aria-expanded','false');},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ui.fpOpen&&!document.querySelector('.dd')){ui.fpOpen=false;const p=document.querySelector('.fpop');if(p)p.remove();}});
 
+/* v37 · Conversión: Propiedad se elige con un buscador, no con un botón por propiedad.
+   Muestra solo las propiedades con oportunidades activas del lado elegido (vendedores o compradores),
+   primero las que tienen gente en proceso. El texto buscado no se borra al elegir. */
+function pickerProps(){
+  const sel=ui.eProps||(ui.eProps=[]);const n=sel.length;const tipo=ui.tipo;
+  const cnt={};activas().filter(o=>o.tipo===tipo).forEach(o=>{const l=propLabel(o);if(!l)return;const c=cnt[l]||(cnt[l]={p:0,r:0});if(o.estado==='pausa')c.r++;else c.p++;});
+  sel.forEach(l=>{if(!cnt[l])cnt[l]={p:0,r:0};});
+  const cmp=(a,b)=>a.localeCompare(b,'es',{sensitivity:'base',numeric:true});
+  const conP=Object.keys(cnt).filter(l=>cnt[l].p).sort(cmp),sinP=Object.keys(cnt).filter(l=>!cnt[l].p).sort(cmp);
+  const quien=tipo==='venta'?'vendedores':'compradores';
+  const det=c=>[c.p?c.p+' en proceso':'',c.r?c.r+(tipo==='venta'?' en base':' en reactivación'):''].filter(Boolean).join(' · ')||'Sin '+quien+' ahora';
+  const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const q0=ui.ePropQ||'';
+  const a=document.activeElement;const abierta=!!ui.ePropOpen&&!!a&&a.id==='q-eprop';
+  const toggle=l=>{const i=ui.eProps.indexOf(l);if(i<0)ui.eProps.push(l);else ui.eProps.splice(i,1);render();};
+  const filas=[];
+  const fila=l=>{const on=sel.includes(l);
+    const b=h('button',{type:'button',class:'pp-o'+(on?' on':''),role:'option','aria-selected':on?'true':'false',tabindex:'-1',
+      onmousedown:e=>{if(e.button!==0)return;e.preventDefault();toggle(l);},
+      onclick:e=>{e.preventDefault();if(e.detail===0)toggle(l);}},
+      h('span',{class:'pp-x'},on?'✓':''),h('span',{class:'pp-n'},l),h('span',{class:'pp-c'},det(cnt[l])));
+    b._l=l;b._k=norm(l);filas.push(b);return b;};
+  const gP=conP.map(fila),gS=sinP.map(fila);
+  const hS=gP.length&&gS.length?h('div',{class:'pp-g'},'Sin '+quien+' en proceso'):null;
+  const vacio=h('div',{class:'pp-v',hidden:true},'Ninguna propiedad coincide');
+  const lista=h('div',{class:'pp-l',role:'listbox','aria-multiselectable':'true','aria-label':'Propiedades'},...gP,hS,...gS,vacio);
+  lista.hidden=!abierta;
+  const filtrar=v=>{const k=norm(v).trim();let vis=0,visS=0;filas.forEach(b=>{const ok=!k||b._k.includes(k);b.hidden=!ok;if(ok){vis++;if(gS.includes(b))visS++;}});if(hS)hS.hidden=!visS;vacio.hidden=!!vis||!filas.length;};
+  filtrar(q0);
+  const cerrar=()=>{ui.ePropOpen=false;const l=document.querySelector('.pp-l');if(l)l.hidden=true;};
+  const inp=h('input',{id:'q-eprop',type:'search',class:'pm-q',placeholder:filas.length?'Escribí una dirección':'Sin propiedades',autocomplete:'off',value:q0,'aria-label':'Buscar propiedad',
+    onfocus:()=>{ui.ePropOpen=true;lista.hidden=false;},
+    onmousedown:()=>{ui.ePropOpen=true;lista.hidden=false;},
+    oninput:e=>{ui.ePropQ=e.target.value;ui.ePropOpen=true;lista.hidden=false;filtrar(e.target.value);},
+    onkeydown:e=>{if(e.key==='Enter'){e.preventDefault();const b=filas.find(x=>!x.hidden);if(b)toggle(b._l);}
+      else if(e.key==='Escape'&&!lista.hidden){e.preventDefault();e.stopPropagation();cerrar();}},
+    onblur:()=>{setTimeout(()=>{const x=document.activeElement;if(x&&x.id==='q-eprop')return;cerrar();},0);}});
+  const tags=n?h('div',{class:'pp-t'},...sel.map(l=>h('span',{class:'pp-tag'},l,h('button',{type:'button',title:'Quitar','aria-label':'Quitar '+l,onmousedown:e=>e.preventDefault(),onclick:()=>toggle(l)},'×')))):null;
+  return h('div',{class:'pm'},
+    h('div',{class:'pm-h'},h('span',null,'Propiedad'),n?h('button',{type:'button',class:'linkish',onclick:()=>{ui.eProps=[];render();}},'Quitar '+(n===1?'la selección':'las '+n)):h('span',{class:'pm-t'},'Una o varias')),
+    tags,inp,lista);
+}
 /* v23 · Conversión: el filtro de Propiedad elige una o varias propiedades */
 ui.eProps=ui.eProps||[];
 {const ve1=viewEmbudo;viewEmbudo=function(){
@@ -5029,12 +5088,7 @@ ui.eProps=ui.eProps||[];
     const buscar=(sel)=>{let r=null;(out||[]).forEach(el=>{if(!el||!el.querySelector)return;const x=el.matches&&el.matches(sel)?el:el.querySelector(sel);if(x)r=x;});return r;};
     const sel0=buscar('#ef-prop');
     if(sel0){const lab=sel0.closest('label');
-      const chips=todas.map(p=>h('button',{type:'button',class:'pchip'+(ui.eProps.includes(p)?' on':''),'aria-pressed':ui.eProps.includes(p)?'true':'false',
-        onclick:()=>{const i=ui.eProps.indexOf(p);if(i<0)ui.eProps.push(p);else ui.eProps.splice(i,1);render();}},p));
-      const q=todas.length>8?h('input',{type:'search',class:'pm-q',placeholder:'Buscar propiedad','aria-label':'Buscar propiedad',oninput:e=>{const v=e.target.value.toLowerCase();chips.forEach(b=>{b.hidden=!b.textContent.toLowerCase().includes(v);});}}):null;
-      const box=h('div',{class:'pm'},
-        h('div',{class:'pm-h'},h('span',null,'Propiedad'),n?h('button',{type:'button',class:'linkish',onclick:()=>{ui.eProps=[];render();}},'Quitar '+(n===1?'la selección':'las '+n)):h('span',{class:'pm-t'},todas.length?'Elegí una o varias':'Sin propiedades')),
-        q,h('div',{class:'pm-l'},...chips));
+      const box=pickerProps();
       if(lab)lab.replaceWith(box);}
     if(n){const fb=buscar('.fbtn');if(fb){let b=fb.querySelector('.fb-n');const base=b?(+b.textContent||0):0;
       if(!b){b=h('span',{class:'fb-n'},'');fb.append(b);}b.textContent=String(base+1);fb.classList.add('on');}}
@@ -6694,6 +6748,14 @@ function openModalCargarOpciones(id){
 .bq-pick{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--surface);color:inherit;font:inherit;cursor:pointer}
 .bq-pick:hover,.bq-pick:focus-visible{border-color:var(--accent);background:var(--accent-soft);outline:none}
 `;document.head.appendChild(st);}
+/* v37 · si la pantalla se redibuja entre apretar y soltar, el clic se pierde.
+   Con el botón apretado, el redibujo espera a que se suelte. */
+{let abajo=false,debe=false,tope=0;
+  const suelta=()=>{clearTimeout(tope);if(!abajo)return;abajo=false;if(debe){debe=false;setTimeout(schedule,0);}};
+  addEventListener('pointerdown',e=>{if(e.isPrimary===false)return;abajo=true;clearTimeout(tope);tope=setTimeout(suelta,2500);},true);
+  addEventListener('pointerup',suelta,true);addEventListener('pointercancel',suelta,true);addEventListener('dragend',suelta,true);addEventListener('blur',suelta);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)suelta();});
+  const r0=render;render=function(){if(abajo){debe=true;return;}return r0.apply(this,arguments);};}
 /* ======================= ARRANQUE ======================= */
 {const v=location.hash.slice(1);if(VIEWS.some(x=>x[0]===v))view=v;}
 render();
