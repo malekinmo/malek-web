@@ -1696,7 +1696,8 @@ function captar(oid){
   const o=get('oportunidades',oid);if(!o)return;
   Store.patch('oportunidades',oid,{estado:'ganada',cerrada:today(),actualizado:today()});
   log('captada','Captada',{oportunidadId:oid,personaId:o.personaId,propiedadId:o.propiedadId,fuente:o.fuente});
-  if(o.propiedadId)moverPropiedad(o.propiedadId,'captacion');else toast('Captada');
+  const pid=o.tipo==='venta'?asegurarPropiedad(get('oportunidades',oid)):o.propiedadId;
+  if(pid)moverPropiedad(pid,'captacion');else toast('Captada');
 }
 function pausar(oid){const o=get('oportunidades',oid);if(!o)return;const s=o.tipo==='venta'?'base':'c_reactivar';
   Store.patch('oportunidades',oid,{estado:'pausa',paso:0,fecha:addDays(today(),o.tipo==='venta'?90:60),esperaTercero:false,proximo:RUTAS[s].pasos[0].t,actualizado:today()});
@@ -3456,7 +3457,7 @@ function listaPasos(tipo,ops,ET){
       L.orden==='prop'?null:h('td',{class:'s-col'},prop),
       h('td',null,h('select',{class:'cell','aria-label':'Etapa de '+(per.nombre||''),onchange:e=>{const v=e.target.value;if(v==='__pausa')pausar(o.id);else moverOportunidad(o.id,v);}},
         ...Object.entries(ET).map(([k2,l])=>h('option',{value:k2,selected:o.estado!=='pausa'&&o.etapa===k2},l)),h('option',{value:'__pausa',selected:o.estado==='pausa'},tipo==='venta'?'Base vigilada':'Reactivación'))),
-      h('td',null,p.visita?h('span',{class:'cell-ro'},pill('blue','Visita'),' ',p.t):h('input',{class:'cell wide','aria-label':'Próximo paso',value:o.proximo||'',placeholder:p.t,onchange:e=>setOp(o,{proximo:e.target.value.trim()},'Próximo paso: '+(e.target.value.trim()||'—'))})),
+      h('td',null,p.visita?h('span',{class:'cell-ro'},pill('blue','Visita'),' ',p.t):h('input',{class:'cell wide','aria-label':'Próximo paso',value:(o.tipo==='venta'?p.t:o.proximo)||'',placeholder:p.t,onchange:e=>setOp(o,{proximo:e.target.value.trim()},'Próximo paso: '+(e.target.value.trim()||'—'))})),
       h('td',null,p.visita?h('span',{class:'cell-ro'},rel(p.f)):h('input',{class:'cell'+(late?' late':''),type:'date','aria-label':'Fecha del próximo paso',value:o.fecha||'',onchange:e=>cambiarFecha(o,e.target.value)})),
       h('td',{class:'hide-m'},u?h('span',{class:diff(u,t)>21?'late-t':'muted'},rel(u)):h('span',{class:'muted'},'Sin contactos')));};
   const cols=L.orden==='prop'?5:6;
@@ -5870,7 +5871,7 @@ function colsEmb(tipo){
     num:{l:'N°',w:6,solo:'compra',th:thTxt('N°'),td:o=>h('td',{class:'num-c'},o.num?'#'+o.num:h('span',{class:'muted'},'—'))},
     prop:{l:'Propiedad',w:15,th:thF('prop','Propiedad'),td:o=>h('td',{class:'s-col'},dirDe(o)||h('span',{class:'muted'},'—'))},
     etapa:{l:'Etapa',w:11,th:thTxt('Etapa'),td:o=>{const ET=o.tipo==='venta'?ETAPAS_VENTA:ETAPAS_COMPRA;return h('td',null,o.estado==='pausa'?h('span',{class:'muted'},'En pausa'):(ET[o.etapa]||'—'));}},
-    paso:{l:'Próximo paso',w:18,th:thF('paso','Próximo paso'),td:o=>{const p=proxDe(o);return h('td',null,p.visita?h('span',{class:'cell-ro'},pill('blue','Visita'),' ',p.t):h('input',{class:'cell wide','aria-label':'Próximo paso',value:o.proximo||'',placeholder:p.t,onchange:e=>setOp(o,{proximo:e.target.value.trim()},'Próximo paso: '+(e.target.value.trim()||'—'))}));}},
+    paso:{l:'Próximo paso',w:18,th:thF('paso','Próximo paso'),td:o=>{const p=proxDe(o);return h('td',null,p.visita?h('span',{class:'cell-ro'},pill('blue','Visita'),' ',p.t):h('input',{class:'cell wide','aria-label':'Próximo paso',value:(o.tipo==='venta'?p.t:o.proximo)||'',placeholder:p.t,onchange:e=>setOp(o,{proximo:e.target.value.trim()},'Próximo paso: '+(e.target.value.trim()||'—'))}));}},
     fecha:{l:'Fecha',w:10,th:thF('fecha','Fecha'),td:(o,c)=>{const p=proxDe(o);const late=p.f&&p.f<c.t&&!p.visita;return h('td',null,p.visita?h('span',{class:'cell-ro'},rel(p.f)):h('input',{class:'cell'+(late?' late':''),type:'date','aria-label':'Fecha',value:o.fecha||'',onchange:e=>cambiarFecha(o,e.target.value)}));}},
     turno:{l:'Turno',w:13,th:thF('turno','Turno'),td:(o,c)=>h('td',null,c.turnoSelect(o,'cell'))},
     ult:{l:'Último contacto',w:13,th:thF('ult','Último contacto','hide-m'),td:(o,c)=>{const u=ultimoDe(o);return h('td',{class:'hide-m'},u?h('span',{class:diff(u,c.t)>21?'late-t':'muted'},rel(u)):h('span',{class:'muted'},'Sin contactos'));}},
@@ -6975,6 +6976,8 @@ function esperaSel(o){
 }
 /* venció la espera y el próximo paso ya había avanzado al mandar: no avanza de nuevo */
 {const r0=resultado;resultado=function(o,res){const x=get('oportunidades',o.id)||o;
+  if(x.tipo==='venta'&&res==='pospuesto'){Store.patch('oportunidades',x.id,{fecha:habil(addDays(today(),1)),actualizado:today()});return;}
+  if(x.tipo==='venta'&&res==='respondio'){log('charla','Hablamos',{oportunidadId:x.id,personaId:x.personaId});Store.patch('oportunidades',x.id,{respondio:true,intentos:0,ultimoContacto:today(),fecha:sumaLab(today(),2),turno:'yo',turnoAuto:false,turnoHasta:null,actualizado:today(),...(x.estado==='pausa'?{estado:'activa'}:{})});return;}
   if(x.tipo==='venta'&&res==='sin_respuesta'){Store.patch('oportunidades',x.id,{intentos:(x.intentos||0)+1,avanzo:false,fecha:habil(today()),turno:'yo',turnoAuto:false,turnoHasta:null,actualizado:today()});return;}
   if(x.tipo==='compra'&&x.avanzo){const n=(x.intentos||0)+1;Store.patch('oportunidades',x.id,{avanzo:false});
     if(res==='sin_respuesta'&&n<3){Store.patch('oportunidades',x.id,{intentos:n,fecha:habil(today()),turno:'yo',turnoAuto:false,turnoHasta:null,actualizado:today()});return;}}
@@ -7009,6 +7012,7 @@ Object.assign(ST_COL,{nuevo:'#d92d2d',calificar:'#d3209b',coordinar:'#0b8ccc',mu
 function etapaMenu(o){
   const venta=o.tipo==='venta',ET=venta?ETAPAS_VENTA:ETAPAS_COMPRA,PZ=venta?'Base vigilada':'Reactivación';
   const cer=['ganada','perdida'].includes(o.estado);const col=stCol(stKey(o));const txt=o.estado==='pausa'?PZ:cer?estadoTxt(o):(ET[o.etapa]||'—');
+  if(cer&&venta&&o.estado==='ganada')return menuCaptada(o);
   if(cer)return h('span',{class:'st-pill',style:'--c:'+col},txt);
   const it=(k,l,on,fn)=>h('button',{type:'button',role:'menuitemradio','aria-checked':on?'true':'false',class:on?'on':'',onclick:()=>{d.open=false;if(!on){fn();renderDrawer(true);}}},h('span',{class:'st-pill',style:'--c:'+stCol(k)},l));
   const d=h('details',{class:'mas etm'},h('summary',{class:'st-pill',style:'--c:'+col,title:'Cambiar la etapa'},txt,svg(ICON.down)),
@@ -7049,6 +7053,7 @@ function etapaMenu(o){
       p.tel?h('a',{class:'btn sm',href:'https://wa.me/'+waNumber(p.tel),target:'_blank',rel:'noopener'},svg(ICON.wa),'WhatsApp'):null,
       esperaSel(o)),
     boxContacto(o.personaId,'op'));
+  else if(venta&&o.estado==='ganada')r.strip=barraCaptada(o);
   /* ---- cuerpo: columna izquierda ---- */
   const b=[];const es=(x,t)=>x&&x.querySelector&&x.matches('details.fold')&&(x.querySelector('.f-t')||{}).textContent===t;
   b.push(...r.body.filter(x=>x&&x.matches&&x.matches('.vbig')));
@@ -7195,7 +7200,7 @@ const ayudaSig=o=>{const l=ayudasDe(o,frenoDe(o)),env=o.envios||{};return l.find
 const visitoV=o=>all('visitas').some(v=>v.oportunidadId===o.id&&v.tipo==='pretasacion'&&v.estado==='hecha');
 const mensajesV=o=>modoDe(o)==='espera'?planV(o):pasosEt(o);
 const pasosEt=o=>pasosV({...o,estado:'activa'}).map((x,i)=>x.k==='ayuda'?{...ayudaSig(o),i}:{k:x.k,n:x.t,m:x.m,mat:'',et:true,i}).filter(x=>x.k!=='v_confirmar'||!visitoV(o));
-const AUTO_V=new Set([...Object.values(CHEQS).map(x=>x.n),...PIEZAS_V.map(x=>x.n),...Object.values(AYUDAS).map(x=>x.n),'Coordinar la visita','Proponer otro horario','Resumen de la tasación','Fecha para definir','Confirmar la visita','Coordinar la presentación']);
+const AUTO_V=new Set([...Object.values(CHEQS).map(x=>x.n),...PIEZAS_V.map(x=>x.n),...Object.values(AYUDAS).map(x=>x.n),'Coordinar la visita','Proponer otro horario','Resumen de la tasación','Fecha para definir','Confirmar la visita','Coordinar la presentación','Ayuda con lo que lo frena']);
 /* el próximo: el que elegiste o, si no, el primero que falta */
 function proximoV(o,L){
   const px=(o.proximo||'').trim();const env=o.envios||{};const falta=()=>L.find(x=>!env[x.k])||L[L.length-1];
@@ -7222,6 +7227,8 @@ function avanceV(o,act,x){
 function setCaso(oid,d){const o={...get('oportunidades',oid),...d};if('traba' in d)d={...d,frenoOk:true};
   const px=(o.proximo||'').trim();if(!px||AUTO_V.has(px)||VIEJOS_V.has(px)){const L=mensajesV({...o,...d});const env=o.envios||{};const x=modoDe(o)==='espera'?L[0]:L.find(y=>!env[y.k])||L[L.length-1];d={...d,proximo:x.n,paso:x.i};}
   Store.patch('oportunidades',oid,{...d,actualizado:today()});}
+/* Hoy, la semana y la tabla muestran el mismo próximo paso que la ficha */
+{const p0=pasoActual;pasoActual=function(o){if(!o||o.tipo!=='venta'||['ganada','perdida'].includes(o.estado))return p0(o);const x=proximoV(o,mensajesV(o));return {t:x.n,m:x.m,mat:'',gap:2};};}
 const usV=n=>'US$ '+Number(n)+' mil';
 function datosV(o){const d={},v=visitaPend(o);if(o.vPrueba)d['[prueba]']=usV(o.vPrueba);if(o.vPubli)d['[publicación]']=usV(o.vPubli);if(o.cierre)d['[cierre]']=usV(o.cierre);
   if(v)d['[día y hora]']='el '+fmtDia(v.fecha)+(v.hora?' a las '+v.hora:'');return d;}
@@ -7292,6 +7299,23 @@ function boxValores(o){
   const c=(k,l,id)=>F(l,h('input',{id,type:'number',inputmode:'numeric',value:o[k]??'',placeholder:'—',onchange:e=>{setOp(o,{[k]:e.target.value===''?null:Number(e.target.value)});renderDrawer(true);}}));
   return h('div',{class:'box'},h('div',{class:'box-head'},h('h3',null,'Valores'),h('span',{class:'small muted'},'En miles de dólares')),
     h('div',{class:'val4'},c('pretende','Pide el dueño','op-pre'),c('vPrueba','Prueba','op-vpr'),c('vPubli','Publicación','op-vpu'),c('cierre','Cierre','op-cie')));}
+/* Captada no es el final: sigue la propiedad, hasta Vendida o Dada de baja */
+const propDe=o=>get('propiedades',o.propiedadId);
+const pasoProp=p=>!p?'Captada':p.cierre?CIERRE_PROP[p.cierre]:['pretasacion','tasacion','captacion'].includes(p.etapa)?'Captada':ETAPAS_PROP[p.etapa];
+const colProp=p=>p&&p.cierre&&p.cierre!=='vendida'?ST_COL.pausa:ST_COL.ganada;
+function cerrarCaptada(o,k){const c=get('oportunidades',o.id)||o;openModalCerrarProp(get('propiedades',asegurarPropiedad(c)),k);}
+function menuCaptada(o){const p=propDe(o),col=colProp(p);
+  if(p&&p.cierre)return h('span',{class:'st-pill',style:'--c:'+col},pasoProp(p));
+  const it=(l,c,fn)=>h('button',{type:'button',role:'menuitem',onclick:()=>{d.open=false;fn();}},h('span',{class:'st-pill',style:'--c:'+c},l));
+  const d=h('details',{class:'mas etm'},h('summary',{class:'st-pill',style:'--c:'+col,title:'Qué pasó después'},pasoProp(p),svg(ICON.down)),
+    h('div',{class:'mas-m',role:'menu','aria-label':'Qué pasó después'},it('Vendida',ST_COL.ganada,()=>cerrarCaptada(o,'vendida')),it('Dada de baja',ST_COL.pausa,()=>cerrarCaptada(o,'baja'))));
+  return d;}
+function barraCaptada(o){const p=propDe(o);
+  return h('div',{class:'opbar closed',style:'--c:'+colProp(p)},h('span',null,h('b',null,pasoProp(p)),p&&p.cerrada?' · '+fmt(p.cerrada):o.cerrada?' · '+fmt(o.cerrada):''),
+    h('div',{class:'acts'},p&&p.cierre?null:h('button',{class:'btn sm primary',type:'button',onclick:()=>cerrarCaptada(o,'vendida')},'Vendida'),
+      p&&p.cierre?null:h('button',{class:'btn sm',type:'button',onclick:()=>cerrarCaptada(o,'baja')},'Dar de baja'),
+      p?h('button',{class:'btn sm',type:'button',onclick:()=>openDrawer('propiedad',p.id)},'Ver propiedad'):null,
+      p&&p.cierre?null:h('button',{class:'btn sm ghost',type:'button',title:'Si la marcaste como captada por error',onclick:()=>{setOp(o,{estado:'activa',fecha:today(),cerrada:null},'Reabierta');renderDrawer(true);}},'Deshacer captada')));}
 /* lo que decía el dueño pasa una vez al historial */
 function dichoAlHistorial(o){const t=((o&&o.feedback)||'').trim();if(!t||o.dichoHist)return;const dia=o.creado||today();
   Store.patch('oportunidades',o.id,{dichoHist:true});Store.put('registro','di_'+o.id,{ts:dia+'T12:30:00.000Z',dia,tipo:'nota',texto:t,oportunidadId:o.id,personaId:o.personaId});}
