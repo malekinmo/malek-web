@@ -1655,7 +1655,7 @@ const fillMsg=(m,o,extra)=>{const p=get('personas',o.personaId)||{};let s=(m||''
   if(extra)for(const [k,v] of Object.entries(extra))s=s.replaceAll(k,v);return s;};
 const mensajeDe=o=>{const p=pasoActual(o);return p?fillLinks(fillMsg(p.m,o),p.mat||''):'';};
 const brecha=o=>(o.pretende&&o.cierre)?Math.round((o.pretende-o.cierre)/o.cierre*100):null;
-const proxContacto=p=>{if(p.proxManual)return p.proxManual;if(!p.frecuencia)return null;return p.ultimo?addDays(p.ultimo,Number(p.frecuencia)):today();};
+let proxContacto=p=>{if(p.proxManual)return p.proxManual;if(!p.frecuencia)return null;return p.ultimo?addDays(p.ultimo,Number(p.frecuencia)):today();};
 
 function log(tipo,texto,refs){const id=uid('r');const d={ts:new Date().toISOString(),dia:today(),tipo,texto,...refs};Store.put('registro',id,d);
   if(refs&&refs.personaId&&['toque','charla','visita','seguimiento','evento'].includes(tipo))Store.patch('personas',refs.personaId,{ultimo:today(),proxManual:null});}
@@ -3081,7 +3081,7 @@ function viewPersonas(){
     h('tbody',null,...ps.slice(0,200).map(p=>{const mine=ops.filter(o=>o.personaId===p.id&&o.estado!=='perdida');
       return h('tr',{class:'click',tabindex:'0',onclick:()=>openDrawer('persona',p.id),onkeydown:e=>{if(e.key==='Enter')openDrawer('persona',p.id);}},
         h('td',null,h('b',null,p.nombre)),h('td',{class:'hide-m'},p.tel||h('span',{class:'muted'},'—')),h('td',{class:'hide-m'},[TIPOS_P[p.tipo],VINCULOS[p.vinculo]].filter(Boolean).join(' · ')),
-        h('td',null,p.ultimo?rel(p.ultimo):h('span',{class:'muted'},'Sin contactos')),
+        h('td',null,ultimoPersona(p.id)?rel(ultimoPersona(p.id)):h('span',{class:'muted'},'Sin contactos')),
         h('td',null,...mine.slice(0,2).map(o=>pill(o.estado==='pausa'?'':o.estado==='ganada'?'green':'blue',o.estado==='pausa'?(o.tipo==='venta'?'Base vigilada':'Reactivación'):o.estado==='ganada'?(o.tipo==='venta'?'Captada':'Compró'):(o.tipo==='venta'?'Vende':'Compra')))));})))));
   if(ps.length>200)out.push(h('div',{class:'small muted'},'Mostrando 200. Buscá para encontrar a alguien.'));
   return out;
@@ -6764,6 +6764,245 @@ function openModalCargarOpciones(id){
   addEventListener('pointerup',suelta,true);addEventListener('pointercancel',suelta,true);addEventListener('dragend',suelta,true);addEventListener('blur',suelta);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)suelta();});
   const r0=render;render=function(){if(abajo){debe=true;return;}return r0.apply(this,arguments);};}
+/* ======================= v38 · UN SOLO CONTACTO POR PERSONA =======================
+   El último y el próximo contacto son de la persona. Se ven y se editan igual desde
+   la persona y desde la oportunidad (vendedor, comprador o búsqueda).
+   - Próximo: si cambia la fecha de una oportunidad activa, cambian las otras activas de esa persona.
+     Las que están en Reactivación o Base vigilada guardan su propia fecha larga.
+   - Último: el más reciente entre la persona, sus oportunidades y el historial. */
+const CONTACTO_T=['seguimiento','envio','visita','charla','toque','evento'];
+let _ctIdx=null;
+function ctIdx(){
+  if(_ctIdx)return _ctIdx;
+  const m=new Map(),de=new Map();
+  const g=id=>{let x=m.get(id);if(!x){x={u:'',act:'',pau:''};m.set(id,x);}return x;};
+  for(const p of S.personas.values())if(p.ultimo)g(p.id).u=p.ultimo;
+  for(const o of S.oportunidades.values()){if(!o.personaId)continue;de.set(o.id,o.personaId);const x=g(o.personaId);
+    if((o.ultimoContacto||'')>x.u)x.u=o.ultimoContacto;
+    if(['ganada','perdida'].includes(o.estado)||!o.fecha)continue;
+    const k=o.estado==='pausa'?'pau':'act';if(!x[k]||o.fecha<x[k])x[k]=o.fecha;}
+  for(const r of S.registro.values()){const pid=r.personaId||de.get(r.oportunidadId);if(!pid||!CONTACTO_T.includes(r.tipo)||!r.dia)continue;
+    const p=S.personas.get(pid);if(p&&p.ultimoAt&&(r.ts||'')<=p.ultimoAt)continue;
+    const x=g(pid);if(r.dia>x.u)x.u=r.dia;}
+  _ctIdx=m;setTimeout(()=>{_ctIdx=null;},0);return m;
+}
+const ultimoPersona=pid=>(ctIdx().get(pid)||{}).u||'';
+{const u0=ultimoDe;ultimoDe=function(o){return o.personaId?ultimoPersona(o.personaId):u0(o);};}
+{const x0=proxContacto;proxContacto=p=>{const x=ctIdx().get(p.id);return (x&&(x.act||x.pau))||x0({...p,ultimo:(x&&x.u)||p.ultimo});};}
+{const l0=Store.local;Store.local=function(){_ctIdx=null;return l0.apply(this,arguments);};
+ const d0=Store.del;Store.del=function(){_ctIdx=null;return d0.apply(this,arguments);};}
+function igualarProximo(oid){
+  const o=get('oportunidades',oid);if(!o||!o.personaId||!o.fecha||o.estado==='pausa'||['ganada','perdida'].includes(o.estado))return;
+  for(const x of [...S.oportunidades.values()])
+    if(x.id!==o.id&&x.personaId===o.personaId&&x.estado!=='pausa'&&!['ganada','perdida'].includes(x.estado)&&x.fecha!==o.fecha)igualarProximo.patch('oportunidades',x.id,{fecha:o.fecha});
+}
+{const p0=Store.patch.bind(Store);igualarProximo.patch=p0;
+ Store.patch=function(c,id,d){const r=p0(c,id,d);if(c==='oportunidades'&&d&&d.fecha)igualarProximo(id);return r;};}
+{const b0=bqGuardar;bqGuardar=function(id,c,extra){const r=b0.apply(this,arguments);if(extra&&extra.fecha)igualarProximo(id);return r;};}
+function setProximo(pid,f){
+  if(!f)return;f=habil(f);
+  const ops=[...S.oportunidades.values()].filter(o=>o.personaId===pid&&!['ganada','perdida'].includes(o.estado)).sort((a,b)=>(a.fecha||'9').localeCompare(b.fecha||'9'));
+  const o=ops.find(x=>x.estado!=='pausa')||ops[0];
+  if(o){if(o.fecha!==f)cambiarFecha(o,f);else igualarProximo(o.id);}
+  else{Store.patch('personas',pid,{proxManual:f});toast('Próximo contacto: '+rel(f).toLowerCase());}
+}
+function setUltimo(pid,f){
+  if(!f||f>today()||f===ultimoPersona(pid))return;
+  Store.patch('personas',pid,{ultimo:f,ultimoAt:new Date().toISOString()});
+  for(const o of [...S.oportunidades.values()])if(o.personaId===pid&&(o.ultimoContacto||'')!==f)Store.patch('oportunidades',o.id,{ultimoContacto:f});
+  toast('Último contacto: '+rel(f).toLowerCase());
+}
+/* el mismo bloque en la persona y en la oportunidad */
+const hace=f=>{if(!f)return 'Sin contactos';const n=diff(f,today());return n<=0?'Hoy':n===1?'Ayer':'Hace '+n+' días';};
+function boxContacto(pid,pre){
+  const p=get('personas',pid)||{};const t=today();const u=ultimoPersona(pid);const f=proxContacto(p);
+  const lateU=u&&diff(u,t)>21,lateF=f&&f<t;const re=()=>renderDrawer(true);
+  return h('div',{class:'ct2'},
+    h('div',{class:'ct'+(lateU?' late':'')},h('span',{class:'nx-l'},'Último contacto'),
+      h('div',{class:'ct-r'},h('b',{class:'ct-b'},hace(u)),h('input',{id:pre+'-ult',class:'nx-fe',type:'date',max:t,value:u,'aria-label':'Fecha del último contacto',onchange:e=>{setUltimo(pid,e.target.value);re();}}))),
+    h('div',{class:'ct'+(lateF?' late':'')},h('span',{class:'nx-l'},'Próximo contacto'),
+      h('div',{class:'ct-r'},h('b',{class:'ct-b'},f?rel(f):'Sin fecha'),h('input',{id:pre+'-prox',class:'nx-fe',type:'date',value:f||'','aria-label':'Fecha del próximo contacto',onchange:e=>{setProximo(pid,e.target.value);re();}}),
+        h('span',{class:'nx-q'},...QUICK.map(([l,n])=>h('button',{class:'chip',type:'button',onclick:()=>{setProximo(pid,addDays(t,n));re();}},l))))));
+}
+{const d0=drawerPersona;drawerPersona=function(){const r=d0.apply(this,arguments);if(!r||!drawer.id)return r;
+  for(const el of r.body){const i=el&&el.querySelector&&el.querySelector('#pe-px');if(i){const w=i.closest('.field')||i.parentElement;w.remove();break;}}
+  r.body.unshift(boxContacto(drawer.id,'pe'));
+  const s=Array.isArray(r.title)?r.title[1]:null;if(s&&s.remove)r.title=[r.title[0]];
+  return r;};}
+{const d0=drawerBusqueda;drawerBusqueda=function(o){const r=d0.apply(this,arguments);if(!r)return r;
+  for(const el of r.body){const i=el&&el.querySelector&&el.querySelector('#bq-fe');if(i){(i.closest('.field')||i.parentElement).remove();break;}}
+  r.body.unshift(boxContacto(o.personaId,'bq'));return r;};}
+
+/* ======================= v38 · FICHA DE COMPRADOR =======================
+   Arriba: datos de la persona y la propiedad, la etapa en un desplegable y las acciones.
+   Abajo: dos columnas. Izquierda: visita, mensaje, notas, mensajes enviados y feedback. Derecha: historial. */
+{const g=MATERIALES.find(x=>x.k==='gastos_compra');if(g)g.n='Ficha de gastos';}
+const MSG_C=[
+  {k:'ficha_prop',n:'Video y plano',m:'{n} te paso el video y el plano de {prop}\n\n[pegá los links]'},
+  {k:'coordinar_visita',n:'Coordinar visita',m:'{n} ¿te queda mejor ver {prop} el martes a las 18 o el jueves a las 12?'},
+  {k:'similares',n:'Propiedades similares',m:'{n} te paso propiedades parecidas a {prop}\n\n[pegá los links]\n\n¿Cuál te gustaría ver?'},
+  ...MATERIALES.filter(x=>x.tipo==='compra'),
+  {k:'informe_mercado',n:'Informe de mercado',m:'{n} te paso el informe de mercado del mes\n\n{link:informe}'},
+  {k:'pedir_feedback',n:'Pedido de feedback',m:'{n} ¿qué te pareció {prop}?\n\nDecime qué te gustó y qué no'},
+  {k:'pedir_referido',n:'Pedido de referido',m:'{n} si conocés a alguien que quiera vender o comprar, pasame su contacto\n\nLo asesoro yo'}];
+const MSGC=Object.fromEntries(MSG_C.map(x=>[x.k,x]));
+/* otros pasos posibles en cada etapa, además de los de la secuencia */
+const PASOS_EV={nuevo:['llamar','ficha_prop','coordinar_visita'],calificar:['llamar','coordinar_visita','similares','guia_credito'],coordinar:['llamar','coordinar_visita','similares'],
+  muestra:['llamar','reserva_escritura','gastos_compra'],seguimiento:['llamar','pedir_feedback','similares','gastos_compra','coordinar_visita'],reserva:['llamar','gastos_compra','reserva_escritura'],refuerzo:['llamar','reserva_escritura'],
+  pausa:['llamar','informe_mercado','similares','pedir_referido']};
+const evNombre=k=>k==='llamar'?'Llamar':MSGC[k].n;
+function pasosDe(o){
+  const s=seq(o);const R=RUTAS[s];const ruta=R?R.pasos.map((x,i)=>({v:'r'+i,t:x.t,i})):[];
+  const ev=(PASOS_EV[o.estado==='pausa'?'pausa':o.etapa]||['llamar']).map(k=>({v:'e'+k,t:evNombre(k),k})).filter(x=>!ruta.some(y=>y.t===x.t));
+  return {R,ruta,ev};
+}
+function mensajePaso(o){
+  const px=(o.proximo||'').trim();const {ruta,ev,R}=pasosDe(o);
+  const r=ruta.find(x=>x.t===px)||(!px?ruta[Math.min(o.paso||0,ruta.length-1)]:null);
+  if(r){const x=R.pasos[r.i];return fillLinks(fillMsg(x.m,o),x.mat||'');}
+  const e=ev.find(x=>x.t===px)||MSG_C.map(x=>({t:x.n,k:x.k})).find(x=>x.t===px);
+  return e&&MSGC[e.k]?fillLinks(fillMsg(MSGC[e.k].m,o),e.k):'';
+}
+function boxPaso(o){
+  const {R,ruta,ev}=pasosDe(o);const px=(o.proximo||'').trim();const re=()=>renderDrawer(true);
+  const i=px?ruta.findIndex(x=>x.t===px):Math.min(o.paso||0,ruta.length-1);const et=o.estado==='pausa'?'Reactivación':(ETAPAS_COMPRA[o.etapa]||'');
+  const cual=i>=0?ruta[i].v:((ev.find(x=>x.t===px)||{}).v||'');
+  const elegir=v=>{if(!v)return;const x=[...ruta,...ev].find(y=>y.v===v);if(!x)return;setOp(o,{proximo:x.t,...(x.i!=null?{paso:x.i}:{})},'Próximo paso: '+x.t);re();};
+  const info=i>=0?'Paso '+(i+1)+' de '+ruta.length+' de '+et+(ruta[i+1]?'. Después: '+ruta[i+1].t:'. Es el último de la etapa'):'No es de la secuencia de '+et+'. Lo elegiste vos';
+  return h('div',{class:'nx nx38'},h('span',{class:'nx-l'},'Próximo paso'),
+    h('input',{id:'op-px',class:'nx-px',value:px||(i>=0?ruta[i].t:''),placeholder:'Escribí qué tenés que hacer','aria-label':'Próximo paso',onchange:e=>{setOp(o,{proximo:e.target.value.trim()},'Próximo paso: '+(e.target.value.trim()||'—'));re();}}),
+    h('select',{id:'op-pasos',class:'nx-tu','aria-label':'Elegir otro paso',onchange:e=>elegir(e.target.value)},h('option',{value:'',selected:true},'Elegir otro paso'),
+      ...ruta.map(x=>h('option',{value:x.v},(x.i+1)+'. '+x.t+(cual===x.v?' (actual)':''))),...ev.map(x=>h('option',{value:x.v},x.t+(cual===x.v?' (actual)':'')))),
+    R?h('span',{class:'nx-info'},info):null);
+}
+/* registrar: una sola pregunta y el detalle */
+{const m0=openModalContacto;openModalContacto=function(o){
+  if(!o||o.tipo!=='compra')return m0.apply(this,arguments);
+  const t=today();const st={fecha:t,res:'escribi',nota:'',prox:habilRep(sumaHabiles(t,1)),manual:false};
+  const auto=()=>st.res==='escribi'?habilRep(sumaHabiles(t,1)):fechaContacto(o,'respondio',t);
+  const inP=h('input',{id:'rc-p',type:'date',value:st.prox,min:t,onchange:e=>{st.prox=e.target.value;st.manual=true;}});
+  const ay=h('div',{class:'small muted'});
+  const pinta=()=>{if(!st.manual){st.prox=auto();inP.value=st.prox;}ay.textContent=st.res==='escribi'?'Queda en espera de respuesta. Si no responde, vuelve a Hoy ese día.':'Queda para seguir ese día.';};
+  const tipos=h('div',{class:'types'},...[['escribi','Le escribí'],['hablamos','Hablamos']].map(([k,l])=>h('button',{type:'button','aria-pressed':st.res===k,onclick:e=>{st.res=k;tipos.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===e.currentTarget?'true':'false'));pinta();}},l)));
+  openModal(h('h2',null,'Registrar contacto'),h('div',{class:'small muted',style:'margin-top:-8px'},nombreDe(o.personaId)),tipos,
+    F('Detalle para el historial',h('textarea',{id:'rc-n',class:'msg',rows:3,placeholder:'De qué hablaron o qué le mandaste',oninput:e=>st.nota=e.target.value})),
+    h('div',{class:'fields'},F('Fecha del contacto',h('input',{id:'rc-f',type:'date',value:st.fecha,max:t,onchange:e=>st.fecha=e.target.value})),F('Próximo contacto',inP)),ay,
+    actionsRow('Guardar',()=>{if(!st.fecha||!st.prox){toast('Poné las dos fechas');return;}
+      const x=get('oportunidades',o.id)||o;const esc=st.res==='escribi';const f=habil(st.prox);const nota=st.nota.trim();
+      Store.put('registro',uid('r'),{ts:st.fecha===t?new Date().toISOString():st.fecha+'T15:00:00.000Z',dia:st.fecha,tipo:esc?'seguimiento':'charla',texto:(esc?'Le escribí':'Hablamos')+(nota?' · '+nota:''),oportunidadId:o.id,personaId:o.personaId});
+      const patch={fecha:f,actualizado:t,esperaTercero:false};if(st.fecha>(x.ultimoContacto||''))patch.ultimoContacto=st.fecha;
+      if(esc)Object.assign(patch,f>t?{turno:'ellos',turnoAuto:true,turnoDias:1,turnoHasta:f+'T10:00'}:{turno:'yo',turnoAuto:false,turnoHasta:null});
+      else{Object.assign(patch,{intentos:0,respondio:true,turno:'yo',turnoAuto:false,turnoHasta:null});
+        try{const R=RUTAS[seq(x)];const n=nextFor(x,'respondio');if(R&&n&&n.paso!=null&&(n.etapa==null||n.etapa===x.etapa)&&(n.estado==null||n.estado===x.estado)&&R.pasos[n.paso]&&n.paso!==(x.paso||0)){patch.paso=n.paso;patch.proximo=R.pasos[n.paso].t;}}catch(e){}}
+      Store.patch('oportunidades',o.id,patch);
+      const p=get('personas',o.personaId);if(p&&st.fecha>(p.ultimo||''))Store.patch('personas',p.id,{ultimo:st.fecha});
+      closeModal();if(drawer)drawer.form=null;toast('Contacto registrado. Próximo: '+rel(f).toLowerCase());if(drawer)renderDrawer(true);}));
+  pinta();};}
+/* mensajes enviados: registro con fecha, no una lista para tildar */
+function registrarEnvio(o,k,dia){
+  const x=get('oportunidades',o.id)||o;const env=x.envios||{};
+  Store.put('registro',uid('r'),{ts:dia===today()?new Date().toISOString():dia+'T15:00:00.000Z',dia,tipo:'envio',mat:k,texto:'Le mandaste: '+MSGC[k].n,oportunidadId:o.id,personaId:o.personaId});
+  const patch={actualizado:today()};if(dia>(env[k]||''))patch.envios={...env,[k]:dia};if(dia>(x.ultimoContacto||''))patch.ultimoContacto=dia;
+  Store.patch('oportunidades',o.id,patch);
+}
+function openModalMandar(o,k){
+  const x=MSGC[k];const p=get('personas',o.personaId)||{};const txt=fillLinks(fillMsg(x.m,o),k);const st={dia:today()};
+  const ta=h('textarea',{id:'mm-t',class:'msg',rows:6},txt);
+  const listo=()=>{registrarEnvio(o,k,today());alEnviar(get('oportunidades',o.id));closeModal();renderDrawer(true);};
+  const falta=/\[/.test(txt);
+  openModal(h('h2',null,x.n),h('div',{class:'small muted',style:'margin-top:-8px'},'Para '+(p.nombre||'—')+(falta?' · Completá lo que está entre corchetes':'')),ta,
+    h('div',{class:'actions'},h('button',{class:'btn primary',type:'button',onclick:async()=>{const ok=await copyText(ta.value,ta);if(!ok){toast('Seleccioná el texto y copialo');return;}listo();toast('Mensaje copiado y registrado');}},svg(ICON.copy),'Copiar y registrar'),
+      p.tel?h('button',{class:'btn',type:'button',onclick:()=>{const a=h('a',{href:'https://wa.me/'+waNumber(p.tel)+'?text='+encodeURIComponent(ta.value),target:'_blank',rel:'noopener'});document.body.append(a);a.click();a.remove();listo();toast('Registrado');}},svg(ICON.wa),'WhatsApp'):null,
+      h('button',{class:'btn ghost',type:'button',onclick:closeModal},'Cancelar')),
+    h('div',{class:'mm-ya'},h('span',{class:'small muted'},'¿Ya se lo mandaste?'),h('input',{id:'mm-d',class:'nx-fe',type:'date',max:today(),value:st.dia,'aria-label':'Fecha del envío',onchange:e=>st.dia=e.target.value}),
+      h('button',{class:'btn sm',type:'button',onclick:()=>{if(!st.dia||st.dia>today()){toast('Poné la fecha');return;}registrarEnvio(o,k,st.dia);closeModal();renderDrawer(true);toast('Envío registrado');}},'Registrar envío')));
+}
+function boxEnvios(o){
+  const env=o.envios||{};const veces=k=>all('registro').filter(r=>r.oportunidadId===o.id&&r.tipo==='envio'&&(r.mat===k||(!r.mat&&r.texto==='Le mandaste: '+MSGC[k].n))).length;
+  const si=MSG_C.filter(x=>env[x.k]).sort((a,b)=>env[b.k].localeCompare(env[a.k]));const no=MSG_C.filter(x=>!env[x.k]);
+  return h('div',{class:'box env38'},h('div',{class:'box-head'},h('h3',null,'Mensajes enviados'),h('span',{class:'small muted'},si.length+' de '+MSG_C.length)),
+    si.length?h('div',{class:'env-l'},...si.map(x=>{const n=veces(x.k);return h('div',{class:'env-i'},h('time',null,fmt(env[x.k])),h('span',{class:'env-n'},x.n,n>1?h('span',{class:'small muted'},' · '+n+' veces'):null),h('button',{class:'linkish',type:'button',onclick:()=>openModalMandar(o,x.k)},'Mandar de nuevo'));})):h('div',{class:'small muted'},'Todavía no le mandaste ninguno.'),
+    no.length?h('div',{class:'env-no'},h('span',{class:'small muted'},'Sin enviar. Tocá uno para mandarlo:'),h('div',{class:'tags'},...no.map(x=>h('button',{class:'chip',type:'button',onclick:()=>openModalMandar(o,x.k)},x.n)))):null);
+}
+/* etapa: desplegable con los colores de siempre */
+function etapaMenu(o){
+  const cer=['ganada','perdida'].includes(o.estado);const col=stCol(stKey(o));const txt=o.estado==='pausa'?'Reactivación':cer?estadoTxt(o):(ETAPAS_COMPRA[o.etapa]||'—');
+  if(cer)return h('span',{class:'st-pill',style:'--c:'+col},txt);
+  const it=(k,l,on,fn)=>h('button',{type:'button',role:'menuitemradio','aria-checked':on?'true':'false',class:on?'on':'',onclick:()=>{d.open=false;if(!on){fn();renderDrawer(true);}}},h('span',{class:'st-pill',style:'--c:'+stCol(k)},l));
+  const d=h('details',{class:'mas etm'},h('summary',{class:'st-pill',style:'--c:'+col,title:'Cambiar la etapa'},txt,svg(ICON.down)),
+    h('div',{class:'mas-m',role:'menu','aria-label':'Etapa'},...Object.entries(ETAPAS_COMPRA).map(([k,l])=>it(k,l,o.estado!=='pausa'&&o.etapa===k,()=>moverOportunidad(o.id,k))),it('pausa','Reactivación',o.estado==='pausa',()=>pausar(o.id))));
+  return d;
+}
+{const d0=drawerOp;drawerOp=function(){
+  const o=drawer&&drawer.id?get('oportunidades',drawer.id):null;
+  if(!o||o.tipo!=='compra')return d0.apply(this,arguments);
+  const r=d0.apply(this,arguments);if(!r)return r;
+  const p=get('personas',o.personaId)||{};const pr=get('propiedades',o.propiedadId);const dir=dirDe(o);const col=stCol(stKey(o));const tg=tagsDe(o);
+  const cerrada=['ganada','perdida'].includes(o.estado);const vp=visitaPend(o);const re=()=>renderDrawer(true);
+  /* ---- arriba ---- */
+  const edit=ui.opDatos===o.id;
+  r.title=[h('div',{class:'oh-top'},
+      h('button',{class:'oh-name',type:'button',title:'Abrir la ficha de la persona',onclick:()=>openDrawer('persona',p.id)},p.nombre||'—',svg(ICON.right)),
+      o.num?h('button',{class:'numc',type:'button',title:'Número de comprador. Tocá para copiarlo',onclick:async()=>{await copyText(String(o.num));toast('Número copiado');}},'#'+o.num):null,etapaMenu(o)),
+    h('div',{class:'oh-prop',style:'--c:'+col},h('span',{class:'oh-k'},'Consultó por'),
+      dir?(pr?h('button',{class:'oh-dir',type:'button',onclick:()=>openDrawer('propiedad',pr.id)},dir):h('b',{class:'oh-dir'},dir)):h('span',{class:'muted'},'Sin propiedad'),
+      h('label',{class:'oh-src oh-ca'},'Llegó por ',h('select',{id:'op-fu',class:'nx-tu','aria-label':'Canal',onchange:e=>{setOp(o,{fuente:e.target.value});}},...Object.entries(FUENTES).map(([k,l])=>h('option',{value:k,selected:(o.fuente||'otra')===k},l))))),
+    h('div',{class:'oh-tags'},
+      p.tel?h('button',{class:'chip',title:'Copiar teléfono',onclick:async()=>{const ok=await copyText(p.tel);toast(ok?'Teléfono copiado':p.tel);}},p.tel):h('button',{class:'chip',onclick:()=>{ui.opDatos=o.id;re();}},'Sin teléfono · cargar'),
+      ...tg.map(x=>tagPill(x)),h('button',{class:'chip add-tag',type:'button',onclick:()=>{ui.opTags=!ui.opTags;re();}},ui.opTags?'Listo':'+ Etiqueta'),
+      h('button',{class:'chip',type:'button','aria-expanded':edit?'true':'false',onclick:()=>{ui.opDatos=edit?null:o.id;re();}},edit?'Listo':'Editar datos')),
+    ui.opTags?boxEtiquetas(o):null,
+    edit?h('div',{class:'fields oh-ed'},
+      F('Propiedad consultada',relPicker({id:'op-pr',ph:'Buscar propiedad',current:o.propiedadId||null,label:labelProp,buscar:buscaProps,abrir:id=>openDrawer('propiedad',id),onPick:v=>{const x=get('propiedades',v);setOp(o,{propiedadId:v||null,propiedadTxt:x?x.direccion:''});}})),
+      F('Teléfono',h('input',{id:'op-tel',type:'tel',value:p.tel||'',onchange:e=>Store.patch('personas',p.id,{tel:e.target.value.trim()})})),
+      F('Referido por',relPicker({id:'op-ref',ph:'Buscar o agregar persona',current:o.referidoPor||null,label:labelPersona,buscar:buscaPersonas,abrir:id=>openDrawer('persona',id),
+        crear:q=>crearPersona(q,'',{vinculo:'refieren',tipo:'relacional',frecuencia:60}),crearTxt:q=>'Agregar «'+q+'» como persona nueva',
+        onPick:v=>{setOp(o,v?{referidoPor:v,fuente:'referido'}:{referidoPor:null});if(v){Store.patch('personas',v,{vinculo:'refieren'});log('referido','Te refirió a '+nombreDe(o.personaId),{personaId:v});}}}),'full')):null].filter(Boolean);
+  if(!cerrada)r.strip=h('div',{class:'opbar op38'},
+    h('div',{class:'acts'},
+      h('button',{class:'btn sm primary',type:'button',onclick:()=>openModalContacto(o)},svg(ICON.reg),'Registrar contacto'),
+      h('button',{class:'btn sm',type:'button',onclick:()=>openModalVisita(vp||{oportunidadId:o.id,personaId:o.personaId,propiedadId:o.propiedadId,tipo:'muestra'})},svg(ICON.agenda||ICON.plus),vp?'Ver visita':'Agendar visita'),
+      p.tel?h('a',{class:'btn sm',href:'https://wa.me/'+waNumber(p.tel),target:'_blank',rel:'noopener'},svg(ICON.wa),'WhatsApp'):null,
+      turnoSelect(o,'nx-tu','op-tu')),
+    boxContacto(o.personaId,'op'),boxPaso(o));
+  /* ---- cuerpo: columna izquierda ---- */
+  const b=[];const es=(x,t)=>x&&x.querySelector&&x.matches('details.fold')&&(x.querySelector('.f-t')||{}).textContent===t;
+  b.push(...r.body.filter(x=>x&&x.matches&&x.matches('.vbig')));
+  const negoc=['reserva','oferta','refuerzo'].includes(o.etapa)&&o.estado==='activa';
+  if(negoc)b.push(boxNegociacion(o));
+  else if(!cerrada&&!vp){
+    const px=(o.proximo||'').trim();const key='c:'+o.id+':'+o.etapa+':'+o.estado+':'+(o.paso||0)+':'+px;
+    const ta=h('textarea',{class:'msg',id:'msg-'+o.id,rows:5,placeholder:'Escribí el mensaje o tocá "Redactar con el contexto"',oninput:e=>{ui.drafts[key]=e.target.value;}},ui.drafts[key]!=null?ui.drafts[key]:mensajePaso(o));
+    b.push(h('details',{class:'fold msgbox'},h('summary',null,h('span',{class:'f-t'},'Mensaje'),h('span',{class:'f-s'},'Para: '+(px||(pasoActual(o)||{}).t||'el próximo paso'))),ta,
+      h('div',{class:'msg-a'},copyBtn(ta,null,o),waBtn(o.personaId,ta,o),h('button',{class:'btn sm',type:'button',title:'Lo arma Claude con el próximo paso, el feedback y el historial',onclick:e=>redactarConContexto(o,ta,key,e.currentTarget)},'Redactar con el contexto'))));}
+  const nt=(o.notas||'').trim();
+  b.push(h('details',{class:'fold'},h('summary',null,h('span',{class:'f-t'},'Notas fijas'),h('span',{class:'f-s'},nt?nt.split('\n')[0].slice(0,80):'Sin notas')),h('textarea',{id:'op-no',class:'msg',rows:3,placeholder:'Cómo paga, qué busca, datos que no cambian',onchange:e=>setOp(o,{notas:e.target.value})},o.notas||'')));
+  b.push(...r.body.filter(x=>es(x,'Visitas anteriores')));
+  b.push(boxEnvios(o));
+  b.push(h('div',{class:'box'},h('div',{class:'box-head'},h('h3',null,'Feedback'),h('span',{class:'small muted'},dir?'Sobre '+dir:'')),
+    h('textarea',{id:'op-fb',class:'msg',rows:3,placeholder:'Qué le gustó, qué no y qué opina del precio',onchange:e=>setOp(o,{feedback:e.target.value})},o.feedback||'')));
+  r.body=b;return r;};}
+{const st=document.createElement('style');st.textContent=`
+.ct2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}
+.ct{display:flex;flex-direction:column;gap:4px;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.ct-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.ct-b{font-size:17px;font-weight:800;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.ct.late .ct-b{color:var(--red)}
+.ct .nx-q{margin-left:auto}
+.nx38 .nx-info{flex:1 0 100%;font-size:12.5px;color:var(--ink-2)}
+.etm{display:inline-block}.etm>summary.st-pill{cursor:pointer;gap:6px;padding:5px 9px 5px 11px}.etm>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.etm .mas-m{left:0;right:auto;min-width:190px}.etm .mas-m button{padding:6px 8px}.etm .mas-m button.on{background:var(--sunk)}
+.op38 select.nx-tu,.oh-ca select.nx-tu{background-image:var(--chev);background-repeat:no-repeat;background-position:right 9px center;padding-right:28px}
+.oh-ca{display:inline-flex;align-items:center;gap:6px}
+.oh-ed{margin-top:12px}.d-head .boxtags,.d-head>.grow>.box{margin-top:12px}
+.env-l{display:flex;flex-direction:column}
+.env-i{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px}
+.env-i:first-child{border-top:0}.env-i time{color:var(--ink-2);font-weight:600;font-size:12.5px}.env-n{font-weight:600}
+.env-no{display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.mm-ya{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:820px){.ct2{grid-template-columns:1fr}.ct-b{font-size:19px}.ct .nx-q{margin-left:0;width:100%}.ct .nx-q .chip{flex:1 1 auto;justify-content:center;min-height:38px}.oh-ca{margin-left:0;width:100%}.nx38 .nx-px{flex:1 1 100%}.nx38 .nx-tu{max-width:none;width:100%}}
+`;document.head.appendChild(st);}
+
 /* ======================= ARRANQUE ======================= */
 {const v=location.hash.slice(1);if(VIEWS.some(x=>x[0]===v))view=v;}
 render();
