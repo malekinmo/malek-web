@@ -6995,7 +6995,9 @@ function notasAlHistorial(o){
   Store.patch('oportunidades',o.id,{notasHist:true});
   Store.put('registro','nt_'+o.id,{ts:dia+'T12:00:00.000Z',dia,tipo:'nota',texto:nt,oportunidadId:o.id,personaId:o.personaId});
 }
-/* etapa: desplegable con los colores de siempre */
+/* colores de las etapas elegidos por Yak (24 dic 2026) */
+Object.assign(ST_COL,{nuevo:'#d92d2d',calificar:'#d3209b',coordinar:'#0b8ccc',muestra:'#dd6b10',seguimiento:'#7c3aed',reserva:'#0c9488',refuerzo:'#0c9488',pausa:'#6f7b87',ganada:'#2a9134'});
+/* etapa: desplegable con los colores */
 function etapaMenu(o){
   const cer=['ganada','perdida'].includes(o.estado);const col=stCol(stKey(o));const txt=o.estado==='pausa'?'Reactivación':cer?estadoTxt(o):(ETAPAS_COMPRA[o.etapa]||'—');
   if(cer)return h('span',{class:'st-pill',style:'--c:'+col},txt);
@@ -7048,6 +7050,8 @@ function etapaMenu(o){
     h('textarea',{id:'op-fb',class:'msg',rows:3,placeholder:'Qué le gustó, qué no y qué opina del precio',onchange:e=>setOp(o,{feedback:e.target.value})},o.feedback||'')));
   r.body=b;return r;};}
 {const st=document.createElement('style');st.textContent=`
+.hist div.click{align-items:center}.hist div.click>span{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.hist div.click .pill,.hist div.click .st-pill.st-auto{display:inline-flex;align-items:center;height:22px;box-sizing:border-box;padding:0 10px;font-size:12px;line-height:1;font-weight:700;margin:0}
 .ct2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8px}
 .ct{display:flex;flex-direction:column;gap:4px;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);min-width:0}
 .ct-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
