@@ -2,9 +2,10 @@
 // POST /api/entrada  · encabezado x-entrada-key (ENTRADA_KEY, o PANEL_KEY si no hay ENTRADA_KEY)
 // Cuerpo JSON:
 //   nombre, telefono, mail, fuente (zonaprop | mercadolibre | argenprop | web | ads | otra),
-//   propiedad (dirección o título del aviso), mensaje, tipo (compra | venta; por defecto compra),
+//   propiedad (dirección o título del aviso), mensaje, tipo (compra | venta | alquiler; por defecto compra),
+//   Si la propiedad tiene un alquiler abierto y la consulta viene de un portal, va a Interesados de ese alquiler.
 //   externoId (opcional: id del mail, evita cargar dos veces el mismo envío), notion (url de la página, si también se cargó ahí)
-// Respuesta: { ok, resultado: 'nueva' | 'actualizada' | 'repetida', oportunidadId, personaId, num }
+// Respuesta: { ok, resultado: 'nueva' | 'actualizada' | 'repetida' | 'alquiler' | 'alquiler-sin-ficha', oportunidadId, personaId, num, alquilerId }
 
 export const hoyBA = () => new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 10);
 export const uid = (p) => p + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -74,6 +75,15 @@ export async function entrada(env, b) {
     (mail && personas.find((p) => (p.email || '').toLowerCase() === mail.toLowerCase())) || null;
   const hoy = hoyBA();
 
+  // alquiler: consulta de un portal por una propiedad con alquiler abierto, o tipo 'alquiler'.
+  // Va a "Interesados" de esa ficha de alquiler. No entra a Compradores ni toma número de comprador.
+  const esPortal = ['zonaprop', 'mercadolibre', 'argenprop'].includes(fuente);
+  if (b.tipo === 'alquiler' || (esPortal && pr)) {
+    const alq = pr ? (await todos(env, 'alquileres')).filter((a) => a.propiedadId === pr.id && !['alquilada', 'cerrada'].includes(a.estado))
+      .sort((x, y) => String(y.creado || '').localeCompare(String(x.creado || '')))[0] : null;
+    if (alq || b.tipo === 'alquiler') return entradaAlquiler(env, { alq, per, nombre, tel, mail, fuente, prop, pr, mensaje, externoId, hoy });
+  }
+
   // ya tiene una consulta abierta del mismo tipo: se suma ahí
   const abierta = per && ops.find((o) => o.personaId === per.id && o.tipo === tipo && !['ganada', 'perdida'].includes(o.estado));
   if (abierta) {
@@ -118,4 +128,39 @@ export async function entrada(env, b) {
   await poner(env, 'oportunidades', oid, op);
   await registrar(env, 'nueva', (tipo === 'compra' ? 'Consulta de ' : 'Lead de ') + (NOMBRE_FUENTE[fuente] || fuente) + (prop ? ' por ' + prop : ''), { oportunidadId: oid, personaId: per.id, fuente, canal: fuente });
   return { ok: true, resultado: 'nueva', oportunidadId: oid, personaId: per.id, num };
+}
+
+// Consulta de alquiler: se suma a Interesados de la ficha. Sin ficha, queda una tarea para crearla.
+async function entradaAlquiler(env, x) {
+  const { alq, nombre, tel, mail, fuente, prop, pr, mensaje, externoId, hoy } = x;
+  let per = x.per;
+  if (alq && externoId && (alq.interesados || []).some((i) => (i.externos || []).includes(externoId)))
+    return { ok: true, resultado: 'repetida', alquilerId: alq.id, oportunidadId: null, personaId: per ? per.id : null, num: null };
+  if (!per) {
+    per = { id: uid('p') };
+    await poner(env, 'personas', per.id, { nombre, tel, tel2: '', email: mail, vinculo: 'contacto', tipo: 'transaccional', frecuencia: null, ultimo: hoy, notas: '', creado: hoy });
+  } else if (!per.email && mail) {
+    const { id, ...resto } = per;
+    await poner(env, 'personas', id, { ...resto, email: mail });
+  }
+  const nf = NOMBRE_FUENTE[fuente] || fuente;
+  if (!alq) {
+    await poner(env, 'tareas', uid('t'), { titulo: 'Consulta de alquiler sin ficha: ' + nombre + (prop ? ' por ' + prop : ''), area: 'cliente', personaId: per.id,
+      nota: [nf, tel, mensaje].filter(Boolean).join(' · ').slice(0, 600), estado: 'pendiente', fecha: hoy, agendada: true, origen: 'entrada', creado: hoy });
+    await registrar(env, 'nueva', 'Consulta de alquiler de ' + nf + (prop ? ' por ' + prop : '') + ' sin ficha de alquiler', { personaId: per.id, propiedadId: pr ? pr.id : null });
+    return { ok: true, resultado: 'alquiler-sin-ficha', alquilerId: null, oportunidadId: null, personaId: per.id, num: null };
+  }
+  const L = (alq.interesados || []).slice();
+  const ya = L.find((i) => i.personaId === per.id);
+  if (ya) {
+    ya.fecha = hoy; if (mensaje) ya.mensaje = mensaje;
+    if (ya.estado === 'descartado') ya.estado = 'nuevo';
+    if (externoId) ya.externos = [...(ya.externos || []), externoId].slice(-10);
+  } else {
+    L.push({ id: uid('i'), personaId: per.id, estado: 'nuevo', fecha: hoy, fuente, mensaje, externos: externoId ? [externoId] : [] });
+  }
+  const { id: aid, ...resto } = alq;
+  await poner(env, 'alquileres', aid, { ...resto, interesados: L, actualizado: hoy });
+  await registrar(env, 'nueva', (ya ? 'Volvió a consultar por el alquiler' : 'Interesado en alquilar') + ' (' + nf + ')' + (mensaje ? ': ' + mensaje : ''), { alquilerId: aid, personaId: per.id, propiedadId: alq.propiedadId || null });
+  return { ok: true, resultado: 'alquiler', alquilerId: aid, oportunidadId: null, personaId: per.id, num: null };
 }
