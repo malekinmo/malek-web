@@ -1,8 +1,10 @@
 ---
 title: "PH o departamento en CABA: ¿qué te conviene comprar?"
 excerpt: "Expensas, mantenimiento, privacidad y estilo de vida. Las diferencias reales entre un PH y un departamento para que elijas según cómo vivís."
-publishDate: 2026-12-28
+coverImage: "/images/blog/ph-o-departamento-que-conviene.jpg"
+publishDate: 2026-11-17
 author: "Jaco Malek"
+categoria: "comprar"
 ---
 
 > **En 30 segundos**

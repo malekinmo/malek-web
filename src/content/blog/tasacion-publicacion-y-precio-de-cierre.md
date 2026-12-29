@@ -1,8 +1,10 @@
 ---
 title: "Tasación, precio de publicación y precio de cierre: no son lo mismo"
 excerpt: "Tres números que se confunden todo el tiempo cuando vendés tu casa. Qué significa cada uno, cómo se relacionan y por qué conviene entender la diferencia antes de publicar."
-publishDate: 2026-12-28
+coverImage: "/images/blog/tasacion-publicacion-y-precio-de-cierre.jpg"
+publishDate: 2026-10-27
 author: "Jaco Malek"
+categoria: "vender"
 ---
 
 > **En 30 segundos**

@@ -1,8 +1,10 @@
 ---
 title: "¿Qué gastos tenés al comprar una propiedad en CABA?"
 excerpt: "Además del precio, hay comisión, escritura, informes e impuestos. Qué es cada gasto, quién lo paga, cuándo se paga y cómo armar tu presupuesto para no quedarte corto."
-publishDate: 2026-12-28
+coverImage: "/images/blog/gastos-al-comprar-una-propiedad.jpg"
+publishDate: 2026-11-03
 author: "Jaco Malek"
+categoria: "comprar"
 ---
 
 > **En 30 segundos**

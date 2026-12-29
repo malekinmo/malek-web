@@ -1,8 +1,10 @@
 ---
 title: "¿Conviene darle la venta de tu casa a una sola inmobiliaria?"
 excerpt: "Publicar con varias inmobiliarias parece sumar. En la práctica, suele restar. Qué cambia cuando firmás una autorización exclusiva."
-publishDate: 2026-12-28
+coverImage: "/images/blog/conviene-firmar-exclusividad.jpg"
+publishDate: 2026-12-18
 author: "Jaco Malek"
+categoria: "vender"
 ---
 
 > **En 30 segundos**

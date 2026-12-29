@@ -1,8 +1,10 @@
 ---
 title: "Qué propiedad comprar para invertir en CABA"
 excerpt: "Unidades chicas, barrios consolidados o emergentes, expensas y salida. Qué mirar antes de comprar una propiedad como inversión."
-publishDate: 2026-12-28
+coverImage: "/images/blog/que-comprar-para-invertir-en-caba.jpg"
+publishDate: 2026-12-12
 author: "Jaco Malek"
+categoria: "invertir"
 ---
 
 > **En 30 segundos**

@@ -2,8 +2,9 @@
 title: "Te hicieron una oferta por tu casa: cómo saber si conviene"
 excerpt: "El precio es solo una parte. La forma de pago, los plazos y lo que vos necesitás pesan tanto como el número."
 coverImage: "/images/blog/oferta-compra-como-saber-si-conviene.jpg"
-publishDate: 2026-12-28
+publishDate: 2026-12-22
 author: "Jaco Malek"
+categoria: "vender"
 ---
 
 > **En 30 segundos**

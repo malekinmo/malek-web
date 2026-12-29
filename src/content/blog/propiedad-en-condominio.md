@@ -1,8 +1,10 @@
 ---
 title: "Propiedad en condominio: qué pasa cuando la casa es de varios dueños"
 excerpt: "Hermanos que heredan, parejas que compraron juntas, socios. Cómo se vende una propiedad con varios titulares y qué opciones hay si no todos quieren lo mismo."
-publishDate: 2026-12-28
+coverImage: "/images/blog/propiedad-en-condominio.jpg"
+publishDate: 2026-12-15
 author: "Jaco Malek"
+categoria: "herencias"
 ---
 
 > **En 30 segundos**

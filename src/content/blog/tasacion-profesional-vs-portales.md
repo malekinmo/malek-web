@@ -1,8 +1,10 @@
 ---
 title: "¿Alcanza con mirar precios en los portales para saber cuánto vale tu casa?"
 excerpt: "Los portales muestran lo que piden los dueños, no lo que se pagó. Por qué una tasación profesional da un número distinto, y por qué esa diferencia importa."
-publishDate: 2026-12-28
+coverImage: "/images/blog/tasacion-profesional-vs-portales.jpg"
+publishDate: 2026-12-09
 author: "Jaco Malek"
+categoria: "vender"
 ---
 
 > **En 30 segundos**

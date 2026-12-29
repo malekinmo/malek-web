@@ -1,8 +1,10 @@
 ---
 title: "Por qué hay casas publicadas hace meses que no se venden"
 excerpt: "Más del 60% de lo publicado no se vende en un año. Las razones casi siempre son las mismas, y casi todas tienen solución."
-publishDate: 2026-12-28
+coverImage: "/images/blog/por-que-casas-publicadas-no-se-venden.jpg"
+publishDate: 2026-11-24
 author: "Jaco Malek"
+categoria: "vender"
 ---
 
 > **En 30 segundos**

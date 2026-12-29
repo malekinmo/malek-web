@@ -1,8 +1,10 @@
 ---
 title: "Checklist para comprar una propiedad usada"
 excerpt: "Qué revisar en la visita, en las instalaciones, en el edificio y en los papeles antes de ofertar por un departamento o una casa usada."
-publishDate: 2026-12-28
+coverImage: "/images/blog/checklist-comprar-propiedad-usada.jpg"
+publishDate: 2026-12-01
 author: "Jaco Malek"
+categoria: "comprar"
 ---
 
 > **En 30 segundos**

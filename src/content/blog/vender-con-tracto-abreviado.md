@@ -1,8 +1,10 @@
 ---
 title: "Heredaste una casa y la querés vender: qué es el tracto abreviado"
 excerpt: "Si la propiedad sigue a nombre de quien falleció, se puede vender sin inscribirla antes a nombre de los herederos. Cómo funciona, qué hace falta y qué conviene resolver antes de publicar."
-publishDate: 2026-12-28
+coverImage: "/images/blog/vender-con-tracto-abreviado.jpg"
+publishDate: 2026-12-04
 author: "Jaco Malek"
+categoria: "herencias"
 ---
 
 > **En 30 segundos**

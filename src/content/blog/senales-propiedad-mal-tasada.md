@@ -1,8 +1,10 @@
 ---
 title: "5 señales de que tu casa está mal tasada (y qué hacer a tiempo)"
 excerpt: "Pocas consultas, visitas que no vuelven, bajas de precio una atrás de otra. Cómo darte cuenta de que el precio no está funcionando antes de que la publicación se desgaste."
-publishDate: 2026-12-28
+coverImage: "/images/blog/senales-propiedad-mal-tasada.jpg"
+publishDate: 2026-11-10
 author: "Jaco Malek"
+categoria: "vender"
 ---
 
 > **En 30 segundos**
