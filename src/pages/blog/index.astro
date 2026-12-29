@@ -1,9 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { CATEGORIAS, categoriaDe, minutosDeLectura, fechaLarga, ordenar } from '../../lib/blog';
+import { CATEGORIAS, categoriaDe, minutosDeLectura, fechaLarga, ordenar, yaPublicada } from '../../lib/blog';
 
-const posts = ordenar(await getCollection('blog')).map((p) => ({
+const posts = ordenar(await getCollection('blog', yaPublicada)).map((p) => ({
   id: p.id,
   data: p.data,
   cat: categoriaDe(p),

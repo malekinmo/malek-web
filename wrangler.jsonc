@@ -8,6 +8,8 @@
     "run_worker_first": ["/api/*"]
   },
   "keep_vars": true,
+  // Rearma el sitio todos los días a las 00:05 de Buenos Aires (03:05 UTC) para publicar las notas programadas
+  "triggers": { "crons": ["5 3 * * *"] },
   "services": [
     { "binding": "SISTEMA", "service": "malek-sistema" }
   ]

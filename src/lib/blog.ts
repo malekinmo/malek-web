@@ -31,3 +31,13 @@ export function fechaLarga(d: Date): string {
 export function ordenar(posts: any[]) {
   return posts.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
 }
+
+// Notas programadas: una nota con fecha futura no se publica hasta ese día
+// (hora de Buenos Aires). El sitio se vuelve a armar solo todos los días
+// a las 00:05, así que la nota aparece sola en su fecha.
+export function hoyBA(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+export function yaPublicada(post: any): boolean {
+  return post.data.publishDate.toISOString().slice(0, 10) <= hoyBA();
+}

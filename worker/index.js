@@ -81,4 +81,17 @@ export default {
 
     return env.ASSETS.fetch(request);
   },
+
+  // Todos los días a las 00:05 (Buenos Aires) vuelve a armar el sitio,
+  // así aparecen solas las notas del blog programadas para ese día.
+  // Necesita el secreto DEPLOY_HOOK_URL (Settings → Variables and Secrets).
+  async scheduled(event, env, ctx) {
+    if (!env.DEPLOY_HOOK_URL) {
+      console.log('Falta DEPLOY_HOOK_URL: no se vuelve a armar el sitio.');
+      return;
+    }
+    ctx.waitUntil(
+      fetch(env.DEPLOY_HOOK_URL, { method: 'POST' }).then((r) => console.log('Deploy hook:', r.status)),
+    );
+  },
 };
