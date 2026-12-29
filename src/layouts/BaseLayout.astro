@@ -8,13 +8,30 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  // SEO: tipo de página, fechas de nota y datos estructurados (schema.org)
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'Malek Inmobiliaria — Vendé tu casa al mayor valor, en el menor tiempo.',
   ogImage = '/images/og-default.jpg',
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+  noindex = false,
 } = Astro.props;
+
+const site = Astro.site ?? new URL('https://malek.com.ar');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImageAbs = new URL(ogImage, site).href;
+const fullTitle = `${title} | Malek Inmobiliaria`;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
@@ -23,13 +40,30 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>{title} | Malek Inmobiliaria</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={`${title} | Malek Inmobiliaria`} />
+    <link rel="canonical" href={canonical} />
+    {noindex
+      ? <meta name="robots" content="noindex, nofollow" />
+      : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />}
+    <meta name="author" content="Jacobo Malek" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Malek Inmobiliaria" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={ogImageAbs} />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {type === 'article' && <meta property="article:author" content="Jacobo Malek" />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageAbs} />
+    <link rel="alternate" type="application/rss+xml" title="Blog de Malek Inmobiliaria" href="/rss.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>
     <Header />
