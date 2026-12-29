@@ -1,122 +1,309 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-const posts = (await getCollection('blog')).sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
----
-<BaseLayout title="Blog" description="Consejos y novedades sobre el mercado inmobiliario de Malek Inmobiliaria.">
-  <section class="section container">
-    <div class="eyebrow-pill" data-reveal>
-      <span class="dot"></span>
-      <span>Blog</span>
-    </div>
-    <h1 class="page-title" data-reveal data-delay="60">Notas de Malek Inmobiliaria</h1>
-    <p class="page-sub" data-reveal data-delay="120">Educación, trámites y novedades del mercado inmobiliario en CABA.</p>
+import { CATEGORIAS, categoriaDe, minutosDeLectura, fechaLarga, ordenar } from '../../lib/blog';
 
-    <div class="grid">
-      {posts.map((post, i) => (
-        <a class="card" href={`/blog/${post.id}`} data-reveal data-delay={Math.min(i, 5) * 70}>
-          {post.data.coverImage && (
-            <div class="card-img-wrap">
-              <img src={post.data.coverImage} alt={post.data.title} loading="lazy" />
+const posts = ordenar(await getCollection('blog')).map((p) => ({
+  id: p.id,
+  data: p.data,
+  cat: categoriaDe(p),
+  min: minutosDeLectura(p),
+}));
+const [destacada, ...resto] = posts;
+const usadas = new Set(posts.map((p) => p.cat));
+const filtros = (Object.keys(CATEGORIAS) as (keyof typeof CATEGORIAS)[]).filter((c) => usadas.has(c));
+---
+<BaseLayout title="Blog" description="Notas para vender, comprar e invertir en CABA, escritas por Jaco Malek.">
+  <script is:inline>try{if(localStorage.getItem('malekBlogTema')==='claro')document.documentElement.classList.add('tema-claro')}catch(e){}</script>
+  <div class="bl">
+    <div class="bl-noise" aria-hidden="true"></div>
+
+    <section class="bl-hero">
+      <div class="bl-glow" aria-hidden="true"></div>
+      <div class="bl-floor" aria-hidden="true"><div class="bl-floor-grid"></div></div>
+      <div class="bl-wrap bl-hero-in">
+        <div class="bl-hero-txt">
+        <div class="bl-top" data-rv="up">
+          <p class="bl-eyebrow">Blog · Malek Inmobiliaria</p>
+          <button class="tema-btn" type="button" aria-label="Cambiar entre modo claro y oscuro"><i aria-hidden="true"></i><span class="tema-a-claro">Modo claro</span><span class="tema-a-oscuro">Modo oscuro</span></button>
+        </div>
+        <h1 class="bl-h1">
+          <span class="bl-mask"><span data-rv="mask">Lo que tenés que saber</span></span>
+          <span class="bl-mask"><span data-rv="mask" data-delay="120">para vender, comprar</span></span>
+          <span class="bl-mask"><span data-rv="mask" data-delay="220">o invertir en <span class="bl-accent">CABA</span></span></span>
+        </h1>
+        <p class="bl-sub" data-rv="up" data-delay="320">Notas claras, sin vueltas, sobre precios, trámites y decisiones. Las escribo a partir de lo que veo todos los días en cada operación.</p>
+        <div class="bl-filters" aria-label="Filtrar notas" data-rv="up" data-delay="420">
+          <button class="bl-chip is-active" data-filter="todas" type="button">Todas <span>{posts.length}</span></button>
+          {filtros.map((c) => (
+            <button class="bl-chip" data-filter={c} type="button">{CATEGORIAS[c].label} <span>{posts.filter((p) => p.cat === c).length}</span></button>
+          ))}
+        </div>
+        </div>
+        <figure class="bl-portrait" data-rv="flip" data-delay="200">
+          <img src="/images/jaco.webp" alt="Jaco Malek" />
+          <figcaption>
+            <span>Las escribe</span>
+            <strong>Jaco Malek</strong>
+            <em>Corredor inmobiliario matriculado</em>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    {destacada && (
+      <section class="bl-wrap">
+        <a class="bl-feat post-item" data-cat={destacada.cat} href={`/blog/${destacada.id}`} data-rv="flip" data-tilt>
+          <div class="bl-feat-img">
+            {destacada.data.coverImage
+              ? <img src={destacada.data.coverImage} alt={destacada.data.title} />
+              : <div class={`bl-ph ${CATEGORIAS[destacada.cat].cls}`}><span>{CATEGORIAS[destacada.cat].label}</span></div>}
+          </div>
+          <div class="bl-feat-body">
+            <p class="bl-lbl"><i class="bl-dot"></i>Última nota · {CATEGORIAS[destacada.cat].label}</p>
+            <h2>{destacada.data.title}</h2>
+            <p class="bl-ex">{destacada.data.excerpt}</p>
+            <div class="bl-feat-foot">
+              <span class="bl-meta">{fechaLarga(destacada.data.publishDate)} · {destacada.min} min de lectura</span>
+              <span class="bl-go">Leer nota <span aria-hidden="true">→</span></span>
             </div>
-          )}
-          <div class="card-body">
-            <p class="date">{post.data.publishDate.toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
-            <h2>{post.data.title}</h2>
-            <p class="excerpt">{post.data.excerpt}</p>
-            <span class="read-more">Leer nota →</span>
           </div>
         </a>
-      ))}
-    </div>
-    {posts.length === 0 && <p style="color: var(--gray-900);">Todavía no hay artículos publicados.</p>}
-  </section>
+      </section>
+    )}
+
+    <section class="bl-wrap bl-list">
+      <div class="bl-list-head" data-rv="up">
+        <p class="bl-eyebrow">Todas las notas</p>
+        <h2 class="bl-h2">Cada tema, <span class="bl-accent">explicado</span></h2>
+      </div>
+      <div class="bl-grid">
+        {resto.map((p, i) => (
+          <a class={`bl-card post-item ${i % 7 === 3 ? 'bl-wide' : ''}`} data-cat={p.cat} href={`/blog/${p.id}`} data-rv="flip" data-delay={(i % 3) * 90} data-tilt="soft">
+            <div class="bl-card-img">
+              {p.data.coverImage
+                ? <img src={p.data.coverImage} alt={p.data.title} loading="lazy" />
+                : <div class={`bl-ph ${CATEGORIAS[p.cat].cls}`}><span>{CATEGORIAS[p.cat].label}</span></div>}
+            </div>
+            <div class="bl-card-body">
+              <p class="bl-lbl"><span class={`bl-tag ${CATEGORIAS[p.cat].cls}`}>{CATEGORIAS[p.cat].label}</span>{p.min} min</p>
+              <h3>{p.data.title}</h3>
+              <p class="bl-ex">{p.data.excerpt}</p>
+              <p class="bl-meta">{fechaLarga(p.data.publishDate)}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+      <p class="bl-empty" hidden>No hay notas en esta categoría todavía.</p>
+    </section>
+
+    <section class="bl-cta">
+      <div class="bl-wrap bl-cta-in" data-rv="up">
+        <img src="/images/jaco.webp" alt="Jaco Malek" loading="lazy" />
+        <div class="bl-cta-txt">
+          <p class="bl-cta-hi">Hola, soy Jaco</p>
+          <p class="bl-cta-t">¿Tenés una duda puntual sobre tu casa? Escribime y te respondo yo.</p>
+        </div>
+        <a class="bl-btn" href="https://wa.me/5491122540182?text=Hola%20Jaco%2C%20le%C3%AD%20tu%20blog%20y%20tengo%20una%20consulta." target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
-<style>
-  .eyebrow-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: var(--blue-tint-1);
-    border: 1px solid var(--blue-tint-3);
-    color: var(--blue-deep);
-    padding: 0.45rem 0.9rem;
-    border-radius: var(--radius);
-    font-size: 0.75rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    margin-top: var(--space-3);
-    margin-bottom: var(--space-3);
-  }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); display: block; }
 
-  .page-title {
-    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-    margin-bottom: var(--space-2);
-  }
-  .page-sub {
-    color: var(--gray-900);
-    font-size: 1.05rem;
-    max-width: 46ch;
-    margin-bottom: var(--space-5);
-  }
+<style is:global>
+  .bl { --c: #0097D9; --ink: #0A0A0A; --bone: #F5F2EC; --bg: #0A0A0A; --fg: #F5F2EC; --g1: #C9C5BE; --g2: #8C8A85; --line: rgba(245,242,236,.12); --panel: linear-gradient(145deg, rgba(245,242,236,.07), rgba(245,242,236,.015)); --chipbg: rgba(10,10,10,.35); --ease: cubic-bezier(.16,1,.3,1); position: relative; background: var(--bg); color: var(--fg); transition: background .5s, color .5s; font-family: 'Gotham', sans-serif; overflow: hidden; }
+  .bl h1, .bl h2, .bl h3 { font-family: 'Gotham', sans-serif; }
+  .bl-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+  .bl-noise { position: absolute; inset: 0; pointer-events: none; z-index: 5; opacity: .05; background-image: radial-gradient(rgba(255,255,255,.6) 1px, transparent 1px); background-size: 3px 3px; mix-blend-mode: overlay; }
+  .bl-eyebrow { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; color: var(--c); font-weight: 700; margin: 0 0 22px; }
+  .bl-lbl { display: flex; align-items: center; gap: 10px; font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--g2); font-weight: 700; margin: 0 0 14px; }
+  .bl-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c); animation: blPing 2s infinite; }
+  @keyframes blPing { 0% { box-shadow: 0 0 0 0 rgba(0,151,217,.6); } 70%,100% { box-shadow: 0 0 0 10px rgba(0,151,217,0); } }
+  .bl-accent { font-family: 'Brittany', cursive; font-weight: 400; color: var(--c); letter-spacing: 0; font-size: 1.15em; padding: 0 .05em; }
 
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+  .bl-hero { position: relative; padding: clamp(56px, 7vw, 96px) 0 clamp(110px, 12vw, 150px); overflow: hidden; }
+  .bl-glow { position: absolute; inset: 0; background: radial-gradient(90% 70% at 75% 10%, rgba(0,151,217,.22), transparent 60%); }
+  .bl-floor { position: absolute; left: -20%; right: -20%; bottom: -6%; height: 60%; perspective: 600px; pointer-events: none; mask-image: linear-gradient(to top, #000 10%, transparent 90%); -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 90%); }
+  .bl-floor-grid { position: absolute; inset: 0; transform: rotateX(72deg); transform-origin: bottom; background-image: linear-gradient(rgba(0,151,217,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(0,151,217,.35) 1px, transparent 1px); background-size: 64px 64px; animation: blFloor 5s linear infinite; }
+  @keyframes blFloor { from { background-position: 0 0; } to { background-position: 0 64px; } }
+  .bl-hero-in { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .75fr); gap: clamp(30px, 5vw, 80px); align-items: center; }
+  .bl-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+  .bl-top .bl-eyebrow { margin: 0; }
+  .bl-portrait { position: relative; margin: 0; aspect-ratio: 4/5; border: 1px solid rgba(0,151,217,.5); box-shadow: 0 50px 100px -50px rgba(0,151,217,.8); overflow: hidden; }
+  .bl-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .bl-portrait figcaption { position: absolute; left: 14px; right: 14px; bottom: 14px; padding: 14px 16px; background: rgba(10,10,10,.55); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(245,242,236,.14); color: #F5F2EC; }
+  .bl-portrait figcaption span { display: block; font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--c); font-weight: 700; }
+  .bl-portrait figcaption strong { display: block; font-size: 18px; font-weight: 900; margin-top: 4px; }
+  .bl-portrait figcaption em { display: block; font-style: normal; font-size: 12px; color: #C9C5BE; font-weight: 500; margin-top: 2px; }
 
-  .card {
-    display: block;
-    background: var(--white);
-    box-shadow: 0 1px 3px rgba(10,10,10,0.06);
-    transition: transform 0.4s cubic-bezier(.16,1,.3,1), box-shadow 0.4s ease;
+  /* Botón de modo claro / oscuro */
+  .tema-btn { display: inline-flex; align-items: center; gap: 10px; font-family: 'Gotham', sans-serif; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: var(--fg); background: var(--chipbg); border: 1px solid var(--line); padding: 10px 14px; cursor: pointer; backdrop-filter: blur(10px); transition: border-color .3s; }
+  .tema-btn:hover { border-color: var(--c); }
+  .tema-btn i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--c); background: linear-gradient(90deg, var(--c) 50%, transparent 50%); }
+  .tema-a-oscuro { display: none; }
+  html.tema-claro .tema-a-oscuro { display: inline; }
+  html.tema-claro .tema-a-claro { display: none; }
+
+  /* Modo claro */
+  html.tema-claro .bl { --bg: #FFFFFF; --fg: #0A0A0A; --g1: #4A4845; --g2: #7A7873; --line: rgba(10,10,10,.12); --panel: #FFFFFF; --chipbg: rgba(255,255,255,.8); }
+  html.tema-claro .bl-noise { display: none; }
+  html.tema-claro .bl-card:not(.bl-wide) { box-shadow: 0 24px 60px -42px rgba(10,10,10,.45); }
+  html.tema-claro .bl-feat { --fg: #F5F2EC; --g1: #C9C5BE; --g2: #8C8A85; --line: rgba(245,242,236,.12); background: #0A0A0A; color: #F5F2EC; box-shadow: 0 50px 100px -50px rgba(0,151,217,.75); }
+  html.tema-claro .bl-glow { background: radial-gradient(90% 70% at 75% 10%, rgba(0,151,217,.2), transparent 60%); }
+  html.tema-claro .bl-card:not(.bl-wide) { border-top: 3px solid var(--c); }
+  html.tema-claro .bl-card:not(.bl-wide):hover { border-color: rgba(0,151,217,.55); border-top-color: var(--c); }
+  html.tema-claro .cat-comprar { background: #0A0A0A; }
+  .bl-h1 { font-weight: 900; font-size: clamp(38px, 6.4vw, 92px); line-height: .98; letter-spacing: -.035em; margin: 0; display: flex; flex-direction: column; }
+  .bl-mask { display: block; overflow: hidden; padding-bottom: .08em; }
+  .bl-sub { color: var(--g1); font-size: 17px; line-height: 1.7; font-weight: 500; max-width: 560px; margin: 30px 0 34px; }
+  [data-tilt] { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transform-style: preserve-3d; }
+  .rv-on [data-rv="mask"] { display: inline-block; transform: translate3d(0, 110%, 0) rotateX(-40deg); transform-origin: bottom; transition: transform 1.2s var(--ease); }
+  [data-rv="mask"].in { transform: none; }
+  .rv-on [data-rv="up"] { opacity: 0; transform: translate3d(0, 40px, 0); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
+  [data-rv="up"].in { opacity: 1; transform: none; }
+  .rv-on [data-rv="flip"] { opacity: 0; transform: perspective(1200px) rotateX(-18deg) translate3d(0, 60px, -80px); transform-origin: top center; transition: opacity 1s var(--ease), transform 1.3s var(--ease); }
+  [data-rv="flip"].in { opacity: 1; transform: none; }
+  [data-tilt].in { transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .6s var(--ease), opacity 1s var(--ease); }
+
+  .bl-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+  .bl-chip { font-family: 'Gotham', sans-serif; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--g1); background: var(--chipbg); border: 1px solid var(--line); padding: 13px 18px; cursor: pointer; backdrop-filter: blur(10px); transition: all .4s var(--ease); }
+  .bl-chip span { color: var(--g2); margin-left: 6px; }
+  .bl-chip:hover { border-color: var(--c); color: var(--fg); }
+  .bl-chip.is-active { background: var(--c); border-color: var(--c); color: #fff; box-shadow: 0 0 24px rgba(0,151,217,.45); }
+  .bl-chip.is-active span { color: rgba(255,255,255,.75); }
+  .bl-chip:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+
+  .bl-feat, .bl-card { position: relative; border: 1px solid var(--line); background: var(--panel); }
+  .bl-feat::before, .bl-card::before { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(0,151,217,.18), transparent 45%); opacity: 0; transition: opacity .5s; }
+  .bl-feat:hover::before, .bl-card:hover::before { opacity: 1; }
+
+  .bl-feat { margin-top: clamp(-110px, -8vw, -70px); z-index: 3; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); box-shadow: 0 40px 90px -50px rgba(0,151,217,.6); border-color: rgba(0,151,217,.45); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  .bl-feat.is-hidden { display: none; }
+  .bl-feat-img { overflow: hidden; min-height: 340px; }
+  .bl-feat-img img, .bl-feat-img .bl-ph { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .bl-feat:hover .bl-feat-img img { transform: scale(1.05); }
+  .bl-feat-body { padding: clamp(24px, 3.4vw, 44px); display: flex; flex-direction: column; justify-content: center; }
+  .bl-feat h2 { font-weight: 900; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.08; letter-spacing: -.025em; margin: 0 0 16px; }
+  .bl-feat-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .bl-ex { color: var(--g1); font-size: 15px; line-height: 1.65; font-weight: 500; margin: 0; }
+  .bl-meta { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--g2); font-weight: 700; margin: 0; }
+  .bl-go { font-size: 11px; letter-spacing: .26em; text-transform: uppercase; font-weight: 700; color: var(--c); }
+
+  .bl-list { padding-top: clamp(80px, 10vw, 140px); padding-bottom: clamp(80px, 10vw, 140px); }
+  .bl-list-head { margin-bottom: clamp(36px, 5vw, 60px); }
+  .bl-h2 { font-weight: 900; font-size: clamp(34px, 4.6vw, 62px); line-height: 1; letter-spacing: -.03em; margin: 0; }
+  .bl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .bl-card { display: flex; flex-direction: column; }
+  .bl-card.is-hidden, .post-item.is-hidden { display: none; }
+  .bl-card-img { position: relative; overflow: hidden; aspect-ratio: 16/9; }
+  .bl-card-img img, .bl-card-img .bl-ph { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+  .bl-card:hover .bl-card-img img { transform: scale(1.06); }
+  .bl-card-body { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+  .bl-card h3 { font-weight: 700; font-size: 19px; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 12px; transition: color .3s; }
+  .bl-card:hover h3 { color: var(--c); }
+  .bl-card .bl-ex { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 18px; }
+  .bl-card .bl-meta { margin-top: auto; }
+  .bl-tag { display: inline-block; font-size: 9px; letter-spacing: .24em; padding: 5px 9px; color: #fff; }
+  .cat-vender { background: var(--c); }
+  .cat-comprar { background: #2A2A2A; border: 1px solid var(--line); }
+  .cat-herencias { background: #00618C; }
+  .cat-invertir { background: #4F86C6; }
+
+  .bl-wide { grid-column: span 2; flex-direction: row; background: linear-gradient(145deg, #00A6EE, #0077AD); border-color: rgba(255,255,255,.2); box-shadow: 0 30px 80px -30px rgba(0,151,217,.7); }
+  .bl-wide .bl-card-img { flex: 1.15; aspect-ratio: auto; min-height: 300px; }
+  .bl-wide .bl-card-body { flex: 1; justify-content: center; padding: clamp(24px, 3vw, 40px); }
+  .bl-wide h3 { font-weight: 900; font-size: clamp(22px, 2.4vw, 30px); }
+  .bl-wide:hover h3 { color: #fff; }
+  .bl-wide .bl-lbl, .bl-wide .bl-meta { color: rgba(255,255,255,.85); }
+  .bl-wide .bl-ex { color: rgba(255,255,255,.92); }
+  .bl-wide .bl-tag { background: var(--ink); }
+
+  .bl-ph { display: flex; align-items: flex-end; padding: 20px; }
+  .bl-ph span { color: #fff; font-weight: 900; font-size: 26px; text-transform: uppercase; letter-spacing: .06em; }
+  .bl-ph.cat-vender { background: linear-gradient(135deg, var(--c), #00618C); }
+  .bl-ph.cat-comprar { background: linear-gradient(135deg, #2A2A2A, var(--ink)); }
+  .bl-ph.cat-herencias { background: linear-gradient(135deg, #00618C, #001E2C); }
+  .bl-ph.cat-invertir { background: linear-gradient(135deg, #6BAEDB, #4F86C6); }
+  .bl-empty { color: var(--g2); margin-top: 20px; }
+
+  .bl-cta { position: relative; background: var(--c); color: #fff; overflow: hidden; }
+  .bl-cta::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(90deg, transparent, #000 70%); -webkit-mask-image: linear-gradient(90deg, transparent, #000 70%); }
+  .bl-cta-in { position: relative; display: flex; align-items: center; gap: clamp(20px, 3vw, 36px); padding-top: clamp(50px, 7vw, 90px); padding-bottom: clamp(50px, 7vw, 90px); flex-wrap: wrap; }
+  .bl-cta img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; }
+  .bl-cta-txt { flex: 1; min-width: 240px; }
+  .bl-cta-hi { font-family: 'Brittany', cursive; font-size: clamp(34px, 4vw, 48px); line-height: 1; margin: 0 0 8px; }
+  .bl-cta-t { font-weight: 700; font-size: clamp(18px, 2vw, 24px); line-height: 1.3; margin: 0; max-width: 560px; }
+  .bl-btn { display: inline-flex; align-items: center; font-family: 'Gotham', sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; background: var(--ink); color: #fff; padding: 20px 28px; transition: transform .5s var(--ease), background .3s; }
+  .bl-btn:hover { background: #fff; color: var(--ink); transform: translateY(-3px); }
+
+  @media (max-width: 1020px) {
+    .bl-hero-in { grid-template-columns: 1fr; }
+    .bl-portrait { display: none; }
+    .bl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bl-feat { grid-template-columns: 1fr; }
+    .bl-feat-img { min-height: 0; aspect-ratio: 16/9; }
   }
-  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -20px rgba(10,10,10,0.22); }
-
-  .card-img-wrap { overflow: hidden; aspect-ratio: 16/9; }
-  .card-img-wrap img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    transition: transform 0.7s cubic-bezier(.16,1,.3,1);
+  @media (max-width: 640px) {
+    .bl-grid { grid-template-columns: 1fr; }
+    .bl-wide { grid-column: auto; flex-direction: column; }
+    .bl-wide .bl-card-img { aspect-ratio: 16/9; min-height: 0; flex: none; }
+    .bl-chip { padding: 11px 14px; letter-spacing: .14em; }
+    .bl-btn { width: 100%; justify-content: center; }
   }
-  .card:hover .card-img-wrap img { transform: scale(1.06); }
-
-  .card-body { padding: var(--space-3); }
-  .date { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--blue); margin-bottom: 0.5rem; font-weight: 700; }
-  .card h2 { font-size: 1.2rem; line-height: 1.25; letter-spacing: -0.01em; }
-  .excerpt { color: var(--gray-900); font-size: 0.92rem; margin-top: 0.6rem; line-height: 1.55; }
-  .read-more {
-    display: inline-block;
-    margin-top: var(--space-2);
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--blue);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+  @media (prefers-reduced-motion: reduce) {
+    .bl-floor-grid, .bl-dot { animation: none !important; }
+    [data-rv] { opacity: 1 !important; transform: none !important; }
   }
-
-  [data-reveal] { opacity: 0; transform: translateY(20px); }
-  [data-reveal].is-visible {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.9s cubic-bezier(.16,1,.3,1);
-  }
-  .card.is-visible:hover { transform: translateY(-6px); }
-
-  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
 </style>
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', function () {
-    const items = document.querySelectorAll('[data-reveal]');
-    const show = (el) => {
-      const d = parseInt(el.getAttribute('data-delay') || '0', 10);
-      setTimeout(() => el.classList.add('is-visible'), d);
-    };
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } }),
-      { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
-    );
-    items.forEach((el) => io.observe(el));
+    const raiz = document.querySelector('.bl');
+    if (raiz) raiz.classList.add('rv-on');
+    // Si algo falla, que todo quede visible igual
+    setTimeout(() => document.querySelectorAll('[data-rv]').forEach((el) => el.classList.add('in')), 2500);
+    document.querySelectorAll('.tema-btn').forEach((b) => b.addEventListener('click', () => {
+      const claro = document.documentElement.classList.toggle('tema-claro');
+      try { localStorage.setItem('malekBlogTema', claro ? 'claro' : 'oscuro'); } catch (e) {}
+    }));
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const d = parseInt(e.target.getAttribute('data-delay') || '0', 10);
+      setTimeout(() => e.target.classList.add('in'), reduce ? 0 : d);
+      io.unobserve(e.target);
+    }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-rv]').forEach((el) => io.observe(el));
+
+    // Inclinación suave de las tarjetas al pasar el mouse (como en los paneles de seguimiento)
+    if (!reduce && window.matchMedia('(hover: hover)').matches) {
+      document.querySelectorAll('[data-tilt]').forEach((el) => {
+        const k = el.getAttribute('data-tilt') === 'soft' ? 3 : 5;
+        el.addEventListener('mousemove', (ev) => {
+          const r = el.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+          el.style.setProperty('--rx', ((0.5 - y) * k) + 'deg');
+          el.style.setProperty('--ry', ((x - 0.5) * k) + 'deg');
+          el.style.setProperty('--mx', (x * 100) + '%');
+          el.style.setProperty('--my', (y * 100) + '%');
+        });
+        el.addEventListener('mouseleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+      });
+    }
+
+    // Filtros por categoría
+    const chips = document.querySelectorAll('.bl-chip');
+    const posts = document.querySelectorAll('.post-item');
+    const empty = document.querySelector('.bl-empty');
+    chips.forEach((chip) => chip.addEventListener('click', () => {
+      const f = chip.getAttribute('data-filter');
+      chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+      let n = 0;
+      posts.forEach((p) => {
+        const ok = f === 'todas' || p.getAttribute('data-cat') === f;
+        p.classList.toggle('is-hidden', !ok);
+        if (ok) { n++; p.classList.add('in'); }
+      });
+      if (empty) empty.hidden = n > 0;
+    }));
   });
 </script>

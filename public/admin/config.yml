@@ -57,4 +57,5 @@ collections:
       - { label: "Foto de portada", name: "coverImage", widget: "image", required: false }
       - { label: "Fecha de publicación", name: "publishDate", widget: "datetime" }
       - { label: "Autor", name: "author", widget: "string", default: "Malek Inmobiliaria" }
+      - { label: "Categoría", name: "categoria", widget: "select", required: false, options: [{ label: "Vender", value: "vender" }, { label: "Comprar", value: "comprar" }, { label: "Herencias", value: "herencias" }, { label: "Invertir", value: "invertir" }] }
       - { label: "Contenido", name: "body", widget: "markdown" }

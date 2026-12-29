@@ -44,6 +44,8 @@ const blog = defineCollection({
     coverImage: z.string().optional(),
     publishDate: z.date(),
     author: z.string().default('Malek Inmobiliaria'),
+    // Para quién es la nota. Si falta, el sitio la deduce del título.
+    categoria: z.enum(['vender', 'comprar', 'herencias', 'invertir']).nullish(),
   }),
 });
 
