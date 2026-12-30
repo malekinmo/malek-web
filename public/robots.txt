@@ -1,6 +1,6 @@
-# Malek Inmobiliaria — malek.com.ar
+# Malek Inmobiliaria - malek.com.ar
 # Buscadores y asistentes con IA (Google, Bing, ChatGPT, Claude, Perplexity, Gemini)
-# son bienvenidos en todo el sitio público. Solo quedan afuera los paneles privados.
+# son bienvenidos en todo el sitio publico. Solo quedan afuera los paneles privados.
 User-agent: *
 Allow: /
 Disallow: /admin/
