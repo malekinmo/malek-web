@@ -3668,6 +3668,7 @@ function viewEmbudo(){
   const byF=(a,b)=>ordenEmb(a,b);
   const cols=Object.entries(ET).map(([k,l])=>({k,l,items:ops.filter(o=>o.estado!=='pausa'&&o.etapa===k&&match(o)).sort(byF)}));
   cols.push({k:'pausa',l:tipo==='venta'?'Base vigilada':'Reactivación',items:ops.filter(o=>o.estado==='pausa'&&match(o)).sort(byF),paused:true});
+  ui._embIds=cols.flatMap(c=>c.items.map(o=>o.id));/* lo que muestran los filtros (v42) */
   const max=Math.max(1,...cols.map(c=>c.items.length));
   if(!cols.some(c=>c.k===ui.stage))ui.stage=cols[0].k;
   const out=[null,h('div',{class:'funnel'},...cols.map(c=>h('div',{class:'f'+(c.paused?' paused':'')},h('b',null,c.items.length),h('span',null,c.l),h('i',{style:'width:'+Math.max(4,c.items.length/max*100)+'%'}))))];
@@ -3702,7 +3703,7 @@ function viewEmbudo(){
     return out;
   }
   const card=o=>{const s=seq(o);const tr=tipo==='venta'&&o.traba&&!['no_se','ninguna'].includes(o.traba);const e=tipo==='compra'&&s==='c_nuevo';const tg=tagsDe(o);
-    return h('div',{class:'ocard t-'+turnoDe(o),role:'button',tabindex:'0',draggable:'true',onclick:()=>openDrawer('oportunidad',o.id),onkeydown:ev=>{if(ev.key==='Enter')openDrawer('oportunidad',o.id);},ondragstart:ev=>{ev.dataTransfer.setData('text/plain',o.id);}},
+    return h('div',{class:'ocard t-'+turnoDe(o),'data-id':o.id,role:'button',tabindex:'0',draggable:'true',onclick:()=>openDrawer('oportunidad',o.id),onkeydown:ev=>{if(ev.key==='Enter')openDrawer('oportunidad',o.id);},ondragstart:ev=>{ev.dataTransfer.setData('text/plain',o.id);}},
       h('div',{class:'t'},nombreDe(o.personaId)),
       h('div',{class:'s'},dirDe(o)||(o.tipo==='compra'?(FUENTES[o.fuente]||''):'')),
       h('div',{class:'nx'},svg(ICON.right),proxDe(o).t),
@@ -7757,6 +7758,88 @@ hoyDia=function(D,seg,nV){
 @media (max-width:620px){.h-ts{grid-template-columns:repeat(2,minmax(0,1fr))}.h-f{flex-wrap:wrap}.h-f>.h-q{flex:1 1 60%}.h-f .h-sel{flex:1 1 0;min-width:0}.h-meta{padding-left:0}.h-ag .h-ch{flex-wrap:wrap}}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .h-t .h-lug,:root:not([data-theme="light"]) .h-av{color:color-mix(in srgb,var(--c) 55%,#fff)}}
 `;document.head.appendChild(st);}
+
+/* ======================= v42 · SELECCIONAR VARIOS EN CONVERSIÓN =======================
+   "Seleccionar" agrega una casilla a cada tarjeta o fila. "Seleccionar todos" toma lo que muestran los filtros.
+   Una sola ventana cambia último contacto, próximo contacto y suma un mensaje al historial. Un Deshacer vuelve todo atrás. */
+Object.assign(ui,{selOn:false,sel:new Set()});
+const selSalir=()=>{ui.selOn=false;ui.sel.clear();};
+const selToggle=id=>{if(ui.sel.has(id))ui.sel.delete(id);else ui.sel.add(id);render();};
+const selCasilla=o=>h('input',{type:'checkbox',class:'sel-c',checked:ui.sel.has(o.id),'aria-label':'Seleccionar a '+nombreDe(o.personaId),onclick:e=>e.stopPropagation(),onchange:()=>selToggle(o.id)});
+{const g0=go;go=function(v){if(v!=='conversion')selSalir();return g0.apply(this,arguments);};}
+{const c0=colsEmb;colsEmb=function(){const r=c0.apply(this,arguments);if(!ui.selOn)return r;const td0=r.nombre.td;
+  r.nombre={...r.nombre,td:(o,c)=>{const td=td0(o,c);td.classList.add('sel-td');td.prepend(selCasilla(o));return td;}};return r;};}
+/* aplica a cada oportunidad elegida. p: {ult,nota,prox,por} */
+function aplicarMasivo(ids,p){
+  const t=today();const ops=ids.map(id=>get('oportunidades',id)).filter(o=>o&&!['ganada','perdida'].includes(o.estado));
+  const plan=planMasivo(ops,p);const at=new Date().toISOString();const hechas=new Set();
+  for(const o of ops){
+    const refs={oportunidadId:o.id,personaId:o.personaId};
+    if(p.nota)Store.put('registro',uid('r'),{ts:p.ult&&p.ult!==t?p.ult+'T15:00:00.000Z':at,dia:p.ult||t,tipo:p.ult?'seguimiento':'nota',texto:p.nota,...refs});
+    const d={actualizado:t};
+    if(p.ult){d.ultimoContacto=p.ult;
+      if(o.personaId&&!hechas.has(o.personaId)){hechas.add(o.personaId);
+        if(get('personas',o.personaId))Store.patch('personas',o.personaId,{ultimo:p.ult,ultimoAt:at});
+        for(const x of [...S.oportunidades.values()])if(x.personaId===o.personaId&&x.id!==o.id&&(x.ultimoContacto||'')!==p.ult)Store.patch('oportunidades',x.id,{ultimoContacto:p.ult});}}
+    if(p.prox)Object.assign(d,{fecha:plan.get(o.id),esperaTercero:false,turno:'yo',turnoAuto:false,turnoHasta:null});
+    Store.patch('oportunidades',o.id,d);}
+  return ops.length;}
+/* fecha de cada una: todas el mismo día, o de a "por" por día hábil. Una persona repetida lleva una sola fecha */
+function planMasivo(ops,p){
+  const m=new Map();if(!p.prox)return m;let d=habilRep(p.prox),n=0;const de=new Map();
+  for(const o of ops){const k=o.personaId||o.id;
+    if(!de.has(k)){if(p.por&&n>=p.por){d=habilRep(addDays(d,1));n=0;}de.set(k,d);n++;}
+    m.set(o.id,de.get(k));}
+  return m;}
+function openModalMasivo(){
+  const ids=(ui._embIds||[]).filter(id=>ui.sel.has(id));if(!ids.length)return;
+  const t=today();const st={ult:t,nota:'',prox:'',por:0};const n=ids.length;
+  const ops=ids.map(id=>get('oportunidades',id)).filter(Boolean);
+  const info=h('div',{class:'small muted',role:'status'});
+  const pinta=()=>{const fs=[...planMasivo(ops,st).values()].sort();
+    info.textContent=!fs.length?'El próximo contacto no cambia.':fs[0]===fs[fs.length-1]?'Próximo contacto de todos: '+fmtDia(fs[0])+' de '+MESES[parse(fs[0]).getMonth()]+'.':'Próximo contacto repartido del '+fmt(fs[0])+' al '+fmt(fs[fs.length-1])+', en días hábiles.';};
+  openModal(h('h2',null,n===1?'Cambiar 1 contacto':'Cambiar '+n+' contactos'),
+    h('div',{class:'small muted',style:'margin-top:-8px'},'Lo que dejes vacío no cambia.'),
+    F('Mensaje para el historial',h('textarea',{id:'ms-n',class:'msg',rows:2,placeholder:'Ej.: Saludo de fin de año',oninput:e=>{st.nota=e.target.value;}})),
+    h('div',{class:'fields'},
+      F('Último contacto',h('input',{id:'ms-u',type:'date',max:t,value:st.ult,onchange:e=>{st.ult=e.target.value;}})),
+      F('Próximo contacto',h('input',{id:'ms-p',type:'date',min:t,value:'',onchange:e=>{st.prox=e.target.value;pinta();}})),
+      F('Repartir',selectOf('ms-r',{0:'Todos el mismo día',5:'5 por día',10:'10 por día',15:'15 por día',25:'25 por día'},'0',v=>{st.por=Number(v);pinta();}))),
+    info,
+    h('div',{class:'actions'},h('span',{class:'spacer'}),h('button',{class:'btn ghost',type:'button',onclick:closeModal},'Cancelar'),
+      h('button',{class:'btn primary',id:'ms-ok',type:'button',onclick:()=>{const nota=st.nota.trim();
+        if(!nota&&!st.ult&&!st.prox){toast('Completá al menos un campo');return;}
+        if(st.ult>t){toast('El último contacto no puede ser futuro');return;}
+        if(st.prox&&st.prox<t){toast('El próximo contacto no puede ser pasado');return;}
+        const c=aplicarMasivo(ids,{...st,nota});selSalir();closeModal();render();toast(c===1?'1 contacto actualizado':c+' contactos actualizados');}},'Aplicar a '+n)));
+  pinta();}
+{const ve0=viewEmbudo;viewEmbudo=function(){const out=ve0.apply(this,arguments);
+  try{const tb=out.find(x=>x&&x.classList&&x.classList.contains('toolbar'));if(!tb)return out;
+    const ids=ui._embIds||[];const vis=new Set(ids);for(const id of [...ui.sel])if(!vis.has(id))ui.sel.delete(id);
+    const b=h('button',{class:'btn'+(ui.selOn?' on':''),type:'button',id:'sel-b','aria-pressed':ui.selOn?'true':'false',onclick:()=>{if(ui.selOn)selSalir();else ui.selOn=true;render();}},svg(ICON.check),'Seleccionar');
+    const sp=[...tb.children].find(x=>x.style&&x.style.flex==='1 1 0%');if(sp)tb.insertBefore(b,sp);else tb.append(b);
+    if(!ui.selOn)return out;
+    const n=ui.sel.size,todos=ids.length>0&&n===ids.length;
+    out.splice(out.indexOf(tb)+1,0,h('div',{class:'sel-bar',role:'region','aria-label':'Selección'},
+      h('b',null,n===1?'1 seleccionado':n+' seleccionados'),
+      ids.length?h('button',{class:'btn sm',id:'sel-t',type:'button',onclick:()=>{if(todos)ui.sel.clear();else ids.forEach(id=>ui.sel.add(id));render();}},todos?'Quitar todos':'Seleccionar todos ('+ids.length+')'):null,
+      h('span',{style:'flex:1'}),
+      h('button',{class:'btn sm primary',id:'sel-a',type:'button',disabled:!n,onclick:openModalMasivo},'Cambiar fechas e historial'),
+      h('button',{class:'btn sm ghost',type:'button',onclick:()=>{selSalir();render();}},'Salir')));
+    for(const el of out){if(!el||!el.querySelectorAll)continue;
+      el.querySelectorAll('.ocard[data-id]').forEach(c=>{const o=get('oportunidades',c.dataset.id);if(!o)return;
+        c.classList.toggle('sel',ui.sel.has(o.id));c.draggable=false;c.prepend(selCasilla(o));
+        c.addEventListener('click',e=>{if(e.target.classList.contains('sel-c'))return;e.stopImmediatePropagation();e.preventDefault();selToggle(o.id);},true);
+        c.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target!==c)return;e.stopImmediatePropagation();e.preventDefault();selToggle(o.id);},true);});}
+  }catch(e){console.warn(e);}
+  return out;};}
+{const st=document.createElement('style');st.textContent=`
+.sel-bar{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:var(--r);background:var(--surface);box-shadow:var(--lift-h);border:1px solid var(--accent)}
+.sel-bar .btn[disabled]{opacity:.45;cursor:default}#sel-b.on{border-color:var(--accent);color:var(--accent-text);background:var(--accent-soft)}
+.sel-c{width:18px;height:18px;margin:0;accent-color:var(--accent-strong);cursor:pointer;flex:none}
+.ocard:has(>.sel-c){position:relative;padding-right:38px}.ocard>.sel-c{position:absolute;top:11px;right:11px}.ocard.sel{border-color:var(--accent);background:var(--accent-soft);opacity:1}
+.sel-td>.sel-c{margin-right:8px;vertical-align:middle}
+`;document.head.append(st);}
 
 /* ======================= ARRANQUE ======================= */
 {const v=location.hash.slice(1);if(VIEWS.some(x=>x[0]===v))view=v;}
