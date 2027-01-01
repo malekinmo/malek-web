@@ -308,13 +308,13 @@
   },
   "informe": {
     "_nota": "Datos del informe semanal. Los completa n8n (o a mano) cada viernes. Fuente: Sheet maestro + Notion.",
-    "generado": "2026-12-25",
-    "actualizado": "25 de diciembre",
+    "generado": "2027-01-01",
+    "actualizado": "1 de enero",
     "estado": "Publicada",
     "fecha_publicacion": "2026-10-25",
     "dias_autorizacion": 120,
     "fin_autorizacion": "23 feb 2027",
-    "proximo_informe": "Viernes 1 ene",
+    "proximo_informe": "Viernes 8 ene",
     "destacado": {
       "titulo": "Semana sin consultas nuevas",
       "detalle": "3 interesados siguen evaluando después de visitar"
@@ -324,7 +324,7 @@
       "detalle": "33 interesados para coordinar visita. 3 ya visitaron y siguen evaluando"
     },
     "semana": {
-      "rango": "18 dic al 24 dic",
+      "rango": "25 dic al 31 dic",
       "primera": false,
       "actual": {
         "exposicion": 0,
